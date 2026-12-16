@@ -1,0 +1,16 @@
+{
+  "Plugin Name": "hypertyr AI Act Labels & DETECT",
+  "Description": "Manual labels need no account because WordPress stores them locally. Connect to hypertyr for optional DETECT assessments.",
+  "Version": "1.0.0",
+  "Requires at least": "6.8",
+  "Requires PHP": "8.1",
+  "Author": "hypertyr",
+  "Author URI": "https://hypertyr.de/",
+  "License": "GPL-2.0-or-later",
+  "License URI": "https://www.gnu.org/licenses/gpl-2.0.html",
+  "Text Domain": "hypertyr",
+  "Domain Path": "/languages",
+  "Contributors": "hypertyr",
+  "Tags": "ai act, ai label, provenance, c2pa, image authenticity",
+  "Tested up to": "7.2"
+}

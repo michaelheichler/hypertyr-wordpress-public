@@ -1,0 +1,118 @@
+Label images in WordPress, inspect C2PA metadata and publish AI training preferences. Connect to hypertyr for optional image assessments.
+
+== Description ==
+
+Choose AI GENERATED, AI MODIFIED or HUMAN CREATED in the Media Library or Upload Wizard. These free hypertyr labels work offline without an account.
+
+WordPress stores your declaration with the image. Neither your declaration nor a DETECT assessment proves the origin of an image.
+
+The plugin helps publishers explain how they use AI. It cannot guarantee compliance with the EU AI Act.
+
+= Local controls =
+
+* Inspect C2PA, XMP and camera metadata on your site. A local inspection can find a claim without establishing trust in its signature.
+* Add a copyright notice or sign a publisher declaration with hUp in hypertyr PROTECT.
+
+= Paid features =
+
+* WordPress Plus includes 20 DETECT credits, download protection and CERT Light.
+* WordPress Premium includes 80 DETECT credits, download protection, CERT Light, MARK and training preferences for individual images or the whole site.
+* Full hypertyr subscriptions include app access and extended certificates. The subscription determines the monthly allowance.
+
+Each Check costs two credits. A Diffuse Result returns one credit. Only a full subscription includes access to the web app.
+
+WordPress can publish your choices in image metadata, page headers, HTML and `/.well-known/tdmrep.json`. These notices cannot force a crawler to respect your preference.
+If WordPress runs in a subdirectory, the plugin cannot publish rules at the domain root.
+
+== External services ==
+
+Review the [privacy policy](https://app.hypertyr.de/datenschutz) before you use an online service.
+
+= Optional free hUp signing =
+
+The [hypertyr service](https://app.hypertyr.de/) can sign an eligible publisher declaration without an account. WordPress sends a digital fingerprint and declaration data. The service confirms the request with the site over HTTPS. The photograph stays on the site.
+
+The C2PA signature records the publisher's declaration. Only DETECT assesses the image.
+
+= Account and subscription =
+
+Connect with OAuth or a site key. WordPress sends your site address, site name, language, software versions and multisite status to hypertyr.
+The service associates your site with your Account. The plugin retrieves plan access, Quota, settings and service information.
+Domain validation and notification settings use this connection. Disconnect to stop future account access from this site.
+
+= Certification artwork =
+
+WordPress automatically retrieves signed artwork from hypertyr for eligible sites and applies it only to certified images.
+
+Only an image with a valid certificate can carry a certification badge. New checks in the wizard start with publication selected. Clear the switch to keep the certificate private.
+
+WordPress needs private storage outside the web root. If automatic setup fails, ask your host to configure HYPERTYR_BRAND_STORAGE_DIR.
+
+= Optional download and training protection =
+
+When you save protection settings, WordPress sends the connected site ID and your choices to [hypertyr](https://app.hypertyr.de/). The service sets the download rules and supplies training reservation rules. Changing a single image preference sends a coded reference and your choice. WordPress publishes the applicable rules locally.
+
+On labelled images, With source and Blocked cover direct links to image files, download buttons, right-click and drag. Links to pages work as usual. Free and Open leave these actions alone. These settings cannot prevent screenshots or copying an image that a browser already displays.
+
+With source requires a credit. WordPress requests approval for each download using a coded copy reference, the requested size, credit status, policy version and a one-time code. The protection service receives no image files or visitor details. WordPress keeps the files in private local storage and serves the approved copy. If approval fails, the download stays unavailable. Blocked offers no download.
+
+= Images and credentials =
+
+* DETECT receives the selected image, its filename and file type for a Check. The file can contain location and camera data. The plugin retrieves the Result and can request a Certificate or PDF.
+* Paid certificate copies use file hashes, the source filename, the file type and available provenance data. Existing manifests can contain information about contributors.
+* MARK receives a labeled download copy, its source hash, Label and rights preference. It returns a marked copy. The service records the mark identifier, site, hashes, date and origin information.
+* Advanced matching requires a paid plan. Authorized requests send selected images for fingerprint generation and encrypted fingerprints for comparison. WordPress stores the reusable fingerprints locally.
+* If the administrator enables automatic fingerprinting, WordPress sends eligible new image uploads to hypertyr without another prompt. This setting does not scan existing images. A monthly limit of zero disables automatic fingerprinting. The plan allowance resets five hours after the first request.
+
+Review the selection and Quota before a Check. If you enable automatic operations, they can transfer data without another prompt.
+The service keeps account and verification records separately from image processing. WordPress also stores Results.
+A public Certificate can expose the declared information to visitors. Withdrawal can leave a record that the Certificate is no longer valid.
+
+= Usage statistics =
+
+Usage reporting requires a separate choice. Local labels do not require analytics. Review the privacy settings before you enable reporting.
+
+== Installation ==
+
+1. Install the plugin in WordPress and activate it.
+2. Select an image in the Media Library and choose a Label.
+3. For paid services, open the hypertyr settings and select Connect with hypertyr.
+
+== Frequently Asked Questions ==
+
+= Does a manual Label use my Quota? =
+
+No. Manual labels and hUp signing use no credits.
+
+= Which files can change? =
+
+WordPress keeps the original upload. The plugin creates separate download copies. If you enable signing, the plugin can add credentials to generated image sizes.
+The public badge uses a separate layer. It does not replace the alternative text.
+
+= What happens if I remove the plugin? =
+
+Your Account stays open. If you want to revoke site access, disconnect the site before you remove the plugin.
+Uninstallation stops scheduled tasks and removes local connection credentials. WordPress keeps Labels, settings, encrypted fingerprints and matching results for reinstallation.
+
+== License ==
+
+The GNU General Public License, version 2 or later, covers the plugin code. The original artwork, libraries and fonts retain their own notices.
+
+== Source code ==
+
+The [hypertyr public source repository](https://github.com/michaelheichler/hypertyr-wordpress-public) holds the readable source files for the compiled scripts and styles in `assets/dist/`, translation catalogs and public build tools.
+
+To rebuild the JavaScript and CSS bundles from that repository, install Node.js and npm, enter the `plugin` directory and run `npm ci && npm run build`.
+The repository `README.md` explains how to update translation catalogs and verify bundled dependencies.
+
+== Changelog ==
+
+= 1.0.0 =
+* Added plan controls for certification, download protection, MARK and AI training preferences.
+* Replaced the bundled matcher with optional remote matching using encrypted fingerprints, cost previews and explicit upload consent.
+* Updated the plugin license to GPL-2.0-or-later, removed the external self-updater and preserved local Labels and settings across uninstall.
+* Updated WordPress compatibility to 6.8 through 7.2 on PHP 8.1 or later, improved keyboard and contrast accessibility, and switched opt-in usage statistics to aggregated reporting.
+
+= 1.0.0-beta.11 =
+* Updated the settings for PROTECT and CERT and improved the layout on narrow screens.
+* Added controls to disconnect a site and remove Labels.

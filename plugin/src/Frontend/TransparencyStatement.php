@@ -12,7 +12,7 @@ use Hypertyr\Support\PluginInfo;
 /**
  * Zero-backend EU AI Act Article 50 Site Transparency Statement.
  *
- * Exposes the [hypertyr_statement] shortcode and the dynamic hypertyr/statement
+ * Exposes the `[hypertyr_statement]` shortcode and the dynamic `hypertyr/statement`
  * Gutenberg block for imprint, footer, and editorial transparency pages.
  */
 final class TransparencyStatement {

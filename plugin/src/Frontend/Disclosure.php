@@ -142,7 +142,7 @@ final class Disclosure {
 	}
 
 	/**
-	 * Inject data attributes onto the first <img> tag without wrapping it.
+	 * Add data attributes to the first `<img>` tag and preserve its parent.
 	 *
 	 * @param array<string, string> $attributes
 	 */
