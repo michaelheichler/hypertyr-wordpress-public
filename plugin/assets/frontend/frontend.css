@@ -1,0 +1,508 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* Because a half-hidden slot must not widen the page, x overflow is clipped. */
+#hypertyr-badge-layer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 0;
+	overflow: clip visible;
+	z-index: 50;
+	pointer-events: none;
+}
+
+.hypertyr-badge-slot {
+	position: absolute;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	pointer-events: none;
+}
+
+.hypertyr-badge-slot[data-fixed="1"] {
+	position: fixed;
+}
+
+.hypertyr-badge-slot[hidden] {
+	display: none !important;
+}
+
+.hypertyr-noscript {
+	display: block;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 8px 0;
+	padding: 8px 12px;
+	border: 1px solid var(--hypertyr-line);
+	border-radius: 6px;
+	background: var(--hypertyr-paper);
+	color: var(--hypertyr-ink);
+	font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+	pointer-events: auto;
+}
+
+/* Because iOS Safari fires no contextmenu on a long press, its own save menu would bypass the popover. */
+img[data-hypertyr],
+.hypertyr-figure:has(.hypertyr-badge-btn) img,
+.hypertyr-figure:has(.hypertyr-hit) img {
+	-webkit-touch-callout: none;
+	user-select: none;
+}
+
+/* Legacy cached .hypertyr-figure support (no container-type: inline-size so cached pages never collapse to 0px). */
+.hypertyr-figure {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	line-height: 0;
+	vertical-align: top;
+}
+
+.hypertyr-figure > img:first-child,
+.hypertyr-figure > picture:first-child,
+.hypertyr-figure > picture:first-child > img {
+	display: block;
+	max-width: 100%;
+}
+
+.hypertyr-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn {
+	--badge-h: var(--hypertyr-badge-h, 36px);
+	--badge-inset: 12px;
+	--hypertyr-glow: var(--hypertyr-green-bright);
+	--hypertyr-glow-rgb: 4 198 84;
+	--badge-bg: #181611;
+	--badge-fg: #fffdf7;
+	--badge-fg-muted: rgb(255 253 247 / 78%);
+	--badge-divider: rgb(255 253 247 / 22%);
+	--badge-seal-color: #6cd0da;
+	position: absolute;
+	z-index: 6;
+	pointer-events: auto;
+	right: var(--badge-inset);
+	bottom: var(--badge-inset);
+	display: inline-flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	max-width: calc(100% - 2 * var(--badge-inset));
+	min-width: 24px;
+	min-height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--badge-fg);
+	font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	line-height: 1;
+	text-align: left;
+	text-transform: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	appearance: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: transform 120ms var(--hypertyr-ease);
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-scheme="light"] {
+	--badge-bg: #fffdf7;
+	--badge-fg: #181611;
+	--badge-fg-muted: rgb(24 22 17 / 68%);
+	--badge-divider: rgb(24 22 17 / 18%);
+	--badge-seal-color: #10707c;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure)[data-corner="bl"] button.hypertyr-badge-btn {
+	right: auto;
+	left: var(--badge-inset);
+	bottom: var(--badge-inset);
+	top: auto;
+	flex-direction: row;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure)[data-corner="tr"] button.hypertyr-badge-btn {
+	right: var(--badge-inset);
+	left: auto;
+	top: var(--badge-inset);
+	bottom: auto;
+	flex-direction: row-reverse;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure)[data-corner="tl"] button.hypertyr-badge-btn {
+	left: var(--badge-inset);
+	right: auto;
+	top: var(--badge-inset);
+	bottom: auto;
+	flex-direction: row;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="authentic"] {
+	--hypertyr-glow: var(--hypertyr-auth-fill);
+	--hypertyr-glow-rgb: 16 112 124;
+	--badge-seal-color: #6cd0da;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="authentic"][data-scheme="light"] {
+	--badge-seal-color: #10707c;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="leaning_authentic"] {
+	--hypertyr-glow: var(--hypertyr-lauth-fill);
+	--hypertyr-glow-rgb: 62 151 160;
+	--badge-seal-color: #7fd4dc;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="leaning_authentic"][data-scheme="light"] {
+	--badge-seal-color: #25656c;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="diffuse"],
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="inconclusive"] {
+	--hypertyr-glow: var(--hypertyr-diff-fill);
+	--hypertyr-glow-rgb: 122 130 128;
+	--badge-seal-color: #c6ccca;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="diffuse"][data-scheme="light"],
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="inconclusive"][data-scheme="light"] {
+	--badge-seal-color: #535b59;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="leaning_synthetic"] {
+	--hypertyr-glow: var(--hypertyr-lsyn-fill);
+	--hypertyr-glow-rgb: 124 107 176;
+	--badge-seal-color: #c5b8eb;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="leaning_synthetic"][data-scheme="light"] {
+	--badge-seal-color: #5e4b96;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="synthetic"] {
+	--hypertyr-glow: var(--hypertyr-syn-fill);
+	--hypertyr-glow-rgb: 83 64 155;
+	--badge-seal-color: #c0b3ed;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-tone="synthetic"][data-scheme="light"] {
+	--badge-seal-color: #53409b;
+}
+
+.hypertyr-badge-shell {
+	position: relative;
+	display: inline-flex;
+	flex-direction: inherit;
+	align-items: center;
+	height: var(--badge-h);
+	border-radius: 999px;
+	background: transparent;
+	transition: background-color 260ms var(--hypertyr-ease), box-shadow 260ms var(--hypertyr-ease);
+}
+
+/* Animates opacity and transform only so the glow stays GPU-composited. */
+.hypertyr-badge-glow {
+	position: absolute;
+	inset: 1px;
+	z-index: -1;
+	border-radius: 999px;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(3px) scale(0.96);
+	/* unslop-anything-ignore glow-shadow */
+	box-shadow:
+		0 1px 3px 0 rgb(var(--hypertyr-glow-rgb) / 70%),
+		0 4px 14px 0 rgb(var(--hypertyr-glow-rgb) / 50%),
+		0 10px 28px -4px rgb(var(--hypertyr-glow-rgb) / 34%);
+	transition:
+		opacity 360ms var(--hypertyr-ease-sine),
+		transform 360ms var(--hypertyr-ease-sine);
+}
+
+.hypertyr-badge-sheen {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.hypertyr-badge-sheen::after {
+	content: "";
+	position: absolute;
+	top: -40%;
+	left: -60%;
+	width: 42%;
+	height: 180%;
+	background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 18%) 50%, transparent 80%);
+	transform: translateX(0) skewX(-18deg);
+	opacity: 0;
+}
+
+/* Uniform 1:1 circular Medal footprint so HUMAN, AI, AI EDIT, and Declared align flush on expand */
+.hypertyr-badge-medal {
+	position: relative;
+	z-index: 2;
+	flex: 0 0 var(--badge-h);
+	width: var(--badge-h);
+	height: var(--badge-h);
+	display: grid;
+	place-items: center;
+	overflow: visible;
+	filter:
+		drop-shadow(0 1px 2px rgb(24 22 17 / 34%))
+		drop-shadow(0 4px 10px rgb(24 22 17 / 24%));
+	transition: transform 380ms var(--hypertyr-ease);
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn svg.hypertyr-badge-svg {
+	display: block;
+	width: var(--badge-h);
+	height: var(--badge-h);
+	overflow: visible;
+}
+
+.hypertyr-badge-btn:not(:hover, :focus-visible, [aria-expanded="true"]) .hypertyr-badge-medal {
+	opacity: var(--hypertyr-badge-opacity, 1);
+}
+
+.hypertyr-badge-capsule {
+	transform-origin: 133.5px 230px;
+	transition: opacity 200ms ease, transform 240ms var(--hypertyr-ease);
+}
+
+.hypertyr-badge-mark {
+	transform-origin: 133.5px 115px;
+	transition: transform 320ms var(--hypertyr-ease);
+}
+
+.hypertyr-badge-wing {
+	display: grid;
+	grid-template-columns: 0fr;
+	align-items: center;
+	overflow: hidden;
+	height: var(--badge-h);
+	transition: grid-template-columns 340ms var(--hypertyr-ease-sine);
+}
+
+.hypertyr-badge-wing__inner {
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateX(8px);
+	transition:
+		opacity 180ms ease,
+		transform 260ms var(--hypertyr-ease-sine);
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure)[data-corner="bl"] .hypertyr-badge-wing__inner,
+:is(.hypertyr-badge-slot, .hypertyr-figure)[data-corner="tl"] .hypertyr-badge-wing__inner {
+	transform: translateX(-8px);
+}
+
+.hypertyr-badge-wing__row {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 0 11px 0 16px;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure)[data-corner="bl"] .hypertyr-badge-wing__row,
+:is(.hypertyr-badge-slot, .hypertyr-figure)[data-corner="tl"] .hypertyr-badge-wing__row {
+	padding: 0 16px 0 11px;
+}
+
+.hypertyr-badge-wing__label {
+	font-size: 11.5px;
+	font-weight: 800;
+	letter-spacing: 0.045em;
+	line-height: 1;
+	color: var(--badge-fg);
+}
+
+.hypertyr-badge-wing__sep {
+	width: 1px;
+	height: 15px;
+	background: var(--badge-divider);
+	flex-shrink: 0;
+}
+
+.hypertyr-badge-wing__meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 10.8px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--badge-fg-muted);
+}
+
+.hypertyr-badge-wing__meta-text.is-strong {
+	font-weight: 700;
+	color: var(--badge-fg);
+}
+
+svg.hypertyr-badge-wing__icon {
+	display: block;
+	width: 13px;
+	height: 13px;
+	flex-shrink: 0;
+	color: var(--badge-seal-color);
+}
+
+svg.hypertyr-detect-lockup {
+	display: inline-block;
+	height: 9.5px;
+	width: auto;
+	vertical-align: middle;
+	color: var(--badge-fg);
+	flex-shrink: 0;
+}
+
+svg.hypertyr-detect-lockup .hypertyr-tyr {
+	fill: var(--hypertyr-green-bright);
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[data-scheme="light"] svg.hypertyr-detect-lockup .hypertyr-tyr {
+	fill: var(--hypertyr-green);
+}
+
+/* Hover expansion gates to fine pointers so touch never double-taps. */
+@media (hover: hover) and (pointer: fine) {
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-shell,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-shell,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[aria-expanded="true"] .hypertyr-badge-shell {
+		background: var(--badge-bg);
+		box-shadow:
+			inset 0 0 0 1.5px rgb(var(--hypertyr-glow-rgb) / 88%),
+			inset 0 1px 0 rgb(255 255 255 / 22%),
+			0 4px 14px rgb(24 22 17 / 32%);
+	}
+
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-glow,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-glow,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[aria-expanded="true"] .hypertyr-badge-glow {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		transition:
+			opacity 420ms var(--hypertyr-ease-quart),
+			transform 520ms var(--hypertyr-ease);
+	}
+
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-wing,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-wing,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[aria-expanded="true"] .hypertyr-badge-wing {
+		grid-template-columns: 1fr;
+		transition: grid-template-columns 420ms var(--hypertyr-ease);
+	}
+
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-wing__inner,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-wing__inner,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[aria-expanded="true"] .hypertyr-badge-wing__inner {
+		opacity: 1;
+		transform: translateX(0);
+		transition:
+			opacity 240ms ease 90ms,
+			transform 360ms var(--hypertyr-ease) 55ms;
+	}
+
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-medal,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-medal,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[aria-expanded="true"] .hypertyr-badge-medal {
+		transform: scale(0.92);
+	}
+
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-capsule,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-capsule,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[aria-expanded="true"] .hypertyr-badge-capsule {
+		opacity: 0;
+		transform: scale(0.82);
+	}
+
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-mark,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-mark,
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn[aria-expanded="true"] .hypertyr-badge-mark {
+		transform: translateY(18px) scale(1.06);
+	}
+
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:hover .hypertyr-badge-sheen::after {
+		animation: hypertyr-badge-sheen 680ms var(--hypertyr-ease) 120ms 1 both;
+	}
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:active {
+	transform: scale(0.975);
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus:not(:focus-visible) {
+	outline: none !important;
+}
+
+:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-shell {
+	outline: 2px solid var(--hypertyr-glow) !important;
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	:is(.hypertyr-badge-slot, .hypertyr-figure) button.hypertyr-badge-btn:focus-visible .hypertyr-badge-shell {
+		outline-color: Highlight !important;
+	}
+}
+
+@keyframes hypertyr-badge-sheen {
+	0% {
+		opacity: 0;
+		transform: translateX(0) skewX(-18deg);
+	}
+
+	25% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateX(460%) skewX(-18deg);
+	}
+}
+
+/* Uses JS data-tile steps because container-type collapsed theme images. */
+.hypertyr-badge-slot[data-tile="compact"] button.hypertyr-badge-btn {
+	--badge-h: calc(var(--hypertyr-badge-h, 36px) * 0.82);
+	--badge-inset: 8px;
+}
+
+.hypertyr-badge-slot[data-tile="compact"] button.hypertyr-badge-btn .hypertyr-badge-wing,
+.hypertyr-badge-slot[data-tile="micro"] button.hypertyr-badge-btn .hypertyr-badge-wing {
+	display: none;
+}
+
+.hypertyr-badge-slot[data-tile="micro"] button.hypertyr-badge-btn {
+	--badge-h: 28px;
+	--badge-inset: 6px;
+}
+
+.hypertyr-badge-slot[data-tile="micro"] button.hypertyr-badge-btn .hypertyr-badge-capsule {
+	display: none;
+}
+
+.hypertyr-badge-slot[data-tile="micro"] button.hypertyr-badge-btn .hypertyr-badge-mark {
+	transform: translateY(18px) scale(1.06);
+}

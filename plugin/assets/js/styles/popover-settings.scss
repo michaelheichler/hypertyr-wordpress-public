@@ -1,0 +1,295 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-popover-items {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 4px;
+		padding: 0;
+	}
+}
+
+.hypertyr-ppv {
+	position: sticky;
+	top: 56px;
+	display: grid;
+	gap: 14px;
+	align-content: start;
+	margin: 0;
+	padding: 24px;
+	border-radius: 14px;
+	background:
+		radial-gradient(circle at 18% 12%, rgb(16 112 124 / 38%), transparent 54%),
+		radial-gradient(circle at 86% 82%, rgb(4 198 84 / 22%), transparent 52%),
+		linear-gradient(145deg, #273236, #182022);
+}
+
+// Because the burned capsule sits on the badge, the stage mirrors its geometry.
+.hypertyr-ppv__stage {
+	--pill: 44px;
+	position: relative;
+	max-width: 336px;
+	overflow: hidden;
+	border-radius: 12px;
+	aspect-ratio: 3 / 2;
+	box-shadow: 0 4px 18px rgb(0 0 0 / 32%);
+}
+
+.hypertyr-ppv__photo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.hypertyr-ppv__marks {
+	position: absolute;
+	bottom: 12px;
+	left: 12px;
+	display: grid;
+	gap: 6px;
+	justify-items: start;
+}
+
+.hypertyr-ppv__medal {
+	display: block;
+	width: 48px;
+	height: 48px;
+	filter: drop-shadow(0 2px 8px rgb(0 0 0 / 36%));
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.hypertyr-ppv__pill {
+	display: block;
+	height: var(--pill);
+}
+
+.hypertyr-ppv__capsule {
+	display: inline-flex;
+	gap: 0.45em;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: calc(var(--pill) * 0.52);
+	padding: 0 calc(var(--pill) * 0.3);
+	border-radius: 999px;
+	background: var(--htyr-ink-band);
+	color: var(--htyr-paper);
+	font: 500 calc(var(--pill) * 0.33) / 1.25 "Fira Sans", sans-serif;
+	white-space: nowrap;
+	animation: hypertyr-settle 220ms var(--htyr-ease);
+
+	b {
+		font-weight: 600;
+	}
+}
+
+.hypertyr-ppv__capsule-who {
+	opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-ppv__capsule {
+		animation: none;
+	}
+}
+
+.hypertyr-ppv__card {
+	max-width: 312px;
+	padding: 16px 18px 18px;
+	border: 1px solid rgb(255 255 255 / 58%);
+	border-radius: 16px;
+	background: rgb(255 253 247 / 80%);
+	color: var(--htyr-ink-band);
+	font-size: 13px;
+	line-height: 1.5;
+	backdrop-filter: blur(22px) saturate(160%);
+	-webkit-backdrop-filter: blur(22px) saturate(160%);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 70%),
+		0 8px 32px rgb(0 0 0 / 28%);
+
+	@at-root [data-hypertyr-theme="dark"] & {
+		border-color: rgb(255 255 255 / 18%);
+		background: rgb(24 22 17 / 78%);
+		color: var(--htyr-paper);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 12%),
+			0 10px 36px rgb(0 0 0 / 45%);
+
+		.hypertyr-ppv__by,
+		.hypertyr-ppv__proof,
+		.hypertyr-ppv__facts + .hypertyr-ppv__facts {
+			border-top-color: rgb(255 255 255 / 12%);
+		}
+
+		.hypertyr-ppv__by {
+			color: var(--htyr-paper);
+		}
+
+		.hypertyr-ppv__facts dt,
+		.hypertyr-ppv__foot,
+		.hypertyr-ppv__credit-who,
+		.hypertyr-ppv__blocked {
+			color: rgb(255 253 247 / 72%);
+		}
+
+		.hypertyr-ppv__link {
+			background: rgb(255 255 255 / 10%);
+			box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+			color: var(--htyr-paper);
+		}
+
+		.hypertyr-ppv__download {
+			background: var(--htyr-paper);
+			color: var(--htyr-ink-band);
+		}
+	}
+}
+
+.hypertyr-ppv__by {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 10px 0 0;
+	padding: 10px 0 8px;
+	border-top: 1px solid rgb(24 22 17 / 10%);
+	color: var(--htyr-ink-band);
+	font-size: 12px;
+	font-weight: 600;
+
+	img {
+		width: auto;
+		height: 18px;
+	}
+}
+
+.hypertyr-ppv__title {
+	margin: 0 0 2px;
+	color: var(--htyr-authentic-text);
+	font-family: var(--htyr-heading);
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+
+.hypertyr-ppv__facts {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+
+	div {
+		display: grid;
+		grid-template-columns: 126px 1fr;
+		gap: 12px;
+	}
+
+	dt {
+		color: #5b5850;
+	}
+
+	dd {
+		margin: 0;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.hypertyr-ppv__proof {
+	display: flex;
+	gap: 14px;
+	align-items: stretch;
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid rgb(24 22 17 / 10%);
+
+	> div {
+		flex: 1 1 auto;
+		min-width: 0;
+		width: 100%;
+		display: grid;
+		gap: 8px;
+		align-content: center;
+	}
+}
+
+.hypertyr-ppv__qr {
+	flex: none;
+	align-self: center;
+	width: 84px;
+	height: 84px;
+	border-radius: 6px;
+	background: #fff;
+	fill: var(--htyr-ink-band);
+	shape-rendering: crispedges;
+}
+
+.hypertyr-ppv__facts + .hypertyr-ppv__facts {
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px solid rgb(24 22 17 / 10%);
+}
+
+.hypertyr-ppv__link,
+.hypertyr-ppv__download {
+	box-sizing: border-box;
+	padding: 8px 12px;
+	border-radius: 10px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.hypertyr-ppv__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	text-align: center;
+	background: rgb(255 255 255 / 55%);
+	box-shadow: inset 0 0 0 1px rgb(24 22 17 / 18%);
+}
+
+.hypertyr-ppv__download {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-width: 0;
+	padding-inline: 8px;
+	background: var(--htyr-ink-band);
+	color: var(--htyr-paper);
+
+	.hypertyr-ppv__icon {
+		margin-top: 0;
+	}
+}
+
+.hypertyr-ppv__downloads {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	width: 100%;
+}
+
+.hypertyr-ppv__foot {
+	margin: 10px 0 0;
+	color: #5b5850;
+	font-family: var(--htyr-heading);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-align: right;
+}
+
+.hypertyr-ppv figcaption {
+	color: rgb(255 253 247 / 80%);
+	font-size: 12px;
+}

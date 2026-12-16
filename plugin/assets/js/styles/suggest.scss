@@ -1,0 +1,153 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-suggest {
+	display: grid;
+	gap: 6px;
+}
+
+.hypertyr-suggest__box {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 40px;
+	box-sizing: border-box;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: var(--htyr-surface);
+
+	&:focus-within {
+		border-color: var(--htyr-action);
+		box-shadow: 0 0 0 1px var(--htyr-action);
+	}
+
+	&.is-glowing {
+		animation: hypertyr-glow 1.6s var(--htyr-ease, ease-out);
+	}
+}
+
+// Because the ring must answer the jump, it pulses twice and then settles.
+@keyframes hypertyr-glow {
+
+	0%,
+	50% {
+		box-shadow: 0 0 0 1px var(--htyr-action), 0 0 0 6px color-mix(in srgb, var(--htyr-brand) 38%, transparent);
+	}
+
+	25%,
+	75% {
+		box-shadow: 0 0 0 1px var(--htyr-action), 0 0 0 2px color-mix(in srgb, var(--htyr-brand) 20%, transparent);
+	}
+
+	100% {
+		box-shadow: 0 0 0 1px var(--htyr-action);
+	}
+}
+
+// Because animationend must still clear the class, the ring holds still.
+@keyframes hypertyr-glow-still {
+
+	0%,
+	100% {
+		box-shadow: 0 0 0 1px var(--htyr-action), 0 0 0 4px color-mix(in srgb, var(--htyr-brand) 30%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-suggest__box.is-glowing {
+		animation: hypertyr-glow-still 1.6s linear;
+	}
+}
+
+// Because the ghost text must sit exactly behind the typed letters.
+.hypertyr-suggest__mirror,
+.hypertyr-suggest .hypertyr-suggest__input {
+	padding: 0 12px;
+	font: inherit;
+	font-size: 14px;
+	letter-spacing: normal;
+}
+
+.hypertyr-suggest__mirror {
+	position: absolute;
+	inset: 0 auto 0 0;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	white-space: pre;
+	pointer-events: none;
+}
+
+.hypertyr-suggest__typed {
+	visibility: hidden;
+}
+
+.hypertyr-suggest__ghost {
+	color: #6f7378;
+}
+
+.hypertyr-suggest .hypertyr-suggest__input {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	min-height: 38px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+
+	&:focus {
+		outline: none;
+		box-shadow: none;
+	}
+}
+
+.hypertyr-panel .hypertyr-suggest,
+.hypertyr-wizard .hypertyr-suggest {
+
+	.hypertyr-suggest__input {
+		color: var(--htyr-ink);
+	}
+
+	.hypertyr-suggest__ghost {
+		color: var(--htyr-muted);
+	}
+
+	.hypertyr-suggest__box:focus-within {
+		border-color: var(--htyr-selected);
+		box-shadow: 0 0 0 1px var(--htyr-selected);
+	}
+}
+
+.hypertyr-suggest__use {
+	display: inline-flex;
+	flex: none;
+	gap: 6px;
+	align-items: center;
+	margin-right: 6px;
+	padding: 4px 8px;
+	border: 1px solid var(--htyr-line);
+	border-radius: 999px;
+	background: var(--htyr-sunken);
+	color: var(--htyr-ink);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+
+	&:hover {
+		border-color: var(--htyr-action);
+		color: var(--htyr-action);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--htyr-action);
+		outline-offset: 2px;
+	}
+
+	kbd {
+		padding: 0 4px;
+		border-radius: 3px;
+		background: var(--htyr-surface);
+		box-shadow: inset 0 0 0 1px var(--htyr-line);
+		font: 500 10px/1.6 var(--htyr-mono, monospace);
+	}
+}
+

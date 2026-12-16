@@ -1,0 +1,229 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-welcome {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+	gap: 32px;
+	align-items: center;
+	box-sizing: border-box;
+	margin: 0 0 24px;
+	padding: 40px 48px;
+	overflow: hidden;
+	color: var(--htyr-paper);
+	background:
+		radial-gradient(520px 320px at 88% 50%, rgb(4 198 84 / 16%), transparent 70%),
+		radial-gradient(360px 240px at 0% 0%, rgb(255 253 247 / 5%), transparent 70%),
+		var(--htyr-ink-band);
+	border: 1px solid rgb(255 253 247 / 8%);
+	border-radius: var(--htyr-radius);
+	animation: hypertyr-welcome-in 700ms var(--htyr-ease) both;
+}
+
+.hypertyr-welcome__mark {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 20px;
+	color: var(--htyr-paper);
+	background: rgb(255 253 247 / 6%);
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 2px var(--htyr-brand);
+}
+
+.hypertyr-welcome__pin {
+	width: 30px;
+	height: 30px;
+}
+
+.hypertyr-welcome__title {
+	max-width: 24ch;
+	margin: 0;
+	font-family: var(--htyr-heading);
+	font-size: clamp(28px, 3.4vw, 44px);
+	font-weight: 600;
+	line-height: 1.06;
+	letter-spacing: -0.025em;
+	color: var(--htyr-paper);
+	text-wrap: balance;
+}
+
+.hypertyr-welcome__term {
+	white-space: nowrap;
+}
+
+// Because hypertyr frames images, focus corners frame the promise.
+.hypertyr-welcome__count {
+	position: relative;
+	display: block;
+	width: fit-content;
+	margin: 0.14em 0 0 -0.32em;
+	padding: 0.1em 0.32em 0.14em;
+	color: var(--htyr-brand);
+}
+
+.hypertyr-welcome__count::before,
+.hypertyr-welcome__count::after {
+	position: absolute;
+	width: 0.3em;
+	height: 0.3em;
+	content: "";
+	border: 0 solid var(--htyr-brand);
+	animation: hypertyr-welcome-lock 900ms var(--htyr-ease) 650ms both;
+}
+
+.hypertyr-welcome__count::before {
+
+	--htyr-lock-from: -0.4em, -0.4em;
+	top: 0;
+	left: 0;
+	border-width: 0.07em 0 0 0.07em;
+}
+
+.hypertyr-welcome__count::after {
+
+	--htyr-lock-from: 0.4em, 0.4em;
+	right: 0;
+	bottom: 0;
+	border-width: 0 0.07em 0.07em 0;
+}
+
+.hypertyr-welcome__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.hypertyr-welcome .hypertyr-welcome__connect.components-button.is-secondary {
+	color: var(--htyr-paper);
+	background: transparent;
+	box-shadow: inset 0 0 0 1px rgb(255 253 247 / 40%);
+}
+
+.hypertyr-welcome .hypertyr-welcome__connect.components-button.is-secondary:hover {
+	color: var(--htyr-paper);
+	background: rgb(255 253 247 / 8%);
+}
+
+.hypertyr-welcome .components-button:focus-visible {
+	outline: 2px solid var(--htyr-brand);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.hypertyr-welcome__pills {
+	display: grid;
+	gap: 14px;
+	justify-items: start;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hypertyr-welcome__pill {
+	margin: 0;
+	animation: hypertyr-welcome-pill 900ms var(--htyr-ease) both;
+}
+
+.hypertyr-welcome__pill:nth-child(1) {
+	margin-left: 8%;
+	animation-delay: 180ms;
+}
+
+.hypertyr-welcome__pill:nth-child(2) {
+	margin-left: 22%;
+	animation-delay: 300ms;
+}
+
+.hypertyr-welcome__pill:nth-child(3) {
+	margin-left: 0;
+	animation-delay: 420ms;
+}
+
+.hypertyr-welcome__pill img,
+.hypertyr-welcome__pill svg {
+	display: block;
+	width: auto;
+	height: 58px;
+	filter: drop-shadow(0 6px 16px rgb(0 0 0 / 35%));
+}
+
+.hypertyr-welcome__close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	color: rgb(255 253 247 / 72%);
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+	border-radius: 50%;
+}
+
+.hypertyr-welcome__close:hover {
+	color: var(--htyr-paper);
+	background: rgb(255 253 247 / 8%);
+}
+
+.hypertyr-welcome__close:focus-visible {
+	outline: 2px solid var(--htyr-brand);
+	outline-offset: 2px;
+}
+
+.hypertyr-welcome__close svg {
+	width: 18px;
+	height: 18px;
+}
+
+@keyframes hypertyr-welcome-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+@keyframes hypertyr-welcome-pill {
+
+	from {
+		opacity: 0;
+		filter: blur(6px);
+		transform: translateX(24px);
+	}
+}
+
+@keyframes hypertyr-welcome-lock {
+
+	from {
+		opacity: 0;
+		transform: translate(var(--htyr-lock-from));
+	}
+}
+
+@media (max-width: 782px) {
+
+	.hypertyr-welcome {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 28px 20px;
+	}
+
+	.hypertyr-welcome__pill img,
+	.hypertyr-welcome__pill svg {
+		height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-welcome,
+	.hypertyr-welcome__pill,
+	.hypertyr-welcome__count::before,
+	.hypertyr-welcome__count::after {
+		animation: none;
+	}
+}

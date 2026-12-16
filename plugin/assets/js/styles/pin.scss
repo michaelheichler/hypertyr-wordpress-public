@@ -1,0 +1,174 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+@use "mixins" as *;
+
+.hypertyr-pin-host {
+	--htyr-pin-edge: 0 0 0 0 transparent;
+	--htyr-pin-focus: var(--htyr-brand-deep);
+	position: fixed;
+	z-index: 99980;
+	inset-inline-end: 24px;
+	bottom: 24px;
+
+	&[data-hypertyr-theme="dark"] {
+		--htyr-pin-edge: 0 0 0 1px var(--htyr-line);
+		--htyr-pin-focus: var(--htyr-brand);
+	}
+}
+
+// Because only the Pin can resume earlier batches from the upload screen.
+body:not(.hypertyr-wizard-takeover):has(.hypertyr-wizard) .hypertyr-pin-host,
+body:has(.hypertyr-wizard:not([data-step="select"])) .hypertyr-pin-host {
+	display: none;
+}
+
+.hypertyr-pin {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	gap: 12px;
+	color: var(--htyr-paper);
+	text-decoration: none;
+	animation: hypertyr-pin-arrive 320ms var(--htyr-ease) both;
+
+	&:focus {
+		box-shadow: none;
+		outline: none;
+	}
+}
+
+.hypertyr-pin__disc {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--htyr-ink-band);
+	box-shadow: var(--htyr-pin-edge), 0 1px 2px rgb(24 22 17 / 20%), 0 3px 8px rgb(24 22 17 / 14%);
+	transition: transform 160ms var(--htyr-ease), box-shadow 160ms var(--htyr-ease);
+
+	.hypertyr-pin:hover &,
+	.hypertyr-pin:focus-visible & {
+		box-shadow: var(--htyr-pin-edge), 0 2px 4px rgb(24 22 17 / 24%), 0 6px 14px rgb(24 22 17 / 18%);
+		transform: translateY(-1px);
+	}
+
+	.hypertyr-pin:focus-visible & {
+		outline: 2px solid var(--htyr-pin-focus);
+		outline-offset: 3px;
+	}
+}
+
+.hypertyr-pin__ring {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+	fill: none;
+	stroke-width: 3;
+}
+
+.hypertyr-pin__track {
+	stroke: var(--htyr-paper);
+	stroke-opacity: 0.18;
+}
+
+.hypertyr-pin__progress {
+	stroke: var(--htyr-brand);
+	stroke-dasharray: 100;
+	stroke-linecap: round;
+	transition: stroke-dashoffset 480ms var(--htyr-ease);
+
+	.is-running & {
+		animation: hypertyr-pin-breathe 1.8s ease-in-out infinite;
+	}
+}
+
+.hypertyr-pin__mark {
+	width: auto;
+	height: 26px;
+	color: var(--htyr-paper);
+}
+
+.hypertyr-pin__count {
+	position: absolute;
+	top: -4px;
+	inset-inline-end: -4px;
+	display: grid;
+	place-items: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 5px;
+	box-sizing: border-box;
+	border: 2px solid var(--htyr-ink-band);
+	border-radius: 999px;
+	background: var(--htyr-brand);
+	color: var(--htyr-ink-band);
+	font-family: var(--htyr-heading);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.hypertyr-pin__label {
+
+	@include hypertyr-visually-hidden;
+
+	.hypertyr-pin:hover &,
+	.hypertyr-pin:focus-visible & {
+		position: static;
+		display: grid;
+		width: auto;
+		max-width: 260px;
+		height: auto;
+		padding: 8px 14px;
+		overflow: visible;
+		clip-path: none;
+		border-radius: var(--htyr-radius);
+		background: var(--htyr-ink-band);
+		box-shadow: 0 1px 2px rgb(24 22 17 / 20%), 0 3px 8px rgb(24 22 17 / 14%);
+		color: var(--htyr-paper);
+		font-size: 13px;
+		line-height: 1.45;
+		opacity: 1;
+	}
+}
+
+.hypertyr-pin__title {
+	font-family: var(--htyr-heading);
+	font-weight: 600;
+}
+
+@keyframes hypertyr-pin-arrive {
+
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.92);
+	}
+}
+
+@keyframes hypertyr-pin-breathe {
+
+	50% {
+		opacity: 0.55;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-pin,
+	.hypertyr-pin *,
+	.hypertyr-pin *::before,
+	.hypertyr-pin *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.hypertyr-pin:hover .hypertyr-pin__disc,
+	.hypertyr-pin:focus-visible .hypertyr-pin__disc {
+		transform: none;
+	}
+}

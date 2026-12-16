@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+#hypertyr-popover-root .hypertyr-pop,
+.hypertyr-figure .hypertyr-pop {
+	width: min(376px, calc(100vw - 16px), var(--hypertyr-view-width, 376px));
+	min-width: min(300px, calc(100vw - 16px), var(--hypertyr-view-width, 300px));
+}
+
+#hypertyr-popover-root .hypertyr-pop__scroll,
+.hypertyr-figure .hypertyr-pop__scroll {
+	overflow-wrap: break-word;
+}
+
+/* Because overflow widens a phone's layout viewport, JS sizes the sheet. */
+@media (max-width: 480px) {
+	#hypertyr-popover-root .hypertyr-pop,
+	.hypertyr-figure .hypertyr-pop {
+		position: fixed;
+		inset: var(--hypertyr-sheet-top, auto) auto var(--hypertyr-sheet-bottom, 8px) var(--hypertyr-sheet-left, 8px) !important;
+		width: var(--hypertyr-sheet-width, calc(100vw - 16px));
+		min-width: 0;
+		max-width: calc(100vw - 16px);
+		max-height: var(--hypertyr-sheet-max-height, 82dvh);
+	}
+
+	#hypertyr-popover-root .hypertyr-pop__proof > svg,
+	.hypertyr-figure .hypertyr-pop__proof > svg {
+		display: none;
+	}
+
+	#hypertyr-popover-root .hypertyr-pop__qr-mobile,
+	.hypertyr-figure .hypertyr-pop__qr-mobile {
+		display: flex;
+	}
+}
+
+/* Because Big and Small share one row beside the QR code. */
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__actions,
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__actions {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__actions > *,
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__actions > * {
+	grid-column: 1 / -1;
+}
+
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__actions > a[download]:has(+ a[download]),
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__actions > a[download] + a[download],
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__actions > a[download]:has(+ a[download]),
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__actions > a[download] + a[download] {
+	grid-column: auto;
+	gap: 6px;
+	justify-content: center;
+	padding-inline: 8px;
+}
+
+/* Because core stretches tile links and images under :not(#individual-image). */
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__proof > .hypertyr-pop__actions:not(#individual-image) > a.hypertyr-pop__action,
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__proof > .hypertyr-pop__actions:not(#individual-image) > a.hypertyr-pop__action {
+	flex: none;
+	width: 100%;
+	height: auto;
+	object-fit: fill;
+}
+
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__foot:not(#individual-image) > a.hypertyr-pop__site,
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__head:not(#individual-image) > img.hypertyr-pop__mark,
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__foot:not(#individual-image) > a.hypertyr-pop__site,
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__head:not(#individual-image) > img.hypertyr-pop__mark {
+	flex: none;
+	width: auto;
+	height: auto;
+	object-fit: fill;
+}

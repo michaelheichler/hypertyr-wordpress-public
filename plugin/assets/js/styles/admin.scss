@@ -1,0 +1,301 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+@use "mixins" as *;
+@use "service";
+
+@font-face {
+	font-family: "Fira Sans";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url(../../fonts/fira-sans-500-latin.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Fira Sans";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url(../../fonts/fira-sans-600-latin.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Fira Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url(../../fonts/fira-sans-700-latin.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Fira Mono";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url(../../fonts/fira-mono-500-latin.woff2) format("woff2");
+}
+
+.hypertyr-root,
+.hypertyr-app,
+.hypertyr-chips {
+	--htyr-brand: #04c654;
+	--htyr-brand-deep: #039640;
+	--htyr-action: #027833;
+	--htyr-action-hover: #055727;
+	--htyr-ink-band: #181611;
+	--htyr-paper: #fffdf7;
+	--htyr-ink: #1e1e1e;
+	--htyr-muted: #50575e;
+	--htyr-line: #dcdcde;
+	--htyr-line-soft: #ebebec;
+	--htyr-surface: #fff;
+	--htyr-sunken: #f6f7f7;
+	--htyr-authentic: #10707c;
+	--htyr-authentic-text: #10707c;
+	--htyr-authentic-tint: #ecf2ed;
+	--htyr-authentic-line: #c5dcd9;
+	--htyr-leaning-authentic: #3e97a0;
+	--htyr-leaning-authentic-text: #2e7178;
+	--htyr-leaning-authentic-tint: #f0f5f0;
+	--htyr-leaning-authentic-line: #c9e2e4;
+	--htyr-diffuse: #7a8280;
+	--htyr-diffuse-text: #636968;
+	--htyr-diffuse-tint: #f4f3ed;
+	--htyr-diffuse-line: #d8d6cf;
+	--htyr-inconclusive: var(--htyr-diffuse);
+	--htyr-inconclusive-text: var(--htyr-diffuse-text);
+	--htyr-inconclusive-tint: var(--htyr-diffuse-tint);
+	--htyr-inconclusive-line: var(--htyr-diffuse-line);
+	--htyr-leaning-synthetic: #7c6bb0;
+	--htyr-leaning-synthetic-text: #6f5ca8;
+	--htyr-leaning-synthetic-tint: #f5f1f1;
+	--htyr-leaning-synthetic-line: #d9d2ec;
+	--htyr-synthetic: #53409b;
+	--htyr-synthetic-text: #53409b;
+	--htyr-synthetic-tint: #f1eef0;
+	--htyr-synthetic-line: #cbc2e6;
+	--htyr-uncertain: var(--htyr-diffuse-text);
+	--htyr-uncertain-tint: var(--htyr-diffuse-tint);
+	--htyr-pending: #646970;
+	--htyr-pending-tint: #f0f0f1;
+	--htyr-selected: #027833;
+	--htyr-selected-tint: rgb(2 120 51 / 7%);
+	--htyr-on-selected: #fff;
+	--htyr-on-action: #fff;
+	--htyr-destructive: #b32d2e;
+	--htyr-destructive-hover: #8a2424;
+	--htyr-warn-bg: #fcf4e3;
+	--htyr-warn-line: #e8c77a;
+	--htyr-warn-text: #6b4a07;
+	--htyr-warn-on-ink: #f0b849;
+	--htyr-heading: "Fira Sans", -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+	--htyr-mono: "Fira Mono", ui-monospace, "SFMono-Regular", menlo, consolas, monospace;
+	--htyr-radius: 8px;
+	--htyr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-hypertyr-theme="dark"] {
+	--htyr-ink: #f0f0f1;
+	--htyr-muted: #c3c4c7;
+	--htyr-line: rgb(255 255 255 / 16%);
+	--htyr-line-soft: rgb(255 255 255 / 9%);
+	--htyr-surface: rgb(255 255 255 / 4%);
+	--htyr-sunken: rgb(0 0 0 / 22%);
+	--htyr-authentic-text: #179faf;
+	--htyr-authentic-tint: #1c2928;
+	--htyr-authentic-line: #179faf;
+	--htyr-leaning-authentic-text: #43a3ac;
+	--htyr-leaning-authentic-tint: #222e2d;
+	--htyr-leaning-authentic-line: #43a3ac;
+	--htyr-diffuse-text: #8f9694;
+	--htyr-diffuse-tint: #2b2b28;
+	--htyr-diffuse-line: #8f9694;
+	--htyr-inconclusive-text: var(--htyr-diffuse-text);
+	--htyr-inconclusive-tint: var(--htyr-diffuse-tint);
+	--htyr-inconclusive-line: var(--htyr-diffuse-line);
+	--htyr-leaning-synthetic-text: #998bc1;
+	--htyr-leaning-synthetic-tint: #2b282f;
+	--htyr-leaning-synthetic-line: #998bc1;
+	--htyr-synthetic-text: #9283cc;
+	--htyr-synthetic-tint: #25222c;
+	--htyr-synthetic-line: #9283cc;
+	--htyr-uncertain: var(--htyr-diffuse-text);
+	--htyr-uncertain-tint: var(--htyr-diffuse-tint);
+	--htyr-pending: #c3c4c7;
+	--htyr-pending-tint: rgb(255 255 255 / 8%);
+	--htyr-selected: #04c654;
+	--htyr-selected-tint: rgb(4 198 84 / 12%);
+	--htyr-on-selected: #181611;
+	--htyr-on-action: #fff;
+	--htyr-destructive: #d63638;
+	--htyr-destructive-hover: #b32d2e;
+	--htyr-warn-bg: rgb(240 184 73 / 12%);
+	--htyr-warn-line: rgb(240 184 73 / 38%);
+	--htyr-warn-text: #f5cc74;
+	color: var(--htyr-ink);
+}
+
+.hypertyr-field-label {
+	font-family: var(--htyr-heading);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--htyr-ink);
+}
+
+.hypertyr-mono {
+	font-family: var(--htyr-mono);
+	font-size: 0.92em;
+	letter-spacing: 0;
+}
+
+.hypertyr-mono input {
+	font-family: var(--htyr-mono);
+}
+
+.hypertyr-muted {
+	color: var(--htyr-muted);
+}
+
+.hypertyr-chips {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	max-width: 100%;
+}
+
+.hypertyr-chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 22px;
+	padding: 0 8px;
+	border-radius: 999px;
+	font-family: var(--htyr-heading);
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	line-height: 1;
+	white-space: nowrap;
+	text-transform: uppercase; /* unslop-anything-ignore tracked-caps-label */
+}
+
+.hypertyr-chip-art {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 24px;
+	object-fit: contain;
+	object-position: left center;
+}
+
+.hypertyr-chip--verdict,
+.hypertyr-chip--state {
+	text-transform: none;
+	letter-spacing: 0.01em;
+	font-size: 11.5px;
+	font-weight: 500;
+}
+
+.hypertyr-chip--is-authentic {
+	background: var(--htyr-authentic-tint);
+	color: var(--htyr-authentic-text);
+}
+
+.hypertyr-chip--is-leaning_authentic {
+	background: var(--htyr-leaning-authentic-tint);
+	color: var(--htyr-leaning-authentic-text);
+}
+
+.hypertyr-chip--is-leaning_synthetic {
+	background: var(--htyr-leaning-synthetic-tint);
+	color: var(--htyr-leaning-synthetic-text);
+}
+
+.hypertyr-chip--is-synthetic {
+	background: var(--htyr-synthetic-tint);
+	color: var(--htyr-synthetic-text);
+}
+
+.hypertyr-chip--is-diffuse,
+.hypertyr-chip--is-inconclusive,
+.hypertyr-chip--is-mislabel {
+	background: var(--htyr-diffuse-tint);
+	color: var(--htyr-diffuse-text);
+}
+
+.hypertyr-chip--is-pending,
+.hypertyr-chip--is-failed {
+	background: var(--htyr-pending-tint);
+	color: var(--htyr-pending);
+}
+
+.hypertyr-chip-empty {
+	color: #646970;
+	font-size: 12px;
+}
+
+.column-hypertyr {
+	width: 13em;
+}
+
+.hypertyr-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.hypertyr-status__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #8c8f94;
+}
+
+.hypertyr-status--ok .hypertyr-status__dot {
+	background: var(--htyr-brand);
+}
+
+.hypertyr-status--warn .hypertyr-status__dot {
+	background: #dba617;
+}
+
+.hypertyr-status--error .hypertyr-status__dot {
+	background: #e65054;
+}
+
+.hypertyr-help {
+	margin: 4px 0 0;
+	color: var(--htyr-muted);
+	font-size: 12px;
+	font-style: normal;
+}
+
+.hypertyr-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.hypertyr-inline-confirm {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	padding: 12px;
+	border-radius: 6px;
+	background: var(--htyr-sunken);
+}
+
+.hypertyr-inline-confirm > span {
+	flex: 1 1 100%;
+}
+
+.hypertyr-bulk-confirm p:first-child {
+	font-weight: 500;
+}
+
+.hypertyr-test-label {
+	flex: 1 1 100%;
+}

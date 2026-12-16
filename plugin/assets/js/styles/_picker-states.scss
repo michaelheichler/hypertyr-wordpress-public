@@ -1,0 +1,110 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+@use "mixins" as *;
+
+.hypertyr-picker__option.is-dimmed:not(.is-selected) {
+	border-style: dashed;
+	background: transparent;
+
+	// Because the pill words need 4.5:1 on light and dark grounds, 0.75 at least.
+	.hypertyr-picker__stage img {
+		opacity: 0.75;
+		filter: grayscale(1);
+		transition: opacity 160ms var(--htyr-ease);
+	}
+
+	&:hover .hypertyr-picker__stage img,
+	&:has(input:focus-visible) .hypertyr-picker__stage img {
+		opacity: 1;
+	}
+}
+
+.hypertyr-picker__option:has(input:disabled) {
+	cursor: not-allowed;
+}
+
+.hypertyr-picker__lock {
+	margin: 8px 0 0;
+	color: var(--htyr-ink);
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+.hypertyr-picker__unlock {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--htyr-selected);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid var(--htyr-selected);
+		outline-offset: 2px;
+	}
+}
+
+.hypertyr-picker__why {
+
+	@include hypertyr-visually-hidden;
+}
+
+.hypertyr-picker__option.is-check {
+
+	.hypertyr-picker__stage {
+		background: var(--htyr-ink-band);
+		color: var(--htyr-paper);
+	}
+
+	.hypertyr-picker__check {
+		border-color: color-mix(in srgb, var(--htyr-paper) 45%, transparent);
+	}
+}
+
+.hypertyr-check-card__brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.hypertyr-check-card__mark {
+	flex: none;
+	width: auto;
+	height: 26px;
+}
+
+.hypertyr-check-card__name {
+	font-family: var(--htyr-heading);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.hypertyr-picker__option.is-check.is-unavailable {
+	background: var(--htyr-surface);
+	cursor: not-allowed;
+
+	.hypertyr-picker__stage {
+		background: var(--htyr-sunken);
+		color: var(--htyr-muted);
+	}
+
+	.hypertyr-check-card__mark {
+		opacity: 0.45;
+		filter: grayscale(1);
+	}
+
+	.hypertyr-picker__text {
+		color: var(--htyr-uncertain);
+		font-weight: 500;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-picker__option.is-dimmed .hypertyr-picker__stage img {
+		transition: none;
+	}
+}

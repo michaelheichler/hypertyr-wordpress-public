@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-rights__ai {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 20px;
+}
+
+.hypertyr-protect-note {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	margin: 0;
+	color: var(--htyr-muted);
+	font-size: 12.5px;
+	line-height: 1.4;
+
+	a {
+		color: var(--htyr-action);
+		font-weight: 600;
+	}
+}
+
+.hypertyr-protect-note__logo {
+	flex: none;
+	height: auto;
+	color: var(--htyr-muted);
+}

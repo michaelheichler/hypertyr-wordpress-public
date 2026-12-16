@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+@use "wizard-shell";
+@use "wizard-upload";
+@use "wizard-decide";
+@use "wizard-done";
+@use "switch";
+
+@media (max-width: 600px) {
+
+	.hypertyr-wizard__band,
+	.hypertyr-stepper,
+	.hypertyr-wizard__stage {
+		padding-right: 16px;
+		padding-left: 16px;
+	}
+
+	.hypertyr-wizard-image {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hypertyr-wizard-image__thumb {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-wizard *,
+	.hypertyr-wizard *::before,
+	.hypertyr-wizard *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

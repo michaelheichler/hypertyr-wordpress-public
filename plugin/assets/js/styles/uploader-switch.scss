@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-uploader-switch {
+	display: grid;
+	gap: 6px;
+	margin-top: 20px;
+
+	.hypertyr-uploader-return & {
+		margin-top: 0;
+	}
+}
+
+.hypertyr-uploader-switch__action {
+	justify-self: start;
+}
+
+.hypertyr-uploader-switch__help {
+	max-width: 62ch;
+	margin: 0;
+	color: var(--htyr-muted);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.hypertyr-uploader-switch__error {
+	margin: 0;
+	color: var(--htyr-destructive);
+	font-size: 12.5px;
+}
+
+.hypertyr-uploader-return {
+	max-width: 720px;
+}
+
+.hypertyr-wizard .hypertyr-switch__help {
+	margin-left: 52px;
+}

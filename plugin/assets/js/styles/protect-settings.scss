@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-protect [data-mode="pictures"] > .hypertyr-protection__thumb,
+.hypertyr-protect [data-mode="site"] > .hypertyr-protection__thumb {
+	background: var(--htyr-ink-band);
+	box-shadow: 0 0 0 2px var(--htyr-brand), 0 2px 6px rgb(24 22 17 / 20%);
+}
+
+.hypertyr-protect .hypertyr-protection__track[data-mode="pictures"] > .hypertyr-protection__option[aria-checked="true"],
+.hypertyr-protect .hypertyr-protection__track[data-mode="site"] > .hypertyr-protection__option[aria-checked="true"] {
+	color: var(--htyr-paper);
+
+	svg {
+		color: var(--htyr-brand);
+	}
+}
+
+.hypertyr-protect__open {
+	stroke-dasharray: 2 2;
+}
+
+[data-mode="pictures"] > [aria-checked="true"] .hypertyr-protect__sun {
+	animation: hypertyr-close 600ms var(--spring) 220ms both;
+}
+
+[data-mode="site"] > [aria-checked="true"] .hypertyr-protect__lines {
+	stroke-dasharray: 6;
+	stroke-dashoffset: 6;
+	animation: hypertyr-write 600ms var(--settle) 350ms forwards;
+}
+
+.hypertyr-protect-card__says {
+	max-width: 560px;
+	margin: 12px 0 0;
+	color: var(--htyr-muted);
+	text-wrap: pretty;
+}
+
+.hypertyr-protect-card__notice {
+	max-width: 560px;
+	margin: 12px 0 0;
+}
+
+.hypertyr-protect [aria-disabled="true"] > .hypertyr-protection__thumb {
+	background: var(--htyr-sunken);
+	box-shadow: inset 0 0 0 1px var(--htyr-line);
+}
+
+.hypertyr-protect .hypertyr-protection__track[aria-disabled="true"] > button {
+	color: var(--htyr-muted);
+	cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-protect .hypertyr-protection__thumb,
+	.hypertyr-protect .hypertyr-protection__option,
+	.hypertyr-protect .hypertyr-protection__option svg *,
+	.hypertyr-protect__sun,
+	.hypertyr-protect__lines {
+		animation: none !important;
+		transition: none !important;
+		stroke-dashoffset: 0 !important;
+	}
+}

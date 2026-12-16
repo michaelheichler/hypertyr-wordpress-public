@@ -1,0 +1,181 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-wizard__all {
+	display: grid;
+	gap: 10px;
+	margin-bottom: 20px;
+	padding: 16px;
+	border-radius: var(--htyr-radius);
+	background: var(--htyr-sunken);
+
+	.hypertyr-picker__signal:empty {
+		display: none;
+	}
+}
+
+.hypertyr-wizard__all-title {
+	margin: 0;
+	color: var(--htyr-muted);
+	font-family: var(--htyr-heading);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+// Because the DETECT card and the publish switch span the same width below.
+.hypertyr-wizard .hypertyr-picker__labels {
+	grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+}
+
+.hypertyr-wizard__images {
+	display: grid;
+	gap: 16px;
+}
+
+.hypertyr-wizard-image {
+	display: grid;
+	grid-template-columns: 168px minmax(0, 1fr);
+	gap: 20px;
+	margin: 0;
+	padding: 16px;
+	border: 1px solid var(--htyr-line);
+	border-radius: var(--htyr-radius);
+	background: var(--htyr-surface);
+}
+
+.hypertyr-wizard-image__thumb {
+	width: 168px;
+	height: 168px;
+	border-radius: 6px;
+}
+
+.hypertyr-wizard-image__body {
+	display: grid;
+	align-content: start;
+	gap: 10px;
+	min-width: 0;
+}
+
+.hypertyr-wizard .hypertyr-wizard-image__title {
+	margin: 0;
+	color: var(--htyr-ink);
+	font-family: var(--htyr-heading);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.hypertyr-wizard-image__state {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--htyr-muted);
+
+	.components-spinner {
+		margin: 0;
+	}
+}
+
+.hypertyr-wizard-image__error {
+	color: var(--htyr-destructive);
+	font-size: 12.5px;
+}
+
+.hypertyr-wizard-image.is-checking {
+	grid-template-columns: 96px minmax(0, 1fr);
+	align-items: center;
+	border-style: dashed;
+
+	.hypertyr-wizard-image__thumb {
+		width: 96px;
+		height: 96px;
+	}
+}
+
+.hypertyr-wizard-image__result {
+	display: grid;
+	gap: 6px;
+}
+
+.hypertyr-wizard-image__verdict {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+}
+
+.hypertyr-wizard-image__publication {
+	margin-top: 12px;
+	padding: 16px;
+	border: 1px solid var(--htyr-line);
+	border-radius: 6px;
+	background: var(--htyr-sunken);
+}
+
+.hypertyr-wizard-image__certainty {
+	color: var(--htyr-muted);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+
+.hypertyr-wizard__shortfall {
+	max-width: 62ch;
+	margin: -8px 0 20px !important;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: var(--htyr-uncertain-tint);
+	color: var(--htyr-uncertain);
+	font-size: 13px;
+}
+
+.hypertyr-wizard__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 16px;
+	margin-top: 24px;
+	padding-top: 16px;
+	border-top: 1px solid var(--htyr-line-soft);
+}
+
+.hypertyr-wizard__note {
+	margin-right: auto !important;
+	color: var(--htyr-muted);
+}
+
+.hypertyr-wizard .hypertyr-wizard__skip.components-button {
+	height: 28px;
+	padding: 0 6px;
+	color: var(--htyr-muted);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+
+	&:hover:not(:disabled) {
+		background: transparent;
+		color: var(--htyr-ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+.hypertyr-wizard__link {
+	margin-right: auto;
+	color: var(--htyr-muted);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+
+	&:hover,
+	&:focus {
+		color: var(--htyr-ink);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--htyr-brand-deep);
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+}
+

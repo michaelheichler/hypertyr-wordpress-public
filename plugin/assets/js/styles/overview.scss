@@ -1,0 +1,243 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hypertyr-stat {
+	margin: 0;
+}
+
+.hypertyr-stat__body {
+	display: grid;
+	align-content: start;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 100%;
+	padding: 20px;
+	border: 1px solid var(--htyr-line);
+	border-radius: var(--htyr-radius);
+	background: var(--htyr-surface);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+	color: var(--htyr-ink);
+	text-decoration: none;
+}
+
+a.hypertyr-stat__body {
+	transition: border-color 160ms var(--htyr-ease);
+
+	&:hover {
+		border-color: var(--htyr-muted);
+		color: var(--htyr-ink);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--htyr-selected);
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+}
+
+.hypertyr-stat__number {
+	font-family: var(--htyr-heading);
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+
+	&.is-loading {
+		width: 48px;
+		height: 28px;
+		border-radius: 4px;
+		background: var(--htyr-sunken);
+	}
+}
+
+.hypertyr-stat__label {
+	color: var(--htyr-muted);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.hypertyr-stat__more {
+	color: var(--htyr-selected);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.hypertyr-recent__list {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hypertyr-recent__row {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 4px 16px;
+	margin: 0;
+	padding: 10px 0;
+	border-top: 1px solid var(--htyr-line-soft);
+
+	&:first-child {
+		border-top: 0;
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+}
+
+.hypertyr-recent__thumb {
+	display: block;
+	width: 40px;
+	height: 40px;
+	border-radius: 4px;
+	background: var(--htyr-sunken);
+	object-fit: cover;
+}
+
+.hypertyr-recent__title {
+	overflow: hidden;
+	color: var(--htyr-ink);
+	font-weight: 500;
+	text-decoration: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&:hover {
+		color: var(--htyr-ink);
+		text-decoration: underline;
+	}
+}
+
+.hypertyr-recent__date {
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.hypertyr-recent__empty {
+	margin: 0;
+}
+
+.hypertyr-group {
+	display: grid;
+	gap: 12px;
+	min-width: 0;
+	scroll-margin-top: 56px;
+}
+
+.hypertyr-group + .hypertyr-group {
+	margin-top: 8px;
+}
+
+.hypertyr-group__title {
+	margin: 0;
+	color: var(--htyr-ink);
+	font-family: var(--htyr-heading);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+}
+
+.hypertyr-group__lockup {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	color: var(--htyr-ink);
+}
+
+.hypertyr-group--repeats-title .components-card__body > .hypertyr-card__title:first-child {
+	display: none;
+}
+
+.hypertyr-sections {
+	padding: 20px 24px;
+	border: 1px solid var(--htyr-line);
+	border-radius: var(--htyr-radius);
+	background: var(--htyr-surface);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+}
+
+.hypertyr-sections__title {
+	margin: 0 0 12px;
+	color: var(--htyr-muted);
+	font-family: var(--htyr-heading);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.hypertyr-sections__list {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	a {
+		display: block;
+		padding: 6px 0;
+		color: var(--htyr-ink);
+		font-size: 13px;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--htyr-selected);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--htyr-selected);
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+	}
+}
+
+.hypertyr-sections__back {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--htyr-line-soft);
+}
+
+@media (max-width: 960px) {
+
+	.hypertyr-sections {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.hypertyr-connect__register .components-button {
+		height: auto;
+		min-height: 40px;
+		white-space: normal;
+	}
+
+	.hypertyr-recent__row {
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+	}
+
+	.hypertyr-recent__date {
+		grid-column: 2 / -1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	a.hypertyr-stat__body {
+		transition: none;
+	}
+}

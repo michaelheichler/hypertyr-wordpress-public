@@ -1,0 +1,142 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-tests__lede {
+	max-width: 62ch;
+	margin: 0 0 20px;
+}
+
+.hypertyr-tests__controls {
+	display: grid;
+	gap: 24px;
+}
+
+.hypertyr-roles {
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 8px;
+		padding: 0;
+	}
+}
+
+.hypertyr-roles__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.hypertyr-roles--pair {
+	max-width: 520px;
+
+	.hypertyr-roles__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.hypertyr-roles__option {
+	position: relative;
+
+	input {
+		position: absolute;
+		top: 0;
+		left: 0;
+		margin: 0;
+		opacity: 0;
+	}
+}
+
+.hypertyr-roles__tile {
+	display: grid;
+	gap: 4px;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 12px 14px;
+	border: 1px solid var(--htyr-line);
+	border-radius: 6px;
+	background: var(--htyr-surface);
+	cursor: pointer;
+	transition: border-color 160ms var(--htyr-ease), background-color 160ms var(--htyr-ease);
+
+	&:hover {
+		border-color: var(--htyr-muted);
+	}
+}
+
+.hypertyr-roles__name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--htyr-heading);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--htyr-ink);
+
+	&::before {
+		content: "";
+		flex: none;
+		width: 14px;
+		height: 14px;
+		box-sizing: border-box;
+		border: 1.5px solid var(--htyr-muted);
+		border-radius: 999px;
+		transition: border-width 160ms var(--htyr-ease), border-color 160ms var(--htyr-ease);
+	}
+}
+
+.hypertyr-roles__option input:checked + .hypertyr-roles__tile {
+	border-color: var(--htyr-action);
+	box-shadow: inset 0 0 0 1px var(--htyr-action);
+	background: color-mix(in srgb, var(--htyr-brand) 8%, transparent);
+
+	.hypertyr-roles__name::before {
+		border-width: 4px;
+		border-color: var(--htyr-action);
+	}
+}
+
+.hypertyr-roles__option input:focus-visible + .hypertyr-roles__tile {
+	outline: 2px solid var(--htyr-action);
+	outline-offset: 2px;
+}
+
+.hypertyr-roles__option input:disabled + .hypertyr-roles__tile {
+	opacity: 0.55;
+	cursor: not-allowed;
+
+	&:hover {
+		border-color: var(--htyr-line);
+	}
+}
+
+[data-hypertyr-theme="dark"] {
+
+	.hypertyr-roles__option input:checked + .hypertyr-roles__tile {
+		border-color: var(--htyr-brand-deep);
+		box-shadow: inset 0 0 0 1px var(--htyr-brand-deep);
+
+		.hypertyr-roles__name::before {
+			border-color: var(--htyr-brand-deep);
+		}
+	}
+
+	.hypertyr-roles__option input:focus-visible + .hypertyr-roles__tile {
+		outline-color: var(--htyr-brand-deep);
+	}
+}
+
+@media (max-width: 600px) {
+
+	.hypertyr-roles__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-roles__tile,
+	.hypertyr-roles__name::before {
+		transition: none;
+	}
+}

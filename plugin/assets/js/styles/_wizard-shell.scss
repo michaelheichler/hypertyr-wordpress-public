@@ -1,0 +1,249 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+@use "mixins" as *;
+
+.hypertyr-wizard-takeover #file-form {
+	display: none;
+}
+
+.hypertyr-wizard-host {
+	max-width: 1080px;
+	margin: 16px 0 24px;
+}
+
+.hypertyr-wizard-host--frame {
+	max-width: none;
+	margin: 16px;
+}
+
+.hypertyr-wizard {
+	overflow: hidden;
+	border: 1px solid var(--htyr-line);
+	border-radius: var(--htyr-radius);
+	background: var(--htyr-surface);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+	color: var(--htyr-ink);
+	font-size: 13px;
+	line-height: 1.55;
+
+	p {
+		margin: 0;
+	}
+
+	:where(ul, ol) {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.components-button {
+		border-radius: 4px;
+		font-family: var(--htyr-heading);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		transition: background-color 160ms var(--htyr-ease), color 160ms var(--htyr-ease);
+
+		&:focus-visible {
+			outline: 2px solid var(--htyr-brand-deep);
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+	}
+
+	.components-button.is-primary {
+		justify-content: center;
+		min-height: 40px;
+		padding: 0 20px;
+		border: 0;
+		background: var(--htyr-action);
+		box-shadow: none;
+		color: var(--htyr-on-action);
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			background: var(--htyr-sunken);
+			color: var(--htyr-muted);
+			opacity: 1;
+		}
+
+		&:hover:not(:disabled, [aria-disabled="true"]) {
+			background: var(--htyr-action-hover);
+			color: var(--htyr-on-action);
+		}
+	}
+
+	// Set button colours because wp-admin applies its own colour scheme.
+	.components-button.is-secondary {
+		min-height: 40px;
+		padding: 0 16px;
+		border: 1px solid var(--htyr-line);
+		background: var(--htyr-surface);
+		box-shadow: none;
+		color: var(--htyr-ink);
+
+		&:hover:not(:disabled, [aria-disabled="true"]) {
+			border-color: var(--htyr-ink);
+			background: var(--htyr-surface);
+			color: var(--htyr-ink);
+		}
+	}
+
+	.components-notice {
+		margin: 16px 24px 0;
+	}
+}
+
+.hypertyr-wizard-dialog {
+
+	.components-modal__content {
+		margin-top: 0;
+		padding: 0;
+	}
+
+	.hypertyr-wizard {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+}
+
+.hypertyr-wizard__band {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 18px 24px;
+	background: var(--htyr-ink-band);
+	color: var(--htyr-paper);
+}
+
+.hypertyr-wizard__logo {
+	display: block;
+	width: auto;
+	height: 28px;
+}
+
+.hypertyr-wizard__product {
+	padding: 5px 10px;
+	border: 1px solid color-mix(in srgb, var(--htyr-paper) 28%, transparent);
+	border-radius: 999px;
+	font-family: var(--htyr-heading);
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	line-height: 1;
+	text-transform: uppercase; /* unslop-anything-ignore tracked-caps-label */
+}
+
+.hypertyr-wizard__close.components-button {
+	margin-left: auto;
+	color: var(--htyr-paper);
+
+	&:hover:not(:disabled),
+	&:focus:not(:disabled) {
+		color: var(--htyr-paper);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+.hypertyr-wizard__exit {
+	margin-right: auto;
+}
+
+.hypertyr-stepper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 14px 24px;
+	border-bottom: 1px solid var(--htyr-line-soft);
+}
+
+.hypertyr-stepper__step {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 4px 12px 4px 4px;
+	border-radius: 999px;
+	color: var(--htyr-muted);
+	font-family: var(--htyr-heading);
+	font-size: 13px;
+	font-weight: 600;
+	transition: background-color 220ms var(--htyr-ease), color 220ms var(--htyr-ease);
+
+	&.is-current {
+		background: var(--htyr-ink-band);
+		color: var(--htyr-paper);
+	}
+
+	&.is-complete {
+		color: var(--htyr-ink);
+	}
+}
+
+.hypertyr-stepper__mark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border: 1.5px solid var(--htyr-line);
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1;
+
+	.is-current & {
+		border-color: var(--htyr-brand);
+		background: var(--htyr-brand);
+		color: var(--htyr-ink-band);
+	}
+
+	.is-complete & {
+		border-color: var(--htyr-selected);
+		background: var(--htyr-selected);
+		color: var(--htyr-on-selected);
+	}
+
+	.is-skipped & {
+		border-style: dashed;
+	}
+}
+
+.hypertyr-stepper__note {
+	padding: 2px 7px;
+	border-radius: 999px;
+	background: var(--htyr-pending-tint);
+	color: var(--htyr-pending);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.hypertyr-wizard__stage {
+	padding: 24px;
+}
+
+.hypertyr-wizard .hypertyr-wizard__heading {
+	margin: 0 0 6px;
+	color: var(--htyr-ink);
+	font-family: var(--htyr-heading);
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.15;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+.hypertyr-wizard__lede {
+	max-width: 62ch;
+	margin-bottom: 20px !important;
+	color: var(--htyr-muted);
+	font-size: 14px;
+}
+
+.hypertyr-wizard__input {
+
+	@include hypertyr-visually-hidden;
+}
+

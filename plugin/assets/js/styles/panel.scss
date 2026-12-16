@@ -1,0 +1,635 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+@use "sass:meta";
+@use "mixins" as *;
+@use "picker-states";
+@use "switch";
+@use "protect-note";
+
+.compat-field-hypertyr {
+
+	th.label {
+		display: none;
+	}
+
+	td.field {
+		float: none;
+		width: 100%;
+	}
+}
+
+.media-sidebar .compat-field-hypertyr td.field,
+.attachment-details .compat-field-hypertyr td.field {
+	width: 100%;
+	margin: 0;
+}
+
+.hypertyr-panel {
+	display: grid;
+	gap: 16px;
+	margin: 12px 0 4px;
+	color: var(--htyr-ink);
+	font-size: 13px;
+	text-align: left;
+
+	p {
+		margin: 0;
+	}
+
+	.components-notice {
+		margin: 0;
+
+		ul {
+			margin: 6px 0 6px 16px;
+			list-style: disc;
+		}
+
+		p + p {
+			margin-top: 6px;
+		}
+	}
+
+	.components-button {
+		border-radius: 4px;
+		font-family: var(--htyr-heading);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		transition: background-color 160ms var(--htyr-ease), border-color 160ms var(--htyr-ease), color 160ms var(--htyr-ease);
+
+		&:focus-visible {
+			outline: 2px solid var(--htyr-brand-deep);
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+	}
+
+	.components-button.is-primary {
+		justify-content: center;
+		min-height: 40px;
+		padding: 0 16px;
+		border: 0;
+		background: var(--htyr-action);
+		box-shadow: none;
+		color: var(--htyr-on-action);
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			background: var(--htyr-sunken);
+			color: var(--htyr-muted);
+			opacity: 1;
+		}
+
+		&:hover:not(:disabled, [aria-disabled="true"]) {
+			background: var(--htyr-action-hover);
+			color: var(--htyr-on-action);
+		}
+
+		&.is-destructive {
+			background: var(--htyr-destructive);
+
+			&:hover:not(:disabled, [aria-disabled="true"]) {
+				background: var(--htyr-destructive-hover);
+			}
+		}
+	}
+
+	.components-button.is-secondary {
+		min-height: 36px;
+		border: 1px solid var(--htyr-line);
+		background: var(--htyr-surface);
+		box-shadow: none;
+		color: var(--htyr-ink);
+
+		&:hover:not(:disabled, [aria-disabled="true"]) {
+			border-color: var(--htyr-ink);
+			background: var(--htyr-surface);
+			color: var(--htyr-ink);
+		}
+	}
+
+	.components-button.is-tertiary,
+	.components-button.is-link {
+		color: var(--htyr-muted);
+		font-family: inherit;
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover:not(:disabled, [aria-disabled="true"]) {
+			background: transparent;
+			color: var(--htyr-ink);
+		}
+	}
+}
+
+.hypertyr-panel__band {
+	display: flex;
+	align-items: center;
+	padding: 10px 12px;
+	border-radius: var(--htyr-radius);
+	background: var(--htyr-ink-band);
+	color: var(--htyr-paper);
+}
+
+.hypertyr-panel__logo {
+	display: block;
+	width: auto;
+	height: 20px;
+	margin-left: -3px;
+}
+
+.hypertyr-section {
+	display: grid;
+	gap: 10px;
+}
+
+.hypertyr-duplicates {
+	margin: 0;
+}
+
+.hypertyr-duplicates__lead {
+	margin: 0 0 6px;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.hypertyr-duplicates__list {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hypertyr-duplicates__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0;
+	font-size: 12px;
+
+	a {
+		color: var(--htyr-ink);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		overflow-wrap: anywhere;
+	}
+}
+
+.hypertyr-duplicates__kind {
+	flex: none;
+	color: var(--htyr-muted);
+	font-size: 11px;
+}
+
+.hypertyr-creator {
+	display: grid;
+	gap: 8px;
+	margin-top: 4px;
+}
+
+.hypertyr-rights {
+	display: grid;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+// Because core `.compat-item label span` floats and pads every span.
+.hypertyr-panel .hypertyr-switch__label span {
+	float: none;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+
+.hypertyr-panel .hypertyr-switch__thumb {
+	position: absolute;
+}
+
+.hypertyr-panel .hypertyr-switch__text {
+	color: var(--htyr-ink);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.hypertyr-creator__note {
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 6px;
+	background: var(--htyr-warn-bg);
+	box-shadow: inset 0 0 0 1px var(--htyr-warn-line);
+	color: var(--htyr-warn-text);
+	font-size: 12px;
+}
+
+.hypertyr-section + .hypertyr-section {
+	padding-top: 16px;
+	border-top: 1px solid var(--htyr-line-soft);
+}
+
+.hypertyr-section__title {
+	margin: 0;
+	color: var(--htyr-muted);
+	font-family: var(--htyr-heading);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.hypertyr-current {
+	display: grid;
+	gap: 10px;
+	padding: 6px 6px 10px;
+	border: 1px solid var(--htyr-line);
+	border-radius: 10px;
+	background: var(--htyr-surface);
+}
+
+.hypertyr-current__stage {
+	display: flex;
+	align-items: center;
+	min-height: 56px;
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: var(--htyr-sunken);
+}
+
+.hypertyr-current__art {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.hypertyr-current__medal {
+	flex: none;
+	display: block;
+	width: 40px;
+	height: 40px;
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.hypertyr-current__title {
+	font-family: var(--htyr-heading);
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+	color: var(--htyr-ink);
+	overflow-wrap: anywhere;
+}
+
+.hypertyr-current__facts {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0 6px;
+	color: var(--htyr-muted);
+	font-size: 12px;
+	line-height: 1.45;
+	list-style: none;
+
+	li {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.hypertyr-mono {
+		font-size: 11px;
+	}
+}
+
+.components-button.hypertyr-current__change {
+	justify-self: start;
+	margin: 0 6px;
+	color: var(--htyr-muted);
+	font-size: 12px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--htyr-action);
+	}
+}
+
+.hypertyr-signal {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0 0 10px;
+	padding: 8px 10px;
+	border-radius: 6px;
+	background: var(--htyr-sunken);
+	color: var(--htyr-ink);
+	font-size: 12.5px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+
+	strong {
+		font-weight: 600;
+	}
+
+	&.is-mislabel {
+		background: color-mix(in srgb, var(--htyr-destructive) 9%, transparent);
+		color: var(--htyr-destructive);
+	}
+}
+
+.hypertyr-signal__icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin-top: 1px;
+	color: var(--htyr-brand-deep);
+
+	.is-mislabel > & {
+		color: currentcolor;
+	}
+}
+
+.hypertyr-picker__options {
+	display: grid;
+	gap: 8px;
+}
+
+// Because the three Label cards read as one set, they share one row height.
+.hypertyr-picker__labels {
+	display: grid;
+	grid-auto-rows: 1fr;
+	gap: 8px;
+}
+
+// Because the official Label stands apart from the set of three declared kinds.
+.hypertyr-picker__option.is-official {
+	margin-bottom: 4px;
+}
+
+.hypertyr-picker__option {
+	position: relative;
+	display: grid;
+	align-content: start;
+	gap: 6px;
+	padding: 6px 6px 8px;
+	border: 1px solid var(--htyr-line);
+	border-radius: var(--htyr-radius);
+	background: var(--htyr-surface);
+	cursor: pointer;
+	transition: border-color 160ms var(--htyr-ease), background-color 160ms var(--htyr-ease), box-shadow 160ms var(--htyr-ease);
+
+	input[type="radio"] {
+
+		@include hypertyr-visually-hidden;
+	}
+
+	&:hover {
+		border-color: var(--htyr-muted);
+	}
+
+	&:has(input:focus-visible) {
+		outline: 2px solid var(--htyr-brand-deep);
+		outline-offset: 2px;
+	}
+
+	&:has(input:disabled) {
+		cursor: progress;
+	}
+
+	&.is-selected {
+		border-color: var(--htyr-selected);
+		background: var(--htyr-selected-tint);
+		box-shadow: inset 0 0 0 1px var(--htyr-selected);
+	}
+
+	&.is-selected.is-mislabel {
+		border-color: var(--htyr-destructive);
+		background: color-mix(in srgb, var(--htyr-destructive) 9%, transparent);
+		box-shadow: inset 0 0 0 1px var(--htyr-destructive);
+	}
+}
+
+.hypertyr-picker__stage {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 46px;
+	padding: 8px 10px;
+	border-radius: 6px;
+	background: var(--htyr-sunken);
+}
+
+.hypertyr-picker__badge {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-width: 0;
+}
+
+.hypertyr-picker__medal {
+	flex: none;
+	display: block;
+	width: 28px;
+	height: 28px;
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.hypertyr-picker__option .hypertyr-picker__label {
+	font-family: var(--htyr-heading);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+	color: var(--htyr-ink);
+	overflow-wrap: anywhere;
+}
+
+.hypertyr-picker__check {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border: 1.5px solid var(--htyr-muted);
+	border-radius: 999px;
+	color: transparent;
+	transition: background-color 160ms var(--htyr-ease), border-color 160ms var(--htyr-ease);
+
+	.is-selected & {
+		border-color: var(--htyr-selected);
+		background: var(--htyr-selected);
+		color: var(--htyr-on-selected);
+	}
+
+	.is-selected.is-mislabel & {
+		border-color: var(--htyr-destructive);
+		background: var(--htyr-destructive);
+		color: var(--htyr-on-selected);
+	}
+}
+
+.hypertyr-picker__tick {
+	width: 14px;
+	height: 14px;
+
+	.is-selected & {
+		animation: hypertyr-check-in 220ms var(--htyr-ease);
+	}
+}
+
+.hypertyr-picker__option .hypertyr-picker__text {
+	padding: 0 4px;
+	color: var(--htyr-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.hypertyr-panel .hypertyr-picker__option {
+
+	span {
+		float: none;
+		min-width: 0;
+		min-height: 0;
+		margin: 0;
+		text-align: left;
+	}
+
+	.hypertyr-picker__stage {
+		min-height: 46px;
+		padding: 8px 10px;
+	}
+
+	.hypertyr-picker__check {
+		padding: 0;
+	}
+
+	// Because core `.compat-item label span` paints every tick grey otherwise.
+	&:not(.is-selected) .hypertyr-picker__check {
+		color: transparent;
+	}
+
+	.hypertyr-picker__text {
+		padding: 0 4px;
+		line-height: 1.4;
+	}
+}
+
+.hypertyr-label-size {
+	--wp-admin-theme-color: var(--htyr-action);
+	--wp-admin-theme-color--rgb: 2, 120, 51;
+	display: grid;
+	gap: 8px;
+}
+
+@mixin hypertyr-keep-action {
+
+	.hypertyr-action.is-keep:not(:disabled),
+	.hypertyr-action.is-keep:hover:not(:disabled) {
+		background: var(--htyr-ink-band);
+		box-shadow: inset 0 0 0 1px var(--htyr-line);
+		color: var(--htyr-paper);
+	}
+
+	.hypertyr-action.is-keep:hover:not(:disabled) {
+		box-shadow: inset 0 0 0 1px var(--htyr-muted);
+	}
+}
+
+.hypertyr-actions {
+	display: grid;
+	justify-items: start;
+	gap: 6px;
+
+	.hypertyr-action {
+		width: 100%;
+	}
+
+	@include hypertyr-keep-action;
+}
+
+// Separate the save bar because it applies all label changes.
+.hypertyr-panel-save {
+	display: grid;
+	gap: 10px;
+	padding-top: 14px;
+	border-top: 1px solid var(--htyr-line-soft);
+	animation: hypertyr-save-rise 220ms var(--htyr-ease);
+}
+
+.hypertyr-panel-save__state {
+	color: var(--htyr-ink);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.hypertyr-panel-save__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	align-items: center;
+
+	.hypertyr-action {
+		flex: 1 1 auto;
+	}
+
+	// Because the save runs a render, the busy button keeps its colour and moves.
+	.components-button.is-primary.is-busy:disabled {
+		background: linear-gradient(-45deg, var(--htyr-action) 33%, var(--htyr-action-hover) 33%, var(--htyr-action-hover) 70%, var(--htyr-action) 70%) 0 0 / 100px 100%;
+		color: var(--htyr-on-action);
+		animation: hypertyr-save-busy 2500ms linear infinite;
+	}
+
+	@include hypertyr-keep-action;
+}
+
+@keyframes hypertyr-save-rise {
+
+	from {
+		transform: translateY(4px);
+		opacity: 0;
+	}
+}
+
+@keyframes hypertyr-save-busy {
+
+	to {
+		background-position: 200px 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.hypertyr-panel-save,
+	.hypertyr-panel-save__actions .components-button.is-primary.is-busy:disabled {
+		animation: none;
+	}
+}
+
+@keyframes hypertyr-check-in {
+
+	from {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+@include meta.load-css("panel-result");

@@ -1,0 +1,347 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+#hypertyr-popover-root {
+	position: fixed;
+	inset: 0;
+	z-index: 99990;
+	pointer-events: none;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;
+}
+
+#hypertyr-popover-root .hypertyr-pop,
+.hypertyr-figure .hypertyr-pop {
+	box-sizing: border-box;
+	position: fixed;
+	z-index: 99991;
+	pointer-events: auto;
+	display: flex;
+	flex-direction: column;
+	max-height: min(84dvh, 660px, var(--hypertyr-view-height, 84dvh));
+	overflow: hidden;
+	border: 1px solid var(--hypertyr-pop-border);
+	border-radius: 18px;
+	background: var(--hypertyr-pop-bg);
+	color: var(--hypertyr-ink);
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: left;
+	box-shadow: var(--hypertyr-pop-rim), var(--hypertyr-pop-shadow);
+	-webkit-backdrop-filter: blur(26px) saturate(185%);
+	backdrop-filter: blur(26px) saturate(185%);
+	animation: hypertyr-pop-in 220ms var(--hypertyr-ease);
+}
+
+#hypertyr-popover-root .hypertyr-pop::before,
+.hypertyr-figure .hypertyr-pop::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	border-radius: inherit;
+	background: var(--hypertyr-pop-sheen);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	#hypertyr-popover-root .hypertyr-pop,
+	.hypertyr-figure .hypertyr-pop {
+		background: var(--hypertyr-paper);
+	}
+}
+
+.hypertyr-pop ::selection {
+	background: var(--hypertyr-ink);
+	color: var(--hypertyr-paper);
+}
+
+.hypertyr-pop__body {
+	--hypertyr-tone: var(--hypertyr-ink);
+	--hypertyr-frame: transparent;
+	--hypertyr-tint: var(--hypertyr-pop-sub);
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	border-radius: 17px;
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hypertyr-frame) 72%, transparent);
+}
+
+.hypertyr-pop__body[data-tone="authentic"] {
+	--hypertyr-tone: var(--hypertyr-auth-text);
+	--hypertyr-frame: var(--hypertyr-auth-fill);
+	--hypertyr-tint: var(--hypertyr-auth-tint);
+}
+
+.hypertyr-pop__body[data-tone="leaning_authentic"] {
+	--hypertyr-tone: var(--hypertyr-lauth-text);
+	--hypertyr-frame: var(--hypertyr-lauth-fill);
+	--hypertyr-tint: var(--hypertyr-lauth-tint);
+}
+
+.hypertyr-pop__body[data-tone="diffuse"],
+.hypertyr-pop__body[data-tone="inconclusive"] {
+	--hypertyr-tone: var(--hypertyr-diff-text);
+	--hypertyr-frame: var(--hypertyr-diff-fill);
+	--hypertyr-tint: var(--hypertyr-diff-tint);
+}
+
+.hypertyr-pop__body[data-tone="leaning_synthetic"] {
+	--hypertyr-tone: var(--hypertyr-lsyn-text);
+	--hypertyr-frame: var(--hypertyr-lsyn-fill);
+	--hypertyr-tint: var(--hypertyr-lsyn-tint);
+}
+
+.hypertyr-pop__body[data-tone="synthetic"] {
+	--hypertyr-tone: var(--hypertyr-syn-text);
+	--hypertyr-frame: var(--hypertyr-syn-fill);
+	--hypertyr-tint: var(--hypertyr-syn-tint);
+}
+
+.hypertyr-pop__header {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 18px 12px;
+	border-bottom: 1px solid var(--hypertyr-line);
+}
+
+.hypertyr-pop__heading {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.hypertyr-pop__scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	padding: 14px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.hypertyr-pop__scroll > * {
+	flex-shrink: 0;
+	margin: 0;
+}
+
+#hypertyr-popover-root .hypertyr-pop__close,
+.hypertyr-figure .hypertyr-pop__close {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	min-width: 36px;
+	height: 36px;
+	margin: -4px -4px 0 0;
+	padding: 0;
+	border: 1px solid var(--hypertyr-line);
+	border-radius: 999px;
+	background: var(--hypertyr-pop-sub);
+	box-shadow: none;
+	color: var(--hypertyr-ink);
+	cursor: pointer;
+	appearance: none;
+	transition: background-color 160ms var(--hypertyr-ease), color 160ms var(--hypertyr-ease);
+}
+
+#hypertyr-popover-root .hypertyr-pop__close:hover,
+.hypertyr-figure .hypertyr-pop__close:hover {
+	background: rgb(127 121 108 / 22%);
+}
+
+#hypertyr-popover-root .hypertyr-pop__close:focus:not(:focus-visible),
+.hypertyr-figure .hypertyr-pop__close:focus:not(:focus-visible) {
+	outline: none;
+}
+
+#hypertyr-popover-root .hypertyr-pop__close:focus-visible,
+.hypertyr-figure .hypertyr-pop__close:focus-visible {
+	outline: 2px solid var(--hypertyr-green);
+	outline-offset: 2px;
+}
+
+.hypertyr-pop__title {
+	margin: 0;
+	color: var(--hypertyr-tone);
+	font-family: "Fira Sans", system-ui, sans-serif;
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+.hypertyr-pop__withdrawn {
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--hypertyr-pop-sub);
+	border: 1px solid var(--hypertyr-line);
+	font-weight: 600;
+}
+
+.hypertyr-pop__credit {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 7px;
+	align-items: center;
+	margin: 4px 0 0;
+	color: var(--hypertyr-ink);
+	font-size: 12.5px;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.hypertyr-pop__credit b {
+	font-weight: 600;
+}
+
+.hypertyr-pop__credit-who {
+	color: var(--hypertyr-muted);
+}
+
+.hypertyr-compass {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--hypertyr-tint) 76%, transparent);
+	border: 1px solid color-mix(in srgb, var(--hypertyr-frame) 24%, var(--hypertyr-line));
+}
+
+.hypertyr-compass__track {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 4px;
+	height: 7px;
+}
+
+.hypertyr-compass__seg {
+	border-radius: 999px;
+	opacity: 0.24;
+}
+
+.hypertyr-compass__seg.is-authentic {
+	background: var(--hypertyr-auth-fill);
+}
+
+.hypertyr-compass__seg.is-leaning_authentic {
+	background: var(--hypertyr-lauth-fill);
+}
+
+.hypertyr-compass__seg.is-diffuse {
+	background: var(--hypertyr-diff-fill);
+}
+
+.hypertyr-compass__seg.is-leaning_synthetic {
+	background: var(--hypertyr-lsyn-fill);
+}
+
+.hypertyr-compass__seg.is-synthetic {
+	background: var(--hypertyr-syn-fill);
+}
+
+.hypertyr-compass__seg.is-on {
+	opacity: 1;
+	transform: scaleY(1.25);
+}
+
+.hypertyr-compass__row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+}
+
+.hypertyr-compass__pole {
+	font-family: "Fira Sans", system-ui, sans-serif;
+	font-weight: 600;
+	color: var(--hypertyr-muted);
+}
+
+.hypertyr-compass__pole.is-active {
+	font-weight: 700;
+}
+
+.hypertyr-compass__pole.is-synthetic.is-active {
+	color: var(--hypertyr-syn-text);
+}
+
+.hypertyr-compass__pole.is-authentic.is-active {
+	color: var(--hypertyr-auth-text);
+}
+
+.hypertyr-compass__tier {
+	font-family: "Fira Sans", system-ui, sans-serif;
+	font-weight: 700;
+	color: var(--hypertyr-tone);
+}
+
+.hypertyr-compass__headline {
+	margin: 2px 0 0;
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 1.42;
+	color: var(--hypertyr-ink);
+}
+
+.hypertyr-compass__guidance {
+	margin: 0;
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: var(--hypertyr-soft);
+}
+
+.hypertyr-pop__head {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	flex-wrap: wrap;
+	padding: 8px 10px;
+	border-radius: 10px;
+	background: var(--hypertyr-pop-sub);
+	border: 1px solid var(--hypertyr-line);
+	font-family: "Fira Sans", system-ui, sans-serif;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--hypertyr-soft);
+}
+
+.hypertyr-pop__brand {
+	font-weight: 700;
+	color: var(--hypertyr-ink);
+	letter-spacing: -0.005em;
+}
+
+.hypertyr-pop__product {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: var(--hypertyr-tone);
+}
+
+#hypertyr-popover-root .hypertyr-pop .hypertyr-pop__mark,
+.hypertyr-figure .hypertyr-pop .hypertyr-pop__mark {
+	display: block !important;
+	flex: none;
+	width: auto !important;
+	max-width: none !important;
+	height: 16px !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+.hypertyr-pop__mark .hypertyr-mark__rune {
+	fill: var(--hypertyr-green);
+}
+
+.hypertyr-pop__mark .hypertyr-mark__pillars {
+	fill: var(--hypertyr-ink);
+}
