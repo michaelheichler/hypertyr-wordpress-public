@@ -1,0 +1,3488 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: hypertyr 1.0.0\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: hypertyr\n"
+#. Plugin Name of the plugin
+#: hypertyr.php
+msgid "hypertyr AI Act Labels & DETECT"
+msgstr "hypertyr AI Act Labels & DETECT"
+
+#. Description of the plugin
+#: hypertyr.php
+msgid "Manual labels need no account because WordPress stores them locally. Connect to hypertyr for optional DETECT assessments."
+msgstr "Bilder ohne Konto kennzeichnen oder mit DETECT auf KI-Spuren prüfen lassen."
+
+#. Author of the plugin
+#: hypertyr.php
+#: src/Admin/MediaLibrary.php:54
+#: src/Admin/MediaLibrary.php:66
+#: src/Admin/NetworkOverview.php:23
+#: src/Admin/NetworkOverview.php:24
+#: src/Admin/SettingsPage.php:44
+#: src/Admin/SettingsPage.php:45
+#: src/Admin/SettingsPage.php:52
+#: src/Admin/SettingsPage.php:63
+#: src/Privacy.php:17
+msgid "hypertyr"
+msgstr "hypertyr"
+
+#. Author URI of the plugin
+#: hypertyr.php
+msgid "https://hypertyr.de/"
+msgstr "https://hypertyr.de/"
+
+#: src/Admin/Chips.php:32
+msgid "Contradicts provenance"
+msgstr "Widerspricht der Herkunft"
+
+#: src/Admin/Chips.php:35
+msgid "No Label"
+msgstr "Keine Kennzeichnung"
+
+#: src/Admin/Chips.php:57
+msgid "Label artwork unavailable"
+msgstr "Grafik der Kennzeichnung nicht verfügbar"
+
+#: src/Admin/Chips.php:69
+#: assets/js/settings/RecentChecks.js:12
+#: assets/js/wizard/ImageCard.js:207
+msgid "Check running"
+msgstr "Prüfung läuft"
+
+#: src/Admin/Chips.php:72
+#: assets/js/settings/RecentChecks.js:15
+msgid "Check failed"
+msgstr "Prüfung fehlgeschlagen"
+
+#: src/Admin/LabelFilter.php:81
+#: assets/js/lib/unlabelledFilter.js:13
+msgid "All Labels"
+msgstr "Alle Kennzeichnungen"
+
+#: src/Admin/LabelFilter.php:82
+#: assets/js/lib/unlabelledFilter.js:18
+#: assets/js/wizard/DoneStep.js:21
+#: assets/js/wizard/DoneStep.js:132
+msgid "Unlabelled"
+msgstr "Ohne Kennzeichnung"
+
+#: src/Admin/LabelFilter.php:83
+#: assets/js/settings/StatTiles.js:10
+msgid "AI provenance, without Label"
+msgstr "KI-Herkunft, ohne Kennzeichnung"
+
+#: src/Admin/LabelFilter.php:85
+#: assets/js/lib/unlabelledFilter.js:43
+msgid "Filter by Label"
+msgstr "Nach Kennzeichnung filtern"
+
+#: src/Admin/MediaLibrary.php:34
+msgid "Label & Result"
+msgstr "Kennzeichnung & Ergebnis"
+
+#. because word order varies, %s holds a Label name
+#: src/Admin/MediaLibrary.php:71
+#, php-format
+msgid "Label as %s"
+msgstr "Kennzeichnen als %s"
+
+#: src/Admin/MediaLibrary.php:75
+#: assets/js/components/LabelSection.js:377
+msgid "Remove Label"
+msgstr "Kennzeichnung entfernen"
+
+#: src/Admin/MediaLibrary.php:77
+#: assets/js/components/TestSection.js:73
+#: assets/js/components/TestSection.js:432
+msgid "Run Check"
+msgstr "Prüfung starten"
+
+#: src/Admin/MediaLibrary.php:80
+msgid "Download EU AI Act PDF"
+msgstr "EU-AI-Act-PDF herunterladen"
+
+#. because word order varies, %d holds the count of unchecked images
+#: src/Admin/MediaLibrary.php:153
+#, php-format
+msgid "%d image has no Label and Inspection suggests none, so it was not checked. The image needs a Label first."
+msgid_plural "%d images have no Label and Inspection suggests none, so they were not checked. These images need a Label first."
+msgstr[0] "%d Bild ohne Kennzeichnung wurde übersprungen."
+msgstr[1] "%d Bilder ohne Kennzeichnung wurden übersprungen."
+
+#: src/Admin/MediaLibrary.php:168
+msgid "The queued work is done."
+msgstr "Die Warteschlange ist abgearbeitet."
+
+#. locales reorder %1$d Labels and %2$d Checks because grammar differs
+#. because order varies, %1$d holds Labels, %2$d Checks
+#: src/Admin/MediaLibrary.php:172
+#: assets/js/media.js:179
+#, php-format,js-format
+msgid "The queue is still running. %1$d Labels and %2$d Checks are waiting."
+msgstr "Ausstehend sind %1$d Kennzeichnungen und %2$d Prüfungen."
+
+#: src/Admin/NetworkOverview.php:63
+msgid "Only network administrators may open this page."
+msgstr "Nur Netzwerk-Administratoren dürfen diese Seite öffnen."
+
+#: src/Admin/NetworkOverview.php:67
+msgid "hypertyr across the network"
+msgstr "hypertyr im Netzwerk"
+
+#: src/Admin/NetworkOverview.php:68
+msgid "Each site connects to its own hypertyr Account, and the settings page of that site sets up or changes the connection."
+msgstr "Verbinden Sie jede Website über ihre Einstellungen mit einem eigenen hypertyr-Konto."
+
+#: src/Admin/NetworkOverview.php:70
+msgid "Site"
+msgstr "Website"
+
+#: src/Admin/NetworkOverview.php:70
+msgid "Connection"
+msgstr "Verbindung"
+
+#: src/Admin/NetworkOverview.php:70
+#: assets/js/settings/AccountCard.js:138
+#: assets/js/settings/SummaryCard.js:67
+msgid "Account"
+msgstr "Konto"
+
+#: src/Admin/NetworkOverview.php:70
+#: assets/js/settings/QuotaMeter.js:76
+msgid "Credits used"
+msgstr "Verbrauchte Credits"
+
+#: src/Admin/NetworkOverview.php:104
+#: assets/js/lib/quotaText.js:29
+msgid "The Marketing Department of hypertyr assigns this Quota on request."
+msgstr "Dieses Kontingent erhalten Sie auf Anfrage bei hypertyr."
+
+#. because word order varies, %s holds credits used this period
+#: src/Admin/NetworkOverview.php:108
+#, php-format
+msgid "Unlimited (Admin), %s used"
+msgstr "Unbegrenzt (Admin), %s genutzt"
+
+#: src/Admin/NetworkOverview.php:120
+#: assets/js/components/StatusChip.js:13
+#: assets/js/settings/StatusView.js:21
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/Admin/NetworkOverview.php:121
+msgid "Verification pending"
+msgstr "Bestätigung ausstehend"
+
+#: src/Admin/NetworkOverview.php:122
+#: assets/js/components/StatusChip.js:27
+msgid "Key revoked"
+msgstr "Schlüssel widerrufen"
+
+#: src/Admin/NetworkOverview.php:123
+msgid "Verification overdue"
+msgstr "Bestätigung überfällig"
+
+#: src/Admin/NetworkOverview.php:124
+#: assets/js/components/StatusChip.js:29
+msgid "Key unreadable"
+msgstr "Schlüssel unlesbar"
+
+#: src/Admin/NetworkOverview.php:125
+#: assets/js/settings/connectionTriad.js:108
+#: assets/js/settings/StatusView.js:32
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+#: src/Admin/OverviewExport.php:34
+msgid "The current user may not export the disclosure overview."
+msgstr "Das aktuelle Benutzerkonto darf die Offenlegungsübersicht nicht exportieren."
+
+#: src/Admin/PdfDownload.php:36
+msgid "The current user may not export these Checks."
+msgstr "Das aktuelle Benutzerkonto darf diese Prüfungen nicht exportieren."
+
+#: src/Admin/PdfDownload.php:41
+#: src/Admin/PdfDownload.php:44
+#: assets/js/components/TestSection.js:440
+msgid "EU AI Act PDF"
+msgstr "EU-AI-Act-PDF"
+
+#: src/Admin/PdfDownload.php:44
+msgid "The service returned an invalid PDF document."
+msgstr "Der Dienst hat kein gültiges PDF-Dokument zurückgegeben."
+
+#. locales reorder %1$s PHP and %2$s target because grammar differs
+#: src/Admin/PhpSecurityNotice.php:59
+#, php-format
+msgid "This site runs PHP %1$s, which is affected by critical security vulnerabilities (including the October 2026 PHP2Shell remote code execution flaw) or has reached end of life. Updating to PHP %2$s is strongly recommended."
+msgstr "Diese Website nutzt PHP %1$s. Diese Version ist von kritischen Sicherheitslücken (einschließlich der PHP2Shell-RCE-Lücke vom Oktober 2026) betroffen oder hat das Support-Ende erreicht. Ein Update auf PHP %2$s wird dringend empfohlen."
+
+#. locales reorder %1$s PHP and %2$s target because grammar differs
+#: src/Admin/PhpSecurityNotice.php:66
+#, php-format
+msgid "This site runs PHP %1$s, which is reaching end of life. Updating to PHP %2$s is recommended."
+msgstr "Diese Website nutzt PHP %1$s, dessen Support-Ende bevorsteht. Ein Update auf PHP %2$s wird empfohlen."
+
+#: src/Admin/SettingsPage.php:34
+msgid "The hypertyr service can no longer use the key of this site. Labels already set stay in the images."
+msgstr "Website-Schlüssel ungültig. Bitte verbinden Sie die Website erneut."
+
+#: src/Admin/SettingsPage.php:34
+#: assets/js/components/ServiceLock.js:39
+msgid "Connect again"
+msgstr "Erneut verbinden"
+
+#: src/Admin/SettingsPage.php:52
+#: src/Admin/SettingsPage.php:91
+#: assets/js/settings/SectionNav.js:55
+msgid "Overview"
+msgstr "Übersicht"
+
+#: src/Admin/SettingsPage.php:53
+#: src/Admin/SettingsPage.php:67
+#: assets/js/settings/Header.js:20
+msgid "hypertyr Settings"
+msgstr "hypertyr-Einstellungen"
+
+#: src/Admin/SettingsPage.php:53
+#: src/Admin/SettingsPage.php:92
+#: assets/js/settings/SummaryCard.js:49
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/Admin/SettingsPage.php:54
+#: src/Admin/SettingsPage.php:71
+msgid "hypertyr Notifications"
+msgstr "hypertyr Benachrichtigungen"
+
+#: src/Admin/SettingsPage.php:54
+#: assets/js/settings/Header.js:32
+#: assets/js/settings/NotificationsView.js:11
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+#: src/Admin/SettingsPage.php:55
+#: src/Admin/SettingsPage.php:75
+msgid "hypertyr System status"
+msgstr "hypertyr Systemstatus"
+
+#: src/Admin/SettingsPage.php:55
+#: assets/js/settings/Header.js:43
+#: assets/js/settings/StatusView.js:89
+msgid "System status"
+msgstr "Systemstatus"
+
+#: src/Admin/SettingsPage.php:81
+msgid "The hypertyr settings need JavaScript."
+msgstr "Die hypertyr-Einstellungen benötigen JavaScript."
+
+#: src/Admin/SiteHealth.php:34
+msgid "Diagnostic status for the hypertyr plugin. No keys, credentials, or personal data are included."
+msgstr "Diagnosestatus für das hypertyr-Plugin. Es sind keine Schlüssel, Zugangsdaten oder personenbezogenen Daten enthalten."
+
+#: src/Admin/SiteHealth.php:37
+#: assets/js/settings/StatusView.js:285
+msgid "Plugin version"
+msgstr "Plugin-Version"
+
+#: src/Admin/SiteHealth.php:41
+msgid "PHP runtime"
+msgstr "PHP-Laufzeitumgebung"
+
+#. %s places PHP version because locales reorder suffix
+#: src/Admin/SiteHealth.php:44
+#, php-format
+msgid "%s (update recommended)"
+msgstr "%s (Aktualisierung empfohlen)"
+
+#: src/Admin/SiteHealth.php:48
+msgid "Cryptography backend"
+msgstr "Kryptografie-Backend"
+
+#: src/Admin/SiteHealth.php:52
+msgid "Image engine"
+msgstr "Bildverarbeitung"
+
+#: src/Admin/SiteHealth.php:56
+msgid "Connection state"
+msgstr "Verbindungsstatus"
+
+#: src/Admin/SiteHealth.php:60
+msgid "Detected caching plugins"
+msgstr "Erkannte Caching-Plugins"
+
+#: src/Admin/SiteHealth.php:61
+msgid "None detected"
+msgstr "Keine erkannt"
+
+#: src/Admin/SiteHealth.php:64
+msgid "Pending background jobs"
+msgstr "Ausstehende Aufgaben"
+
+#: src/Admin/SiteHealth.php:68
+msgid "Recent background failures"
+msgstr "Fehlgeschlagene Aufgaben"
+
+#: src/Admin/SiteHealth.php:82
+msgid "hypertyr image & cryptography environment"
+msgstr "hypertyr Bild- & Kryptografie-Umgebung"
+
+#: src/Admin/SiteHealth.php:98
+msgid "Neither the PHP sodium extension nor the WordPress sodium compatibility library is available."
+msgstr "Weder die PHP-Erweiterung sodium noch die WordPress-Kompatibilitätsbibliothek sodium_compat ist verfügbar."
+
+#: src/Admin/SiteHealth.php:101
+msgid "Neither Imagick nor GD is available for image processing."
+msgstr "Für die Bildverarbeitung steht weder Imagick noch GD zur Verfügung."
+
+#. %d counts failed steps because plural forms vary
+#: src/Admin/SiteHealth.php:106
+#, php-format
+msgid "%d background image step failed and awaits review on the hypertyr Overview page."
+msgid_plural "%d background image steps failed and await review on the hypertyr Overview page."
+msgstr[0] "%d Aufgabe zur Bildverarbeitung ist fehlgeschlagen. Details finden Sie in der hypertyr-Übersicht."
+msgstr[1] "%d Aufgaben zur Bildverarbeitung sind fehlgeschlagen. Details finden Sie in der hypertyr-Übersicht."
+
+#: src/Admin/SiteHealth.php:118
+msgid "hypertyr environment is ready"
+msgstr "Die hypertyr-Umgebung ist bereit"
+
+#: src/Admin/SiteHealth.php:124
+msgid "Image processing, cryptography, and background processing are available."
+msgstr "Bildverarbeitung, Kryptografie und Hintergrundverarbeitung stehen zur Verfügung."
+
+#: src/Admin/SiteHealth.php:132
+msgid "hypertyr detected environment items to review"
+msgstr "Bitte prüfen Sie die Systemvoraussetzungen für hypertyr."
+
+#: src/Admin/SiteHealth.php:139
+msgid "Open hypertyr Overview"
+msgstr "hypertyr-Übersicht öffnen"
+
+#: src/Api/ApiError.php:49
+#: src/Protect/MatchingError.php:88
+msgid "The hypertyr service no longer accepts this site key, so the site needs a new connection."
+msgstr "Der Website-Schlüssel ist ungültig. Bitte verbinden Sie die Website erneut."
+
+#: src/Api/ApiError.php:50
+msgid "The site key lacks the permission for this action. A new connection that grants every requested permission adds it."
+msgstr "Verbinden Sie die Website erneut und erteilen Sie die angeforderten Berechtigungen."
+
+#: src/Api/ApiError.php:51
+msgid "The quota for this period is used up."
+msgstr "Das Kontingent für diesen Zeitraum ist aufgebraucht."
+
+#: src/Api/ApiError.php:53
+msgid "This plan does not include image checks. You can request checks from hypertyr."
+msgstr "Dieser Tarif enthält keine Bildprüfungen. Sie können Prüfungen bei hypertyr anfragen."
+
+#: src/Api/ApiError.php:54
+#: src/Protect/MatchingError.php:86
+msgid "This site is not connected to hypertyr yet."
+msgstr "Diese Website ist noch nicht mit hypertyr verbunden."
+
+#: src/Api/ApiError.php:55
+msgid "CERT by hypertyr is still issuing this Certificate, which follows on its own."
+msgstr "CERT erstellt das Zertifikat."
+
+#: src/Api/ApiError.php:56
+msgid "The Certificate already names another Chosen Label and stays unchanged."
+msgstr "Das Zertifikat nennt bereits eine andere gewählte Kennzeichnung und bleibt unverändert."
+
+#: src/Api/ApiError.php:57
+msgid "None of these images has a Check yet."
+msgstr "Keines dieser Bilder wurde bisher geprüft."
+
+#: src/Api/ApiError.php:58
+msgid "The hypertyr service is unreachable right now, and the plugin retries automatically."
+msgstr "Der Dienst hypertyr ist gerade nicht erreichbar. Das Plugin versucht es automatisch erneut."
+
+#: src/Api/ApiError.php:59
+#: src/Jobs/RetryWindow.php:44
+msgid "The hypertyr service rejected the request."
+msgstr "Der Dienst hypertyr hat die Anfrage abgelehnt."
+
+#. because plural forms vary, %d holds the wait in seconds
+#: src/Api/ApiError.php:67
+#, php-format
+msgid "The hypertyr service asks for a pause. A new attempt is possible in %d second."
+msgid_plural "The hypertyr service asks for a pause. A new attempt is possible in %d seconds."
+msgstr[0] "Bitte versuchen Sie es in %d Sekunde erneut."
+msgstr[1] "Bitte versuchen Sie es in %d Sekunden erneut."
+
+#: src/Api/Client.php:244
+msgid "The request payload could not be encoded as JSON."
+msgstr "Die Anfragedaten konnten nicht als JSON kodiert werden."
+
+#: src/Api/Client.php:265
+#: src/Protect/MatchingClient.php:183
+msgid "The hypertyr address must use https."
+msgstr "Die hypertyr-Adresse muss https verwenden."
+
+#: src/Check/Certificates.php:146
+msgid "The hypertyr service could not be reached."
+msgstr "Der hypertyr-Dienst konnte nicht erreicht werden."
+
+#: src/Check/CheckIdentity.php:25
+#: src/Wizard/WizardService.php:171
+msgid "A newer Check replaced this Result."
+msgstr "Eine neuere Prüfung hat dieses Ergebnis ersetzt."
+
+#: src/Check/CheckService.php:76
+#: assets/js/components/TestSection.js:43
+msgid "Label the image before running a check."
+msgstr "Kennzeichnen Sie das Bild vor der Prüfung."
+
+#: src/Check/CheckService.php:95
+msgid "Checks support JPEG, PNG and WebP images."
+msgstr "Prüfungen unterstützen JPEG-, PNG- und WebP-Bilder."
+
+#: src/Check/CheckService.php:98
+#: src/Label/AttachmentWrite.php:187
+msgid "The image changed. Label it again before checking it."
+msgstr "Das Bild wurde geändert. Kennzeichnen Sie es vor der Prüfung erneut."
+
+#: src/Check/CheckService.php:251
+msgid "Only a finished Check receives a Certificate."
+msgstr "Nur eine abgeschlossene Prüfung erhält ein Zertifikat."
+
+#: src/Check/CheckService.php:269
+msgid "The hypertyr service returned no Certificate number."
+msgstr "Der Dienst hypertyr hat keine Zertifikatsnummer zurückgegeben."
+
+#: src/Check/CheckSubmission.php:80
+msgid "The hypertyr service did not confirm the Check."
+msgstr "Der Dienst hypertyr hat die Prüfung nicht bestätigt."
+
+#: src/Connection/OAuth.php:154
+msgid "Only administrators may connect this site."
+msgstr "Nur Administratoren dürfen diese Website verbinden."
+
+#: src/Connection/SiteKey.php:16
+msgid "This does not look like a hypertyr site key. Keys start with htyr_live_."
+msgstr "Ungültiger Website-Schlüssel. Der Schlüssel muss mit htyr_live_ beginnen."
+
+#: src/Frontend/Disclosure.php:200
+msgid "Certified"
+msgstr "Zertifiziert"
+
+#: src/Frontend/Disclosure.php:203
+msgid "Declared"
+msgstr "Deklariert"
+
+#: src/Frontend/Disclosure.php:342
+msgid "absent"
+msgstr "nicht vorhanden"
+
+#: src/Frontend/Disclosure.php:343
+msgid "invalid"
+msgstr "ungültig"
+
+#: src/Frontend/Disclosure.php:344
+msgid "unverified signer"
+msgstr "unbestätigter Signierer"
+
+#: src/Frontend/Disclosure.php:345
+msgid "detected"
+msgstr "erkannt"
+
+#: src/Frontend/Disclosure.php:346
+msgid "not detected"
+msgstr "nicht erkannt"
+
+#: src/Frontend/Disclosure.php:347
+msgid "not checked"
+msgstr "nicht geprüft"
+
+#: src/Frontend/Disclosure.php:355
+#: assets/js/settings/PopoverPreview.js:22
+msgid "C2PA (origin)"
+msgstr "C2PA (Herkunft)"
+
+#: src/Frontend/Disclosure.php:356
+msgid "hypertyr C2PA"
+msgstr "hypertyr C2PA"
+
+#: src/Frontend/Disclosure.php:358
+msgid "Signed self-declaration"
+msgstr "Signierte Selbsterklärung"
+
+#: src/Frontend/Disclosure.php:359
+msgid "Technical details"
+msgstr "Technische Details"
+
+#: src/Frontend/Disclosure.php:360
+msgid "hypertyr CERT"
+msgstr "hypertyr CERT"
+
+#: src/Frontend/Disclosure.php:361
+#: assets/js/settings/MarkSwitch.js:31
+msgid "hypertyr MARK"
+msgstr "hypertyr MARK"
+
+#: src/Frontend/Disclosure.php:362
+msgid "C2PA signer"
+msgstr "C2PA-Signierer"
+
+#: src/Frontend/Disclosure.php:363
+#: assets/js/settings/PopoverPreview.js:27
+msgid "Labelled on"
+msgstr "Gekennzeichnet am"
+
+#: src/Frontend/Disclosure.php:364
+#: assets/js/components/CheckSteps.js:8
+#: assets/js/settings/PopoverCard.js:12
+#: assets/js/settings/PopoverPreview.js:32
+msgid "Result"
+msgstr "Ergebnis"
+
+#: src/Frontend/Disclosure.php:365
+#: assets/js/settings/PopoverCard.js:13
+#: assets/js/settings/PopoverPreview.js:37
+msgid "Signal strength"
+msgstr "Signalstärke"
+
+#: src/Frontend/Disclosure.php:366
+#: assets/js/settings/PopoverPreview.js:42
+msgid "Checked on"
+msgstr "Geprüft am"
+
+#: src/Frontend/Disclosure.php:367
+#: assets/js/settings/PopoverPreview.js:47
+msgid "Certificate number"
+msgstr "Zertifikatsnummer"
+
+#: src/Frontend/Disclosure.php:368
+#: assets/js/settings/PopoverPreview.js:167
+msgid "View Certificate"
+msgstr "Zertifikat ansehen"
+
+#: src/Frontend/Disclosure.php:369
+#: assets/js/settings/PopoverPreview.js:148
+msgid "Big"
+msgstr "Groß"
+
+#: src/Frontend/Disclosure.php:370
+#: assets/js/settings/PopoverPreview.js:152
+msgid "Small"
+msgstr "Klein"
+
+#: src/Frontend/Disclosure.php:371
+#: assets/js/settings/PopoverPreview.js:159
+msgid "The site offers no download of this image."
+msgstr "Die Website bietet keinen Download dieses Bildes an."
+
+#: src/Frontend/Disclosure.php:372
+#: assets/js/wizard/UploadWizard.js:96
+msgid "Close"
+msgstr "Schließen"
+
+#: src/Frontend/Disclosure.php:373
+msgid "Image provenance"
+msgstr "Bildherkunft"
+
+#: src/Frontend/Disclosure.php:374
+msgid "QR code that opens the public Certificate"
+msgstr "QR-Code, der das öffentliche Zertifikat öffnet"
+
+#: src/Frontend/Disclosure.php:375
+msgid "The QR code opens the signed Certificate on another device."
+msgstr "Scannen Sie den QR-Code, um das Zertifikat auf einem anderen Gerät zu öffnen."
+
+#: src/Frontend/Disclosure.php:376
+#: assets/js/components/UnisonoPassport.js:45
+msgid "File & metadata"
+msgstr "Datei & Metadaten"
+
+#: src/Frontend/Disclosure.php:377
+#: assets/js/components/UnisonoPassport.js:73
+msgid "Authenticity passport"
+msgstr "Echtheits-Pass"
+
+#: src/Frontend/Disclosure.php:378
+msgid "Checked by"
+msgstr "Geprüft von"
+
+#: src/Frontend/Disclosure.php:379
+msgid "Analysis & metadata"
+msgstr "Analyse & Metadaten"
+
+#: src/Frontend/Disclosure.php:380
+msgid "Certificate & provenance details"
+msgstr "Zertifikat & Herkunftsdaten"
+
+#. because word order varies, %d holds the passport check count
+#: src/Frontend/Disclosure.php:382
+#, php-format
+msgid "%d checks"
+msgstr "%d Prüfungen"
+
+#. because word order varies, %d holds the detail count
+#: src/Frontend/Disclosure.php:384
+#, php-format
+msgid "%d details"
+msgstr "%d Angaben"
+
+#: src/Frontend/Disclosure.php:385
+msgid "Loading provenance details…"
+msgstr "Herkunftsdetails werden geladen…"
+
+#: src/Frontend/Disclosure.php:386
+msgid "The provenance details could not be loaded."
+msgstr "Die Herkunftsdetails konnten nicht geladen werden."
+
+#: src/Frontend/Disclosure.php:387
+#: assets/js/components/StepFailureNotice.js:20
+#: assets/js/settings/OverviewView.js:92
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#: src/Frontend/Disclosure.php:388
+#: assets/js/settings/ConnectCard.js:143
+#: assets/js/settings/PopoverPreview.js:276
+msgid "opens in a new tab"
+msgstr "öffnet in einem neuen Tab"
+
+#: src/Frontend/Disclosure.php:389
+msgid "Direct saving is protected. Download Big or Small for the labelled copy."
+msgstr "Nutzen Sie „Groß“ oder „Klein“, um die gekennzeichnete Kopie herunterzuladen."
+
+#: src/Frontend/Disclosure.php:390
+msgid "Direct saving is protected. Downloads are disabled for this image."
+msgstr "Für dieses Bild sind Downloads gesperrt."
+
+#. because word order varies, %s holds the withdrawal date
+#: src/Frontend/Disclosure.php:392
+#: assets/js/components/TestSection.js:141
+#, php-format,js-format
+msgid "Publication withdrawn on %s"
+msgstr "Veröffentlichung zurückgezogen am %s"
+
+#: src/Frontend/Disclosure.php:393
+#: assets/js/components/TestSection.js:144
+msgid "Publication withdrawn"
+msgstr "Veröffentlichung zurückgezogen"
+
+#: src/Frontend/TransparencyStatement.php:40
+#: assets/js/editor.js:106
+msgid "Image transparency statement"
+msgstr "Bildtransparenz-Hinweis"
+
+#: src/Frontend/TransparencyStatement.php:41
+#: assets/js/editor.js:107
+msgid "Displays an EU AI Act image transparency notice with live site counts."
+msgstr "Zeigt einen Bildtransparenz-Hinweis gemäß EU AI Act mit aktuellen Website-Zahlen an."
+
+#. because plural forms vary, %s holds the labelled image count
+#: src/Frontend/TransparencyStatement.php:92
+#, php-format
+msgid "%s labelled image"
+msgid_plural "%s labelled images"
+msgstr[0] "%s gekennzeichnetes Bild"
+msgstr[1] "%s gekennzeichnete Bilder"
+
+#. because plural forms vary, %s holds the checked image count
+#: src/Frontend/TransparencyStatement.php:101
+#, php-format
+msgid "%s checked image"
+msgid_plural "%s checked images"
+msgstr[0] "%s geprüftes Bild"
+msgstr[1] "%s geprüfte Bilder"
+
+#: src/Frontend/TransparencyStatement.php:109
+#: assets/js/editor.js:92
+msgid "Image transparency"
+msgstr "Bildtransparenz"
+
+#: src/Frontend/TransparencyStatement.php:110
+#: assets/js/editor.js:94
+msgid "Images published on this website are disclosed with visible origin Labels and embedded provenance metadata in accordance with EU AI Act Article 50."
+msgstr "Bilder auf dieser Website sind gemäß Artikel 50 des EU AI Act mit sichtbaren Herkunfts-Labels und eingebetteten Herkunftsmetadaten gekennzeichnet."
+
+#: src/Frontend/TransparencyStatement.php:111
+msgid "Image transparency disclosure"
+msgstr "Offenlegung zur Bildtransparenz"
+
+#. because generator names vary, %s holds the C2PA claim generator name
+#: src/Inspection/InspectionService.php:28
+#, php-format
+msgid "The image metadata from %s declares an AI source, so an AI Label is recommended."
+msgstr "Die Metadaten von %s weisen auf den Einsatz von KI hin."
+
+#: src/Inspection/InspectionService.php:31
+msgid "The image metadata declares an AI source, so an AI Label is recommended."
+msgstr "Die Bildmetadaten weisen auf den Einsatz von KI hin."
+
+#: src/Jobs/BulkJobRunner.php:70
+msgid "The image changed before the Check could start."
+msgstr "Das Bild hat sich geändert, bevor die Prüfung starten konnte."
+
+#: src/Jobs/CreditRenderJobs.php:123
+msgid "The download copy could not be updated automatically."
+msgstr "Die Download-Kopie konnte nicht automatisch aktualisiert werden."
+
+#: src/Jobs/LinkRestart.php:123
+msgid "The original artwork for the Certificate link is unavailable. \"Try again\" starts a new link with the currently verified artwork."
+msgstr "Die ursprüngliche Grafik für den Zertifikatslink ist nicht verfügbar. „Erneut versuchen“ erstellt einen neuen Link mit der aktuell geprüften Grafik."
+
+#: src/Jobs/LinkRestart.php:124
+msgid "The Certificate link requires verified artwork and an active connection."
+msgstr "Der Zertifikatslink erfordert eine geprüfte Grafik und eine aktive Verbindung."
+
+#: src/Label/AttachmentWrite.php:172
+msgid "Another operation is updating this image. The change can be retried when it finishes."
+msgstr "Bitte warten Sie, bis die aktuelle Änderung abgeschlossen ist."
+
+#: src/Label/C2paEmbedder.php:97
+#: assets/js/components/PanelNotices.js:23
+msgid "The C2PA signature is missing."
+msgstr "Die C2PA-Signatur fehlt."
+
+#: src/Label/ChosenLabels.php:45
+#: src/Wizard/WizardService.php:192
+msgid "This Result offers other Labels."
+msgstr "Dieses Ergebnis bietet andere Kennzeichnungen an."
+
+#: src/Label/Compositor.php:121
+msgid "Only a checked Label carries a QR code."
+msgstr "Nur eine geprüfte Kennzeichnung trägt einen QR-Code."
+
+#: src/Label/Compositor.php:129
+msgid "The image is too narrow for a QR code that scans."
+msgstr "Das Bild ist zu schmal für einen lesbaren QR-Code."
+
+#: src/Label/GdCanvas.php:19
+#: src/Label/ImagickCanvas.php:23
+#: src/Label/LabelService.php:384
+msgid "Labels support JPEG, PNG and WebP images."
+msgstr "Kennzeichnungen unterstützen JPEG-, PNG- und WebP-Bilder."
+
+#: src/Label/GdCanvas.php:114
+msgid "The Label artwork is missing from the plugin, and a new installation of the plugin restores it."
+msgstr "Die Grafik der Kennzeichnung fehlt im Plugin. Eine Neuinstallation des Plugins stellt sie wieder her."
+
+#: src/Label/GdCanvas.php:176
+#: src/Label/GdCanvas.php:189
+#: src/Label/ImagickCanvas.php:125
+#: src/Label/LabelPublication.php:200
+#: src/Label/LabelService.php:91
+#: src/Label/WithdrawalPublication.php:196
+#: src/Media/ImageFiles.php:117
+msgid "The labelled image could not be written."
+msgstr "Das gekennzeichnete Bild konnte nicht geschrieben werden."
+
+#: src/Label/ImageIo.php:19
+#: src/Media/ImageFiles.php:99
+#: src/Media/ImageFiles.php:103
+msgid "WordPress cannot read this image."
+msgstr "WordPress kann dieses Bild nicht lesen."
+
+#: src/Label/ImageIo.php:25
+msgid "This image has more than 50 megapixels, so only a scaled-down version can get a Label."
+msgstr "Dieses Bild hat mehr als 50 Megapixel. Nur eine verkleinerte Fassung kann eine Kennzeichnung erhalten."
+
+#: src/Label/JpegSegments.php:114
+msgid "The existing XMP metadata is too large to extend."
+msgstr "Die vorhandenen XMP-Metadaten sind zu groß, um sie zu erweitern."
+
+#: src/Label/JpegSegments.php:133
+msgid "The JPEG file is damaged or incomplete."
+msgstr "Die JPEG-Datei ist beschädigt oder unvollständig."
+
+#: src/Label/LabelService.php:183
+msgid "The image carries no Label, so its Label size cannot change."
+msgstr "Nur bei gekennzeichneten Bildern lässt sich die Größe der Kennzeichnung ändern."
+
+#: src/Label/LabelService.php:208
+msgid "A creator declaration is recorded on the Certificate, so the Label can change but cannot be removed."
+msgstr "Auf dem Zertifikat ist eine Urhebererklärung hinterlegt. Die Kennzeichnung kann geändert, aber nicht entfernt werden."
+
+#: src/Label/LabelService.php:367
+msgid "Inspection found AI provenance in this image."
+msgstr "Die Herkunftsdaten weisen auf den Einsatz von KI hin."
+
+#: src/Label/PanelSave.php:91
+msgid "This Result offers no hypertyr Label to restore."
+msgstr "Dieses Ergebnis bietet keine hypertyr-Kennzeichnung, die sich wiederherstellen lässt."
+
+#: src/Label/PngChunks.php:126
+msgid "The PNG file is damaged or incomplete."
+msgstr "Die PNG-Datei ist beschädigt oder unvollständig."
+
+#: src/Label/RenderArtwork.php:29
+msgid "Please update the plugin so it can verify the certification badge."
+msgstr "Bitte aktualisieren Sie das Plugin, damit es das Zertifizierungsabzeichen prüfen kann."
+
+#: src/Label/RenderArtwork.php:30
+msgid "The certification badge cannot be applied because its signing key was revoked."
+msgstr "Das Zertifizierungsabzeichen lässt sich nicht anwenden, weil der Signaturschlüssel widerrufen wurde."
+
+#: src/Label/RenderArtwork.php:31
+msgid "The original badge for this image is unavailable."
+msgstr "Das ursprüngliche Abzeichen für dieses Bild ist nicht verfügbar."
+
+#: src/Label/RenderArtwork.php:39
+msgid "Ask your administrator to check the private storage for certification badges."
+msgstr "Bitte lassen Sie den privaten Speicher für Zertifikatsgrafiken prüfen."
+
+#: src/Label/RenderArtwork.php:40
+msgid "Please refresh your connection to hypertyr and try again."
+msgstr "Bitte aktualisieren Sie die Verbindung zu hypertyr und versuchen Sie es erneut."
+
+#: src/Label/RenderArtwork.php:41
+msgid "Please try applying the badge again in a moment."
+msgstr "Bitte versuchen Sie in Kürze erneut, das Abzeichen anzuwenden."
+
+#: src/Label/VerifiedPills.php:43
+msgid "This Result offers no Verified pill."
+msgstr "Dieses Ergebnis bietet keine Verified Pill."
+
+#. because word order varies, %s holds the Label name
+#: src/Label/VerifiedPills.php:159
+#: assets/js/lib/labels.js:278
+#, php-format,js-format
+msgid "Embedded provenance points to AI, which contradicts %s."
+msgstr "Eingebettete Herkunftsdaten weisen auf KI hin. Das widerspricht der Kennzeichnung %s."
+
+#. because word order varies, %s holds the Label name
+#: src/Label/VerifiedPills.php:161
+#: assets/js/components/TestSection.js:173
+#: assets/js/wizard/CheckResult.js:99
+#, php-format,js-format
+msgid "The Verified pill replaces the %s Label."
+msgstr "Die Verified Pill ersetzt die Kennzeichnung %s."
+
+#: src/Label/WebpChunks.php:158
+msgid "The WebP file is damaged or incomplete."
+msgstr "Die WebP-Datei ist beschädigt oder unvollständig."
+
+#: src/Label/WithdrawnPills.php:67
+msgid "The image was busy while removing its withdrawn Verified pill."
+msgstr "Das Bild war beim Entfernen der zurückgezogenen Verified Pill belegt."
+
+#: src/Label/WithdrawnPills.php:90
+msgid "The image changed repeatedly while removing its withdrawn Verified pill."
+msgstr "Das Bild hat sich beim Entfernen der zurückgezogenen Verified Pill wiederholt geändert."
+
+#: src/Media/ImageFiles.php:22
+msgid "The image file is missing on the server."
+msgstr "Die Bilddatei fehlt auf dem Server."
+
+#: src/Media/ImageFiles.php:66
+msgid "The image file could not be read."
+msgstr "Die Bilddatei konnte nicht gelesen werden."
+
+#: src/Media/ImageFiles.php:85
+msgid "The image file could not be replaced. Nothing changed."
+msgstr "Die Bilddatei konnte nicht ersetzt werden."
+
+#: src/Media/ResultName.php:18
+#: assets/js/lib/labels.js:210
+msgid "Synthetic"
+msgstr "Synthetisch"
+
+#: src/Media/ResultName.php:19
+#: assets/js/lib/labels.js:211
+msgid "Leaning synthetic"
+msgstr "Teilweise synthetisch"
+
+#: src/Media/ResultName.php:20
+#: assets/js/lib/labels.js:212
+#: assets/js/lib/labels.js:213
+#: assets/js/lib/labels.js:216
+msgid "Diffuse"
+msgstr "Diffus"
+
+#: src/Media/ResultName.php:21
+#: assets/js/lib/labels.js:214
+msgid "Leaning authentic"
+msgstr "Vermutlich authentisch"
+
+#: src/Media/ResultName.php:22
+#: assets/js/lib/labels.js:215
+#: assets/js/settings/ConnectCard.js:40
+msgid "Authentic"
+msgstr "Authentisch"
+
+#: src/Media/ResultName.php:58
+#: assets/js/lib/labels.js:220
+msgid "High"
+msgstr "Hoch"
+
+#: src/Media/ResultName.php:59
+#: assets/js/lib/labels.js:221
+msgid "Medium"
+msgstr "Mittel"
+
+#: src/Privacy.php:27
+msgid "WordPress stores manual image labels locally without a hypertyr account."
+msgstr "WordPress speichert manuelle Bildkennzeichnungen auch ohne hypertyr-Konto lokal."
+
+#: src/Privacy.php:28
+msgid "When an administrator connects a site, hypertyr receives its name, address, language, software versions and account information."
+msgstr "Wenn ein Administrator eine Website verbindet, erhält hypertyr deren Namen, Adresse, Sprache, Softwareversionen und Kontoinformationen."
+
+#: src/Privacy.php:29
+msgid "DETECT receives selected images, filenames and file types for analysis. Images can include location and camera data. WordPress and hypertyr store the Results."
+msgstr "DETECT erhält ausgewählte Bilder, Dateinamen und Dateitypen zur Analyse. Bilder können Standort- und Kameradaten enthalten. WordPress und hypertyr speichern die Ergebnisse."
+
+#: src/Privacy.php:30
+msgid "For download or training protection, WordPress sends the site ID, settings and coded image references to hypertyr. Each download with a source sends the size, credit status and a one-time request code. WordPress serves the file locally. These requests omit image files and visitor details."
+msgstr "Für den Download- oder Trainingsschutz sendet WordPress die Website-ID, Einstellungen und codierte Bildreferenzen an hypertyr. Bei jedem Download mit Quelle sendet WordPress die Größe, den Status der Quellenangabe und einen einmaligen Anfragecode. WordPress liefert die Datei lokal aus. Diese Anfragen enthalten weder Bilddateien noch Angaben zu Besuchern."
+
+#: src/Privacy.php:31
+msgid "For advanced matching, hypertyr receives selected images and returns encrypted fingerprints. WordPress stores the fingerprints and sends them to hypertyr for comparison."
+msgstr "Für den erweiterten Bildvergleich erhält hypertyr ausgewählte Bilder und sendet verschlüsselte Fingerabdrücke zurück. WordPress speichert die Fingerabdrücke und sendet sie zum Vergleich an hypertyr."
+
+#: src/Privacy.php:32
+msgid "If the administrator enables automatic fingerprinting, WordPress sends eligible new image uploads to hypertyr without another prompt. This setting does not scan existing images."
+msgstr "Wenn die Website-Administration automatische Bildfingerabdrücke aktiviert, sendet WordPress geeignete neue Bilder ohne weitere Rückfrage an hypertyr. Vorhandene Bilder werden dabei nicht geprüft."
+
+#: src/Privacy.php:33
+msgid "Free hUp signing sends the site address, file hashes and declaration data to hypertyr. The site confirms each request over HTTPS. Withdrawal sends the declaration ID and site confirmation."
+msgstr "Für die kostenlose hUp-Signatur erhält hypertyr die Website-Adresse, Datei-Hashes und Angaben zur Erklärung. Die Website bestätigt jede Anfrage über HTTPS. Beim Widerruf sendet sie die Kennung der Erklärung und die Bestätigung."
+
+#: src/Privacy.php:34
+msgid "Signing for a connected site can send filenames and available provenance data. A signature does not prove that a claim is true."
+msgstr "Bei einer verbundenen Website kann die Signatur Dateinamen und verfügbare Herkunftsdaten übertragen. Eine Signatur beweist nicht, dass die Angaben stimmen."
+
+#: src/Privacy.php:35
+msgid "MARK receives labeled download copies and rights information. The service records the site, mark identifier, hashes, date and origin details."
+msgstr "MARK erhält gekennzeichnete Downloadkopien und Rechteangaben. Der Dienst speichert die Website, die Kennung der Markierung, Hashes, das Datum und Herkunftsangaben."
+
+#: src/Privacy.php:36
+msgid "Automatic services can transfer data without a new prompt. Usage statistics require separate permission. Review the site settings and the privacy policy at https://app.hypertyr.de/datenschutz."
+msgstr "Automatische Dienste können Daten ohne erneute Rückfrage übertragen. Nutzungsstatistiken erfordern eine gesonderte Zustimmung. Beachten Sie die Einstellungen der Website und die Datenschutzerklärung unter https://app.hypertyr.de/datenschutz."
+
+#: src/Protect/MatchingBudget.php:92
+msgid "The monthly allowance for automatic image fingerprinting is used up. Manual matching stays available."
+msgstr "Das Monatskontingent für automatische Bildfingerabdrücke ist aufgebraucht. Der manuelle Bildvergleich bleibt verfügbar."
+
+#: src/Protect/MatchingClient.php:62
+msgid "The hypertyr matching service returned an incomplete fingerprint response."
+msgstr "Der Dienst für den Bildvergleich hat keinen vollständigen Fingerabdruck geliefert."
+
+#: src/Protect/MatchingClient.php:108
+msgid "The hypertyr matching service returned an incomplete comparison response."
+msgstr "Der Dienst für den Bildvergleich hat kein vollständiges Ergebnis geliefert."
+
+#: src/Protect/MatchingClient.php:118
+msgid "The matching operation identifier is invalid."
+msgstr "Die Kennung für den Bildvergleich ist ungültig."
+
+#: src/Protect/MatchingError.php:73
+msgid "Duplicate matching requires a paid hypertyr PROTECT subscription."
+msgstr "Für die Duplikatsuche ist ein kostenpflichtiges Abonnement von hypertyr PROTECT erforderlich."
+
+#: src/Protect/MatchingError.php:74
+msgid "The hypertyr matching service is unavailable right now. The check can be tried again later."
+msgstr "Bildvergleich derzeit nicht verfügbar."
+
+#: src/Protect/MatchingError.php:75
+msgid "The matching quota for the current period is used up."
+msgstr "Das Kontingent für den Bildvergleich ist aufgebraucht."
+
+#: src/Protect/MatchingError.php:76
+msgid "A stored image fingerprint is no longer valid for this site. Selected images need a fresh fingerprint."
+msgstr "Ein gespeicherter Fingerabdruck ist für diese Website nicht mehr gültig. Erstellen Sie neue Fingerabdrücke für die ausgewählten Bilder."
+
+#: src/Protect/MatchingError.php:77
+msgid "The matching request conflicted with an earlier operation identifier. The request can be started again."
+msgstr "Die Kennung gehört zu einer früheren Anfrage. Starten Sie den Bildvergleich erneut."
+
+#: src/Protect/MatchingError.php:78
+msgid "Explicit confirmation is required before uploading an image or spending matching quota."
+msgstr "Bestätigen Sie den Bildvergleich, bevor Sie ein Bild hochladen oder Kontingent verbrauchen."
+
+#: src/Protect/MatchingError.php:79
+#: assets/js/lib/matchingPreview.js:8
+msgid "Please refresh the preview before sending."
+msgstr "Bitte aktualisieren Sie die Vorschau vor dem Senden."
+
+#: src/Protect/MatchingError.php:80
+msgid "This image has no valid local fingerprint yet and was not uploaded."
+msgstr "Für dieses Bild fehlt ein gültiger lokaler Fingerabdruck. Es wurde nicht hochgeladen."
+
+#: src/Protect/MatchingError.php:81
+msgid "The selected comparison exceeds the safe batch limit. Choose fewer candidates."
+msgstr "Bitte weniger Bilder für den Vergleich auswählen."
+
+#: src/Protect/MatchingError.php:82
+msgid "Another matching operation is already running for this image. The request can be retried when it finishes."
+msgstr "Für dieses Bild läuft bereits ein Vergleich."
+
+#: src/Protect/MatchingError.php:83
+msgid "The image file changed during matching, so the result was discarded."
+msgstr "Die Bilddatei hat sich während des Vergleichs geändert. Das Ergebnis wurde verworfen."
+
+#: src/Protect/MatchingError.php:84
+msgid "Duplicate matching supports JPEG, PNG and WebP images."
+msgstr "Die Duplikatsuche unterstützt JPEG, PNG und WebP."
+
+#: src/Protect/MatchingError.php:85
+msgid "The image file is missing or unreadable on the server."
+msgstr "Die Bilddatei fehlt auf dem Server oder ist nicht lesbar."
+
+#: src/Protect/MatchingError.php:87
+msgid "The site key lacks the matching permission. Reconnect this site to grant the required scope."
+msgstr "Dem Website-Schlüssel fehlt die Berechtigung für den Bildvergleich. Verbinden Sie die Website erneut, um die Berechtigung zu erteilen."
+
+#: src/Protect/MatchingError.php:90
+msgid "The hypertyr matching request failed."
+msgstr "Die Anfrage zum Bildvergleich ist fehlgeschlagen."
+
+#. because plural forms vary, %d holds the wait in seconds
+#: src/Protect/MatchingError.php:122
+#, php-format
+msgid "The hypertyr matching service asks for a pause. A new attempt is possible in %d second."
+msgid_plural "The hypertyr matching service asks for a pause. A new attempt is possible in %d seconds."
+msgstr[0] "Bitte warten Sie %d Sekunde bis zum nächsten Bildvergleich."
+msgstr[1] "Bitte warten Sie %d Sekunden bis zum nächsten Bildvergleich."
+
+#: src/Protect/MatchingQuota.php:114
+msgid "The hypertyr matching service returned an invalid quota response."
+msgstr "Der Dienst hat ein ungültiges Kontingent für den Bildvergleich gemeldet."
+
+#: src/Protect/PrivateCopies.php:44
+msgid "Protected downloads require private storage outside the public web directory."
+msgstr "Geschützte Downloads benötigen privaten Speicher außerhalb des öffentlichen Webverzeichnisses."
+
+#: src/Protect/PrivateCopies.php:126
+msgid "WordPress could not move an existing download into private storage. A public link may still work."
+msgstr "WordPress konnte einen vorhandenen Download nicht in den privaten Speicher verschieben. Ein öffentlicher Link kann weiterhin funktionieren."
+
+#: src/Rest/AttachmentController.php:113
+msgid "One save either restores the hypertyr Label or sets another Label."
+msgstr "Ein Speichern stellt entweder die hypertyr-Kennzeichnung wieder her oder setzt eine andere Kennzeichnung."
+
+#: src/Rest/AttachmentController.php:136
+msgid "The request names neither a Label nor a size."
+msgstr "Die Anfrage nennt weder eine Kennzeichnung noch eine Größe."
+
+#: src/Rest/Errors.php:18
+msgid "This image changed before the Label could be applied."
+msgstr "Das Bild hat sich geändert, bevor die Kennzeichnung angewendet werden konnte."
+
+#: src/Rest/FactsController.php:48
+msgid "This image carries no hypertyr Label."
+msgstr "Dieses Bild trägt keine hypertyr-Kennzeichnung."
+
+#: src/Rest/SiteController.php:65
+msgid "The site is connected via hypertyr login. Disconnect first before entering a Site key."
+msgstr "Trennen Sie die bestehende Verbindung, bevor Sie einen Website-Schlüssel eingeben."
+
+#: src/Rest/SiteController.php:171
+msgid "Your plan does not include this setting."
+msgstr "Diese Einstellung ist in Ihrem Tarif nicht verfügbar."
+
+#: src/Rest/WizardController.php:124
+msgid "No Upload Wizard is open."
+msgstr "Kein Upload-Assistent ist geöffnet."
+
+#: src/Rest/WizardController.php:134
+msgid "The Label is unknown."
+msgstr "Die Kennzeichnung ist unbekannt."
+
+#: src/Wizard/CheckOffer.php:72
+msgid "This image has no Check on offer."
+msgstr "Für dieses Bild steht keine Prüfung zur Wahl."
+
+#: src/Wizard/CheckOffer.php:91
+msgid "Checks run through a hypertyr Account."
+msgstr "Prüfungen laufen über ein hypertyr-Konto."
+
+#: src/Wizard/CheckOffer.php:94
+msgid "The site settings keep Checks for other roles."
+msgstr "Die Website-Einstellungen behalten Prüfungen anderen Rollen vor."
+
+#: src/Wizard/CheckOffer.php:100
+#: assets/js/components/CheckOption.js:21
+msgid "The Quota for this month has no Checks left."
+msgstr "Das Kontingent für diesen Monat enthält keine Prüfung mehr."
+
+#: src/Wizard/WizardService.php:156
+msgid "The image copy changed."
+msgstr "Die Bildkopie hat sich geändert."
+
+#: assets/js/components/CheckOption.js:15
+msgid "This image keeps its failed Check. A new Check starts from the Media Library."
+msgstr "Prüfung fehlgeschlagen. In der Mediathek können Sie es erneut versuchen."
+
+#: assets/js/components/CheckOption.js:56
+#: assets/js/components/CheckOption.js:67
+#: assets/js/components/TestSection.js:459
+msgid "Verification with DETECT by hypertyr"
+msgstr "Verifizierung mit DETECT von hypertyr"
+
+#: assets/js/components/CheckSteps.js:6
+msgid "In the queue"
+msgstr "In der Warteschlange"
+
+#: assets/js/components/CheckSteps.js:7
+msgid "Analysis"
+msgstr "Analyse"
+
+#: assets/js/components/CheckSteps.js:25
+msgid "Check progress"
+msgstr "Fortschritt der Prüfung"
+
+#: assets/js/components/CurrentLabel.js:79
+msgid "The Invisible Watermark failed."
+msgstr "Das unsichtbare Wasserzeichen konnte nicht eingefügt werden."
+
+#: assets/js/components/CurrentLabel.js:85
+msgid "The Invisible Watermark is pending, and the plugin retries automatically."
+msgstr "Das Wasserzeichen fehlt noch. Das Plugin versucht es automatisch erneut."
+
+#. because word order varies, %s holds the mark ID
+#: assets/js/components/CurrentLabel.js:93
+#, js-format
+msgid "Invisible Watermark %s"
+msgstr "Unsichtbares Wasserzeichen %s"
+
+#: assets/js/components/DuplicateNotice.js:13
+msgid "Same image"
+msgstr "Gleiches Bild"
+
+#: assets/js/components/DuplicateNotice.js:14
+msgid "Resized copy"
+msgstr "Skalierte Kopie"
+
+#: assets/js/components/DuplicateNotice.js:15
+msgid "Cropped copy"
+msgstr "Ausschnitt"
+
+#: assets/js/components/DuplicateNotice.js:16
+msgid "Matching image"
+msgstr "Passendes Bild"
+
+#: assets/js/components/DuplicateNotice.js:86
+msgid "A matching checked image already exists in the Media Library."
+msgstr "Ein passendes geprüftes Bild existiert bereits in der Mediathek."
+
+#: assets/js/components/DuplicateNotice.js:90
+msgid "A matching image already exists in the Media Library."
+msgstr "Ein passendes Bild existiert bereits in der Mediathek."
+
+#. because word order varies, %d holds the attachment ID
+#: assets/js/components/DuplicateNotice.js:101
+#, js-format
+msgid "Image #%d"
+msgstr "Bild #%d"
+
+#: assets/js/components/ImageMatching.js:14
+msgid "Showing saved matches."
+msgstr "Gespeicherte Treffer werden angezeigt."
+
+#: assets/js/components/ImageMatching.js:15
+msgid "No matches found."
+msgstr "Keine Treffer gefunden."
+
+#: assets/js/components/ImageMatching.js:19
+msgid "Fingerprint ready"
+msgstr "Fingerabdruck vorhanden"
+
+#: assets/js/components/ImageMatching.js:20
+msgid "No fingerprint yet"
+msgstr "Noch kein Fingerabdruck vorhanden"
+
+#: assets/js/components/ImageMatching.js:22
+msgid "Indexed images"
+msgstr "Indexierte Bilder"
+
+#: assets/js/components/ImageMatching.js:28
+msgid "Saved matches may be out of date."
+msgstr "Gespeicherte Treffer sind möglicherweise veraltet."
+
+#: assets/js/components/ImageMatching.js:35
+msgid "No images were compared."
+msgstr "Es wurden keine Bilder verglichen."
+
+#: assets/js/components/ImageMatching.js:45
+msgid "hypertyr will receive this image to create a fingerprint and compare it with indexed fingerprints."
+msgstr "hypertyr erhält dieses Bild, erstellt einen Fingerabdruck und vergleicht ihn mit den indexierten Fingerabdrücken."
+
+#: assets/js/components/ImageMatching.js:49
+msgid "hypertyr will compare saved fingerprints. If the fingerprint expires, hypertyr may receive this image to replace it."
+msgstr "hypertyr vergleicht gespeicherte Fingerabdrücke. Wenn der Fingerabdruck abläuft, kann hypertyr dieses Bild erhalten, um ihn zu erneuern."
+
+#: assets/js/components/ImageMatching.js:56
+msgid "Images to compare"
+msgstr "Zu vergleichende Bilder"
+
+#: assets/js/components/ImageMatching.js:62
+msgid "No images are available for comparison. Add fingerprints in Settings first."
+msgstr "Bitte zuerst in den Einstellungen Fingerabdrücke erstellen."
+
+#: assets/js/components/ImageMatching.js:70
+#: assets/js/settings/FingerprintBatch.js:27
+msgid "Excluded images"
+msgstr "Ausgeschlossene Bilder"
+
+#: assets/js/components/ImageMatching.js:112
+#: assets/js/components/MatchingPlan.js:123
+#: assets/js/settings/FingerprintBatch.js:170
+msgid "Image matching"
+msgstr "Bildabgleich"
+
+#. %d identifies the attachment because several reviews can appear on one page.
+#: assets/js/components/ImageMatching.js:123
+#, js-format
+msgid "Cancel matching for image #%d"
+msgstr "Abgleich für Bild #%d abbrechen"
+
+#: assets/js/components/ImageMatching.js:144
+msgid "Preview image matching"
+msgstr "Vorschau zum Bildabgleich öffnen"
+
+#: assets/js/components/LabelPicker.js:161
+msgid "The provenance of this image sets its Label."
+msgstr "Kennzeichnung aus den Herkunftsdaten übernommen."
+
+#: assets/js/components/LabelPicker.js:171
+#: assets/js/components/LabelSection.js:309
+msgid "Change Label"
+msgstr "Kennzeichnung ändern"
+
+#: assets/js/components/LabelPicker.js:281
+msgid "Choose a Label"
+msgstr "Kennzeichnung wählen"
+
+#: assets/js/components/LabelSection.js:48
+msgid "“Credited” requires the <link>Content Creator name</link>."
+msgstr "Der <link>Name des Content Creators</link> wird benötigt."
+
+#: assets/js/components/LabelSection.js:52
+msgid "“Credited” requires the <link>company name</link>."
+msgstr "Der <link>Unternehmensname</link> wird benötigt."
+
+#: assets/js/components/LabelSection.js:316
+msgid "The image metadata declares AI use. The Human Created label remains on the image without a C2PA signature."
+msgstr "Die Metadaten weisen auf KI hin. Daher lässt sich „Human Created“ für dieses Bild nicht signieren."
+
+#: assets/js/components/LabelSection.js:327
+msgid "With its own Label, the image carries no QR code and no Certificate link."
+msgstr "Mit der eigenen Kennzeichnung trägt das Bild keinen QR-Code und keinen Zertifikatslink."
+
+#: assets/js/components/LabelSection.js:341
+msgid "Use declared Label"
+msgstr "Deklarierte Kennzeichnung verwenden"
+
+#: assets/js/components/LabelSection.js:402
+#: assets/js/settings/AuthorshipCard.js:17
+#: assets/js/wizard/ImageCard.js:61
+msgid "Content Creator"
+msgstr "Content Creator"
+
+#: assets/js/components/LabelSection.js:486
+#: assets/js/components/LabelSection.js:489
+msgid "Label"
+msgstr "Kennzeichnung"
+
+#: assets/js/components/LabelSize.js:12
+#: assets/js/settings/LabelControls.js:23
+msgid "Size, percent of the image width"
+msgstr "Größe, Prozent der Bildbreite"
+
+#: assets/js/components/MatchingPlan.js:53
+#: assets/js/settings/FingerprintBatch.js:126
+#: assets/js/settings/useFingerprintBatch.js:110
+msgid "Choose a smaller selection within the batch limit."
+msgstr "Bitte wählen Sie weniger Bilder aus."
+
+#: assets/js/components/MatchingPlan.js:63
+msgid "Could not complete the matching request."
+msgstr "Der Bildabgleich konnte nicht abgeschlossen werden."
+
+#: assets/js/components/MatchingPlan.js:80
+msgid "Estimated quota cost"
+msgstr "Voraussichtlicher Kontingentverbrauch"
+
+#: assets/js/components/MatchingPlan.js:82
+#: assets/js/components/MatchingPlan.js:86
+#: assets/js/settings/FingerprintBatch.js:37
+#: assets/js/settings/StatusView.js:165
+msgid "Unavailable"
+msgstr "Nicht verfügbar"
+
+#: assets/js/components/MatchingPlan.js:84
+msgid "Remaining quota"
+msgstr "Verbleibendes Kontingent"
+
+#: assets/js/components/MatchingPlan.js:90
+msgid "Quota resets"
+msgstr "Kontingent wird erneuert"
+
+#: assets/js/components/MatchingPlan.js:98
+msgid "Insufficient quota for this request."
+msgstr "Das Kontingent reicht für diese Anfrage nicht aus."
+
+#: assets/js/components/MatchingPlan.js:144
+msgid "Confirm and send to hypertyr"
+msgstr "Bestätigen und an hypertyr senden"
+
+#: assets/js/components/MatchingPlan.js:153
+#: assets/js/components/TestSection.js:80
+#: assets/js/components/TestSection.js:202
+#: assets/js/media.js:109
+#: assets/js/settings/ApplyChoice.js:48
+#: assets/js/settings/RemoveCard.js:40
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: assets/js/components/PanelBody.js:15
+msgid "Labels and Checks support JPEG, PNG and WebP images."
+msgstr "Kennzeichnungen und Prüfungen unterstützen JPEG-, PNG- und WebP-Bilder."
+
+#: assets/js/components/PanelNotices.js:8
+msgid "The Label is in the queue for removal."
+msgstr "Die Kennzeichnung steht zur Entfernung in der Warteschlange."
+
+#: assets/js/components/PanelNotices.js:9
+msgid "The Label is in the queue."
+msgstr "Die Kennzeichnung steht in der Warteschlange."
+
+#. because plural forms vary, %d holds the number of changed fields
+#: assets/js/components/PanelSaveBar.js:17
+#, js-format
+msgid "%d change is not saved yet."
+msgid_plural "%d changes are not saved yet."
+msgstr[0] "%d Änderung ist noch nicht gespeichert."
+msgstr[1] "%d Änderungen sind noch nicht gespeichert."
+
+#: assets/js/components/PanelSaveBar.js:37
+msgid "Keep this Label"
+msgstr "Diese Kennzeichnung behalten"
+
+#: assets/js/components/PanelSaveBar.js:38
+msgid "Save"
+msgstr "Speichern"
+
+#: assets/js/components/PanelSaveBar.js:47
+msgid "Discard"
+msgstr "Verwerfen"
+
+#: assets/js/components/PickerSignal.js:15
+msgid "C2PA names <source /> as the source of this image."
+msgstr "Laut C2PA stammt dieses Bild von <source />."
+
+#: assets/js/components/PickerSignal.js:22
+msgid "Embedded provenance marks this image as made with AI."
+msgstr "Die eingebetteten Herkunftsdaten weisen dieses Bild als mit KI erstellt aus."
+
+#: assets/js/components/PickerSignal.js:35
+msgid "This image was likely edited with <name />, so HUMAN CREATED is the suggested Label."
+msgstr "Vermutlich mit <name /> bearbeitet."
+
+#: assets/js/components/PickerSignal.js:39
+msgid "Camera <name /> captured this image, so HUMAN CREATED is the suggested Label."
+msgstr "Aufgenommen mit <name />."
+
+#: assets/js/components/ResultChoice.js:15
+msgid "A Chosen Label from this Result replaces the Verified pill."
+msgstr "Eine gewählte Kennzeichnung aus diesem Ergebnis ersetzt die Verified Pill."
+
+#: assets/js/components/ResultChoice.js:21
+msgid "This Result gets no Verified pill. The Chosen Label links the Certificate."
+msgstr "Dieses Ergebnis erhält keine Verified Pill. Die gewählte Kennzeichnung verlinkt das Zertifikat."
+
+#: assets/js/components/ResultChoice.js:25
+msgid "This Result gets no Verified pill. The private Certificate names the Chosen Label as declared by the creator."
+msgstr "Dieses Ergebnis erhält keine Verified Pill. Das private Zertifikat nennt die gewählte Kennzeichnung als Erklärung des Urhebers."
+
+#: assets/js/components/ResultChoice.js:104
+msgid "Link Certificate"
+msgstr "Zertifikat verlinken"
+
+#: assets/js/components/ResultChoice.js:105
+msgid "Set Chosen Label"
+msgstr "Gewählte Kennzeichnung setzen"
+
+#: assets/js/components/RightsSwitches.js:21
+msgid "When enabled, <logo/> signals that this image may not be used for AI training."
+msgstr "<logo/> zeigt, dass Sie der Nutzung dieses Bildes für KI-Training widersprechen."
+
+#: assets/js/components/RightsSwitches.js:41
+#: assets/js/settings/AuthorshipCard.js:114
+msgid "Copyright notice"
+msgstr "Copyright-Hinweis"
+
+#: assets/js/components/RightsSwitches.js:50
+msgid "No AI training"
+msgstr "Kein KI-Training"
+
+#: assets/js/components/ServiceLock.js:23
+msgid "A site administrator can connect this site to hypertyr."
+msgstr "Nur Administratoren können die Website mit hypertyr verbinden."
+
+#: assets/js/components/ServiceLock.js:38
+#: assets/js/settings/ConnectCard.js:207
+#: assets/js/settings/Welcome.js:113
+msgid "Connect with hypertyr"
+msgstr "Mit hypertyr verbinden"
+
+#: assets/js/components/ServiceLock.js:60
+msgid "Check connection"
+msgstr "Verbindung prüfen"
+
+#. because word order varies, %s holds a date
+#: assets/js/components/StatusChip.js:19
+#, js-format
+msgid "Retrying the connection to hypertyr until %s"
+msgstr "Neue Verbindungsversuche zu hypertyr bis %s"
+
+#: assets/js/components/StatusChip.js:33
+msgid "Services paused"
+msgstr "Dienste pausiert"
+
+#: assets/js/components/StatusChip.js:38
+msgid "Labels without an Account"
+msgstr "Kennzeichnungen ohne Konto"
+
+#: assets/js/components/SuggestField.js:78
+msgid "Use"
+msgstr "Übernehmen"
+
+#: assets/js/components/TestSection.js:72
+msgid "Keep Label and run Check"
+msgstr "Kennzeichnung behalten und Prüfung starten"
+
+#. because word order varies, %s holds High or Medium
+#: assets/js/components/TestSection.js:102
+#: assets/js/wizard/CheckResult.js:32
+#, js-format
+msgid "Signal strength %s"
+msgstr "Signalstärke %s"
+
+#: assets/js/components/TestSection.js:114
+#: assets/js/wizard/CheckResult.js:89
+msgid "The image shows moderate synthetic traces, which does not confirm AI editing on its own."
+msgstr "Das Bild zeigt moderate synthetische Spuren, die eine KI-Bearbeitung für sich genommen nicht bestätigen."
+
+#: assets/js/components/TestSection.js:128
+msgid "The Verified pill is applied."
+msgstr "Die Verified Pill ist angebracht."
+
+#: assets/js/components/TestSection.js:147
+msgid "The image keeps its Label without the Verified pill."
+msgstr "Das Bild behält seine Kennzeichnung ohne Verified Pill."
+
+#: assets/js/components/TestSection.js:191
+msgid "Replace Label and apply Verified pill"
+msgstr "Kennzeichnung ersetzen und Verified Pill anbringen"
+
+#: assets/js/components/TestSection.js:195
+#: assets/js/components/TestSection.js:303
+msgid "Apply Verified pill"
+msgstr "Verified Pill anbringen"
+
+#: assets/js/components/TestSection.js:239
+#: assets/js/settings/DataCard.js:63
+msgid "Copied"
+msgstr "Kopiert"
+
+#: assets/js/components/TestSection.js:240
+msgid "Copy link"
+msgstr "Link kopieren"
+
+#: assets/js/components/TestSection.js:280
+msgid "The image changed after this Check, so the Verified pill is hidden. A new Check shows it again."
+msgstr "Das Bild wurde geändert. Prüfen Sie es erneut, um die Verified Pill wieder anzuzeigen."
+
+#: assets/js/components/TestSection.js:309
+msgid "Open Certificate"
+msgstr "Zertifikat öffnen"
+
+#: assets/js/components/TestSection.js:410
+msgid "DETECT by hypertyr is checking this image."
+msgstr "DETECT von hypertyr prüft dieses Bild."
+
+#: assets/js/components/TestSection.js:431
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+#: assets/js/components/TestSection.js:456
+msgid "Check"
+msgstr "Prüfung"
+
+#: assets/js/components/TestSection.js:479
+msgid "The Check did not finish, and a new Check is possible."
+msgstr "Prüfung nicht abgeschlossen."
+
+#: assets/js/editor.js:41
+msgid "hypertyr Label & Check"
+msgstr "hypertyr-Kennzeichnung & Prüfung"
+
+#: assets/js/editor.js:63
+msgid "Display options"
+msgstr "Darstellungsoptionen"
+
+#: assets/js/editor.js:65
+msgid "Style"
+msgstr "Stil"
+
+#: assets/js/editor.js:70
+msgid "Card"
+msgstr "Karte"
+
+#: assets/js/editor.js:74
+msgid "Compact"
+msgstr "Kompakt"
+
+#: assets/js/editor.js:82
+msgid "Show live image counts"
+msgstr "Aktuelle Bildanzahl anzeigen"
+
+#: assets/js/lib/labels.js:10
+msgid "An AI system generated the whole image."
+msgstr "Ein KI-System hat das ganze Bild erzeugt."
+
+#: assets/js/lib/labels.js:19
+msgid "A person created the image, and AI changed part of it."
+msgstr "Ein Mensch hat das Bild erstellt und eine KI hat einen Teil davon verändert."
+
+#: assets/js/lib/labels.js:28
+msgid "The creator declares that a person created the image without AI. The Label still applies when someone crops the image or corrects its brightness and contrast."
+msgstr "Der Urheber erklärt, dass er das Bild ohne KI erstellt hat."
+
+#: assets/js/lib/labels.js:91
+msgid "A Diffuse result returns 1 credit to the account."
+msgstr "Beim Ergebnis „Diffus“ wird dem Konto 1 Credit gutgeschrieben."
+
+#: assets/js/lib/labels.js:127
+msgid "Verified pill"
+msgstr "Verified Pill"
+
+#: assets/js/lib/labels.js:130
+msgid "The Verified pill shows the Result and links its public Certificate."
+msgstr "Die Verified Pill verlinkt das öffentliche Zertifikat."
+
+#: assets/js/lib/labels.js:148
+msgid "The Verified pill shows the Result and carries the QR code and the Certificate link."
+msgstr "Die Verified Pill enthält QR-Code und Zertifikatslink."
+
+#: assets/js/lib/labels.js:152
+msgid "The Verified pill shows the Result, and its Certificate stays private."
+msgstr "Das Zertifikat bleibt privat."
+
+#: assets/js/lib/labels.js:158
+msgid "This Label comes from the Result and carries the QR code and the Certificate link."
+msgstr "Die Kennzeichnung enthält QR-Code und Zertifikatslink."
+
+#: assets/js/lib/labels.js:162
+msgid "This Label comes from the Result, and its Certificate stays private."
+msgstr "Das Zertifikat bleibt privat."
+
+#. because word order varies, %s holds the words on the checked pill
+#: assets/js/lib/labels.js:198
+#, js-format
+msgid "%s, checked by hypertyr"
+msgstr "%s, geprüft von hypertyr"
+
+#: assets/js/lib/labels.js:226
+msgid "DETECT by hypertyr does not support this image type."
+msgstr "DETECT von hypertyr unterstützt diesen Bildtyp nicht."
+
+#: assets/js/lib/labels.js:230
+msgid "The signals point in different directions."
+msgstr "Die Signale widersprechen sich."
+
+#: assets/js/lib/labels.js:234
+msgid "The image holds too few usable signals."
+msgstr "Das Bild enthält zu wenige verwertbare Signale."
+
+#: assets/js/lib/labels.js:238
+msgid "The analysis was unavailable."
+msgstr "Die Analyse war nicht verfügbar."
+
+#. because word order varies, %s holds the Label name
+#: assets/js/lib/labels.js:270
+#, js-format
+msgid "C2PA names an AI generator, which contradicts %s."
+msgstr "C2PA nennt einen KI-Generator. Das widerspricht der Kennzeichnung %s."
+
+#. because word order varies, %d holds the price in credits
+#: assets/js/lib/quotaText.js:12
+#, js-format
+msgid "Each check costs %d credits."
+msgstr "Jede Prüfung kostet %d Credits."
+
+#: assets/js/lib/quotaText.js:33
+msgid "Unlimited (Admin)"
+msgstr "Unbegrenzt (Admin)"
+
+#. because plural forms vary, %s holds available credits
+#: assets/js/lib/quotaText.js:39
+#, js-format
+msgid "%s credit remains."
+msgid_plural "%s credits remain."
+msgstr[0] "Es ist noch %s Credit verfügbar."
+msgstr[1] "Es sind noch %s Credits verfügbar."
+
+#. because plural forms vary, %s holds credits used
+#: assets/js/lib/quotaText.js:48
+#, js-format
+msgid "%s credit used this period"
+msgid_plural "%s credits used this period"
+msgstr[0] "%s Credit in diesem Zeitraum verbraucht"
+msgstr[1] "%s Credits in diesem Zeitraum verbraucht"
+
+#. because plural forms vary, %s holds credits used
+#: assets/js/lib/quotaText.js:68
+#, js-format
+msgid "This unlimited admin account has used %s credit this month."
+msgid_plural "This unlimited admin account has used %s credits this month."
+msgstr[0] "Das Admin-Konto ohne Limit hat diesen Monat %s Credit verbraucht."
+msgstr[1] "Das Admin-Konto ohne Limit hat diesen Monat %s Credits verbraucht."
+
+#: assets/js/lib/services.js:40
+msgid "Origin inspection"
+msgstr "Herkunftsprüfung"
+
+#: assets/js/lib/services.js:41
+msgid "Local inspection reads existing origin information before a Human Declaration is published."
+msgstr "Lokale Prüfung der Herkunftsangaben."
+
+#: assets/js/lib/services.js:47
+msgid "Invisible Watermark and signed C2PA"
+msgstr "Unsichtbares Wasserzeichen und signiertes C2PA"
+
+#: assets/js/lib/services.js:48
+msgid "The service adds an invisible watermark and a signed declaration to downloaded copies."
+msgstr "Wasserzeichen und signierte Erklärung für Downloadkopien."
+
+#: assets/js/lib/services.js:54
+msgid "DETECT by hypertyr"
+msgstr "DETECT von hypertyr"
+
+#: assets/js/lib/services.js:55
+msgid "DETECT checks whether AI was used to create or edit an image."
+msgstr "DETECT prüft, ob ein Bild mit KI erstellt oder bearbeitet wurde."
+
+#: assets/js/lib/services.js:61
+msgid "CERT by hypertyr"
+msgstr "CERT von hypertyr"
+
+#: assets/js/lib/services.js:62
+msgid "CERT by hypertyr signs every Result as a Certificate and adds a QR code to downloads."
+msgstr "CERT dokumentiert das Prüfergebnis in einem signierten Zertifikat."
+
+#: assets/js/lib/services.js:71
+msgid "The plugin cannot reach hypertyr and retries on its own."
+msgstr "Das Plugin erreicht hypertyr nicht und versucht es selbst erneut."
+
+#: assets/js/lib/services.js:75
+msgid "These features pause until hypertyr confirms the connection."
+msgstr "Diese Funktionen pausieren, bis hypertyr die Verbindung bestätigt."
+
+#: assets/js/lib/services.js:79
+msgid "The site key no longer works."
+msgstr "Der Website-Schlüssel funktioniert nicht mehr."
+
+#. because plural forms vary, %d holds the selected images
+#: assets/js/media.js:77
+#, js-format
+msgid "Should %d Check start?"
+msgid_plural "Should %d Checks start?"
+msgstr[0] "Soll %d Prüfung starten?"
+msgstr[1] "Sollen %d Prüfungen starten?"
+
+#: assets/js/media.js:88
+msgid "Images beyond the Quota stay unchecked."
+msgstr "Bilder über das Kontingent hinaus bleiben ungeprüft."
+
+#: assets/js/media.js:103
+msgid "Run Checks"
+msgstr "Prüfungen starten"
+
+#: assets/js/media.js:147
+msgid "The Quota could not be loaded. Checks were not started."
+msgstr "Das Kontingent konnte nicht geladen werden. Es wurden keine Prüfungen gestartet."
+
+#: assets/js/media.js:173
+msgid "The queued work is done. A reload of the page shows every Label and Result."
+msgstr "Alle Aufträge sind abgeschlossen. Laden Sie die Seite neu, um die Ergebnisse zu sehen."
+
+#. because word order varies, %d holds the number of images
+#: assets/js/pin/WizardPin.js:31
+#: assets/js/wizard/DecideLines.js:9
+#, js-format
+msgid "%d image needs a Label."
+msgid_plural "%d images need a Label."
+msgstr[0] "%d Bild braucht eine Kennzeichnung."
+msgstr[1] "%d Bilder brauchen eine Kennzeichnung."
+
+#. because word order varies, %1$d processed images, %2$d all images
+#: assets/js/pin/WizardPin.js:43
+#, js-format
+msgid "The Upload Wizard has processed %1$d of %2$d image."
+msgid_plural "The Upload Wizard has processed %1$d of %2$d images."
+msgstr[0] "%1$d von %2$d Bild verarbeitet."
+msgstr[1] "%1$d von %2$d Bildern verarbeitet."
+
+#: assets/js/pin/WizardPin.js:55
+msgid "The Upload Wizard is finished."
+msgstr "Der Upload-Assistent ist abgeschlossen."
+
+#: assets/js/pin/WizardPin.js:115
+#: assets/js/settings/settingsGroups.js:61
+#: assets/js/settings/UploadWizardCard.js:17
+#: assets/js/wizard/UploaderReturn.js:15
+#: assets/js/wizard/UploadWizard.js:87
+msgid "Upload Wizard"
+msgstr "Upload-Assistent"
+
+#: assets/js/settings/AccountCard.js:39
+msgid "Site domain control"
+msgstr "Bestätigung der Domain"
+
+#: assets/js/settings/AccountCard.js:51
+msgid "The confirmation lasts 30 days via a DNS record and resets if the site domain changes."
+msgstr "Die Bestätigung per DNS-Eintrag gilt 30 Tage und erlischt bei einem Domainwechsel."
+
+#: assets/js/settings/AccountCard.js:60
+msgid "Record name"
+msgstr "Eintragsname"
+
+#: assets/js/settings/AccountCard.js:68
+msgid "Record value"
+msgstr "Eintragswert"
+
+#: assets/js/settings/AccountCard.js:85
+msgid "Renew DNS record"
+msgstr "DNS-Eintrag erneuern"
+
+#: assets/js/settings/AccountCard.js:86
+msgid "Create DNS record"
+msgstr "DNS-Eintrag erzeugen"
+
+#: assets/js/settings/AccountCard.js:96
+msgid "Check DNS record"
+msgstr "DNS-Eintrag prüfen"
+
+#: assets/js/settings/AccountCard.js:109
+msgid "Included on this site"
+msgstr "Auf dieser Website enthalten"
+
+#: assets/js/settings/AccountCard.js:143
+#: assets/js/settings/SummaryCard.js:71
+msgid "hypertyr Account"
+msgstr "hypertyr-Konto"
+
+#. because word order varies, %s holds a date
+#: assets/js/settings/AccountCard.js:152
+#, js-format
+msgid "The connection was last verified on %s."
+msgstr "Die Verbindung wurde zuletzt am %s bestätigt."
+
+#: assets/js/settings/AccountCard.js:162
+msgid "The site is connected via hypertyr login. A Site key requires disconnecting first."
+msgstr "Trennen Sie die Verbindung, bevor Sie einen Website-Schlüssel eingeben."
+
+#: assets/js/settings/AccountCard.js:197
+msgid "Connection status layers"
+msgstr "Verbindungsstatus"
+
+#: assets/js/settings/AccountCard.js:200
+#: assets/js/settings/StatusView.js:207
+msgid "Configuration"
+msgstr "Konfiguration"
+
+#: assets/js/settings/AccountCard.js:204
+#: assets/js/settings/StatusView.js:216
+msgid "Verified connection"
+msgstr "Bestätigte Verbindung"
+
+#: assets/js/settings/AccountCard.js:208
+#: assets/js/settings/StatusView.js:221
+msgid "Operational health"
+msgstr "Betriebsstatus"
+
+#: assets/js/settings/AccountCard.js:225
+msgid "Verify connection"
+msgstr "Verbindung bestätigen"
+
+#: assets/js/settings/AccountCard.js:233
+#: assets/js/settings/StatusView.js:236
+msgid "Manage notifications"
+msgstr "Benachrichtigungen verwalten"
+
+#: assets/js/settings/AiProtectionSlider.js:31
+#: assets/js/settings/MarkCard.js:46
+#: assets/js/settings/planSummary.js:52
+#: assets/js/settings/planSummary.js:72
+#: assets/js/settings/ProtectCard.js:54
+#: assets/js/settings/ProtectCard.js:60
+#: assets/js/settings/SiteNotificationsCard.js:373
+#: assets/js/settings/StatusBadge.js:64
+msgid "Off"
+msgstr "Aus"
+
+#: assets/js/settings/AiProtectionSlider.js:34
+msgid "Pictures"
+msgstr "Bilder"
+
+#: assets/js/settings/AiProtectionSlider.js:37
+msgid "Full site"
+msgstr "Ganze Website"
+
+#: assets/js/settings/AiProtectionSlider.js:48
+msgid "Protection against AI training"
+msgstr "Schutz vor KI-Training"
+
+#: assets/js/settings/ApplyChoice.js:32
+msgid "Update all images"
+msgstr "Alle Bilder aktualisieren"
+
+#: assets/js/settings/ApplyChoice.js:40
+msgid "Only new images"
+msgstr "Nur neue Bilder"
+
+#: assets/js/settings/AuthorshipCard.js:16
+msgid "Company"
+msgstr "Unternehmen"
+
+#: assets/js/settings/AuthorshipCard.js:24
+msgid "Site credit"
+msgstr "Credit der Website"
+
+#. because plural forms vary, %s holds the labelled images
+#: assets/js/settings/AuthorshipCard.js:62
+#, js-format
+msgid "<b>%s labelled image</b> carries the previous credit."
+msgid_plural "<b>%s labelled images</b> carry the previous credit."
+msgstr[0] "<b>%s gekennzeichnetes Bild</b> trägt die bisherigen Credits."
+msgstr[1] "<b>%s gekennzeichnete Bilder</b> tragen die bisherigen Credits."
+
+#: assets/js/settings/AuthorshipCard.js:130
+msgid "Save credits"
+msgstr "Credits speichern"
+
+#: assets/js/settings/AuthorshipCard.js:131
+msgid "Could not save Credits"
+msgstr "Urheberangaben konnten nicht gespeichert werden"
+
+#: assets/js/settings/AuthorshipCard.js:137
+msgid "The credits are saved. Labelled images update in the background."
+msgstr "Die Urheberangaben sind gespeichert. Gekennzeichnete Bilder werden im Hintergrund aktualisiert."
+
+#: assets/js/settings/AuthorshipCard.js:141
+msgid "The credits are saved."
+msgstr "Die Urheberangaben sind gespeichert."
+
+#: assets/js/settings/CertCard.js:14
+#: assets/js/settings/MarkCard.js:35
+#: assets/js/settings/planSummary.js:61
+#: assets/js/settings/planSummary.js:80
+#: assets/js/settings/StatusBadge.js:66
+msgid "Not included"
+msgstr "Nicht enthalten"
+
+#: assets/js/settings/CertCard.js:17
+msgid "Extended included"
+msgstr "Erweiterte Zertifikate enthalten"
+
+#: assets/js/settings/CertCard.js:18
+#: assets/js/settings/planSummary.js:86
+msgid "CERT Light"
+msgstr "CERT Light"
+
+#: assets/js/settings/CertCard.js:26
+msgid "Certificates"
+msgstr "Zertifikate"
+
+#: assets/js/settings/CertCard.js:35
+msgid "Certificates require a connected hypertyr plan."
+msgstr "Zertifikate erfordern einen verbundenen hypertyr-Tarif."
+
+#: assets/js/settings/CertCard.js:55
+msgid "Display on this site"
+msgstr "Darstellung auf dieser Website"
+
+#: assets/js/settings/CertCard.js:59
+msgid "QR code in downloaded images"
+msgstr "QR-Code in heruntergeladenen Bildern"
+
+#: assets/js/settings/CertCard.js:60
+msgid "Appears on checked downloads when the image is large enough to scan."
+msgstr "Nur für geprüfte Bilder mit ausreichender Größe."
+
+#: assets/js/settings/CertCard.js:70
+msgid "Certificate link in popover"
+msgstr "Zertifikatslink im Popover"
+
+#: assets/js/settings/CertCard.js:74
+msgid "Shows the certificate number and verification link in the image popover."
+msgstr "Zeigt auch die Zertifikatsnummer."
+
+#: assets/js/settings/CertCard.js:134
+msgid "Save certificate settings"
+msgstr "Zertifikats-Einstellungen speichern"
+
+#: assets/js/settings/CertCard.js:135
+msgid "Could not save hypertyr CERT"
+msgstr "Einstellungen für hypertyr CERT konnten nicht gespeichert werden"
+
+#: assets/js/settings/CertCard.js:139
+msgid "The certificate settings are saved."
+msgstr "Die Zertifikats-Einstellungen sind gespeichert."
+
+#: assets/js/settings/ConnectCard.js:19
+msgid "Sensor signature"
+msgstr "Sensorsignatur"
+
+#: assets/js/settings/ConnectCard.js:20
+msgid "Compression history"
+msgstr "Kompressionsverlauf"
+
+#: assets/js/settings/ConnectCard.js:21
+msgid "Edge & pixel coherence"
+msgstr "Kanten- & Pixelkohärenz"
+
+#: assets/js/settings/ConnectCard.js:22
+msgid "Lighting & shadows"
+msgstr "Licht & Schatten"
+
+#: assets/js/settings/ConnectCard.js:23
+msgid "Fine texture traces"
+msgstr "Feine Texturspuren"
+
+#: assets/js/settings/ConnectCard.js:24
+msgid "File origin & credentials"
+msgstr "Dateiherkunft & Nachweise"
+
+#: assets/js/settings/ConnectCard.js:31
+msgid "Sample verified Certificate preview"
+msgstr "Beispielvorschau eines geprüften Zertifikats"
+
+#: assets/js/settings/ConnectCard.js:38
+msgid "Sample"
+msgstr "Beispiel"
+
+#: assets/js/settings/ConnectCard.js:42
+msgid "Signal strength High"
+msgstr "Signalstärke Hoch"
+
+#: assets/js/settings/ConnectCard.js:53
+msgid "Consistent camera capture traces are present across the image, with no synthetic generation patterns detected."
+msgstr "Typische Kameraspuren, keine Hinweise auf KI-Erzeugung."
+
+#: assets/js/settings/ConnectCard.js:63
+msgid "Natural"
+msgstr "Natürlich"
+
+#: assets/js/settings/ConnectCard.js:94
+#: assets/js/settings/connectionTriad.js:39
+msgid "Site key"
+msgstr "Website-Schlüssel"
+
+#: assets/js/settings/ConnectCard.js:95
+msgid "The hypertyr app creates a site key under Connected Sites and it starts with htyr_live_. WordPress Standalone accounts connect directly via Connect with hypertyr."
+msgstr "Den Schlüssel finden Sie in der hypertyr-App unter „Verbundene Websites“. Mit einem WordPress-Standalone-Konto nutzen Sie „Mit hypertyr verbinden“."
+
+#: assets/js/settings/ConnectCard.js:115
+msgid "Connect with key"
+msgstr "Mit Schlüssel verbinden"
+
+#: assets/js/settings/ConnectCard.js:142
+msgid "Request beta access"
+msgstr "Beta-Zugang anfragen"
+
+#: assets/js/settings/ConnectCard.js:153
+msgid "Hide sample Certificate"
+msgstr "Beispiel-Zertifikat ausblenden"
+
+#: assets/js/settings/ConnectCard.js:154
+msgid "Preview sample Certificate"
+msgstr "Beispiel-Zertifikat ansehen"
+
+#. Keep %s because it inserts the support email link.
+#: assets/js/settings/ConnectCard.js:160
+#, js-format
+msgid "Until public registration opens, contact %s with questions."
+msgstr "Bis zur öffentlichen Registrierung erreichen Sie unseren Support unter %s."
+
+#: assets/js/settings/ConnectCard.js:190
+msgid "Connect this site again"
+msgstr "Website erneut verbinden"
+
+#: assets/js/settings/ConnectCard.js:191
+msgid "Connect this site to hypertyr"
+msgstr "Website mit hypertyr verbinden"
+
+#: assets/js/settings/ConnectCard.js:194
+msgid "Labels and local C2PA provenance checks work without an Account. Paid DETECT Checks and signed Certificates run through a hypertyr Account."
+msgstr "Für DETECT-Prüfungen und Zertifikate benötigen Sie ein hypertyr-Konto."
+
+#: assets/js/settings/ConnectCard.js:215
+msgid "Use an API key instead"
+msgstr "Stattdessen API-Schlüssel verwenden"
+
+#: assets/js/settings/connectionTriad.js:32
+msgid "hypertyr login (OAuth)"
+msgstr "hypertyr-Anmeldung (OAuth)"
+
+#: assets/js/settings/connectionTriad.js:45
+msgid "Local labels only"
+msgstr "Nur lokale Labels"
+
+#: assets/js/settings/connectionTriad.js:46
+msgid "No remote credentials stored."
+msgstr "Keine Zugangsdaten gespeichert."
+
+#: assets/js/settings/connectionTriad.js:58
+msgid "Connected and verified"
+msgstr "Verbunden und bestätigt"
+
+#. Keep %s because it inserts the formatted date and time.
+#: assets/js/settings/connectionTriad.js:62
+#, js-format
+msgid "Verified on %s"
+msgstr "Bestätigt am %s"
+
+#: assets/js/settings/connectionTriad.js:73
+msgid "Temporary outage (grace period)"
+msgstr "Vorübergehender Ausfall (Übergangsfrist)"
+
+#. Keep %s because it inserts the formatted date.
+#: assets/js/settings/connectionTriad.js:77
+#, js-format
+msgid "Retrying until %s."
+msgstr "Wiederholung bis %s."
+
+#: assets/js/settings/connectionTriad.js:80
+msgid "Automatic retries are active."
+msgstr "Automatische Wiederholungsversuche sind aktiv."
+
+#: assets/js/settings/connectionTriad.js:87
+msgid "Connection rejected"
+msgstr "Verbindung abgelehnt"
+
+#: assets/js/settings/connectionTriad.js:88
+#: assets/js/settings/StatusView.js:160
+msgid "Reconnect to resume Checks and Certificates."
+msgstr "Erneut verbinden, um Prüfungen und Zertifikate fortzusetzen."
+
+#: assets/js/settings/connectionTriad.js:98
+msgid "Connection paused"
+msgstr "Verbindung pausiert"
+
+#: assets/js/settings/connectionTriad.js:99
+msgid "Grace period ended. Reconnect to resume Checks."
+msgstr "Die Übergangsfrist ist abgelaufen. Verbinden Sie die Website erneut, um Prüfungen fortzusetzen."
+
+#: assets/js/settings/connectionTriad.js:119
+msgid "Operational · DNS verified"
+msgstr "Betriebsbereit · DNS bestätigt"
+
+#: assets/js/settings/connectionTriad.js:120
+msgid "Operational"
+msgstr "Betriebsbereit"
+
+#: assets/js/settings/connectionTriad.js:126
+msgid "Unreachable"
+msgstr "Nicht erreichbar"
+
+#: assets/js/settings/connectionTriad.js:140
+msgid "Ready · DNS verified"
+msgstr "Bereit · DNS bestätigt"
+
+#: assets/js/settings/connectionTriad.js:141
+#: assets/js/wizard/UploadStep.js:37
+msgid "Ready"
+msgstr "Bereit"
+
+#: assets/js/settings/connectionTriad.js:148
+msgid "Service unreachable"
+msgstr "Dienst nicht erreichbar"
+
+#: assets/js/settings/connectionTriad.js:159
+msgid "Checks paused"
+msgstr "Prüfungen pausiert"
+
+#: assets/js/settings/connectionTriad.js:165
+msgid "Local mode"
+msgstr "Lokaler Modus"
+
+#: assets/js/settings/CornerPicker.js:5
+msgid "Top right"
+msgstr "Oben rechts"
+
+#: assets/js/settings/CornerPicker.js:6
+msgid "Top left"
+msgstr "Oben links"
+
+#: assets/js/settings/CornerPicker.js:7
+msgid "Bottom right"
+msgstr "Unten rechts"
+
+#: assets/js/settings/CornerPicker.js:8
+msgid "Bottom left"
+msgstr "Unten links"
+
+#: assets/js/settings/CornerPicker.js:15
+msgid "Corner"
+msgstr "Ecke"
+
+#: assets/js/settings/DataCard.js:43
+msgid "Privacy notice"
+msgstr "Datenschutzhinweis"
+
+#: assets/js/settings/DataCard.js:46
+msgid "Adapt this summary to the services you use before you add it to your privacy policy."
+msgstr "Passen Sie diesen Text an die verwendeten Dienste an, bevor Sie ihn in Ihre Datenschutzerklärung übernehmen."
+
+#: assets/js/settings/DataCard.js:64
+msgid "Copy text"
+msgstr "Text kopieren"
+
+#: assets/js/settings/DataCard.js:71
+msgid "Open the privacy policy guide"
+msgstr "Leitfaden zur Datenschutzerklärung öffnen"
+
+#: assets/js/settings/DataCard.js:88
+msgid "Usage data"
+msgstr "Nutzungsdaten"
+
+#: assets/js/settings/DataCard.js:92
+msgid "Share usage totals with hypertyr"
+msgstr "Nutzungszahlen mit hypertyr teilen"
+
+#: assets/js/settings/DataCard.js:101
+msgid "Include counts of views and clicks on hypertyr screens"
+msgstr "Anzahl der Aufrufe und Klicks in hypertyr einbeziehen"
+
+#: assets/js/settings/DataCard.js:119
+msgid "Data protection at hypertyr"
+msgstr "Datenschutz bei hypertyr"
+
+#: assets/js/settings/DataCard.js:158
+msgid "Save privacy settings"
+msgstr "Datenschutzeinstellungen speichern"
+
+#: assets/js/settings/DataCard.js:159
+msgid "Could not save Privacy and data"
+msgstr "Datenschutz und Daten konnten nicht gespeichert werden"
+
+#: assets/js/settings/DataCard.js:163
+msgid "The privacy settings are saved."
+msgstr "Die Datenschutzeinstellungen sind gespeichert."
+
+#: assets/js/settings/DeclarationCard.js:23
+#: assets/js/settings/ProtectCard.js:75
+msgid "Free hUp signing adds the publisher’s C2PA declaration online. The image stays on this site."
+msgstr "Die kostenlose hUp-Signatur fügt die C2PA-Erklärung des Herausgebers online hinzu. Das Bild bleibt auf dieser Website."
+
+#: assets/js/settings/DeclarationCard.js:29
+msgid "Signed declarations are not enabled for this site."
+msgstr "Signierte Erklärungen sind für diese Website nicht aktiviert."
+
+#: assets/js/settings/DeclarationCard.js:30
+#: assets/js/settings/ProtectCard.js:85
+msgid "Free signing requires a public HTTPS address for this site."
+msgstr "Für die kostenlose Signatur benötigt diese Website eine öffentliche HTTPS-Adresse."
+
+#: assets/js/settings/DeclarationCard.js:42
+msgid "Signed declarations and watermarks"
+msgstr "Signierte Deklarationen und Wasserzeichen"
+
+#: assets/js/settings/DeclarationCard.js:45
+msgid "Downloaded copies can carry optional signed origin notes and invisible watermarks."
+msgstr "Downloadkopien können eine signierte Herkunftserklärung und ein unsichtbares Wasserzeichen enthalten."
+
+#: assets/js/settings/DeclarationCard.js:58
+#: assets/js/settings/ProtectCard.js:115
+#: assets/js/settings/ProtectCard.js:125
+msgid "Signed C2PA declaration"
+msgstr "Signierte C2PA-Deklaration"
+
+#: assets/js/settings/DeclarationCard.js:73
+#: assets/js/settings/ProtectCard.js:230
+msgid "Save declaration settings"
+msgstr "Deklarations-Einstellungen speichern"
+
+#: assets/js/settings/DeclarationCard.js:74
+#: assets/js/settings/ProtectCard.js:236
+msgid "The declaration settings are saved."
+msgstr "Die Einstellungen sind gespeichert."
+
+#: assets/js/settings/DefaultsCard.js:23
+#: assets/js/settings/settingsGroups.js:38
+msgid "Label defaults"
+msgstr "Standards für Kennzeichnungen"
+
+#: assets/js/settings/DefaultsCard.js:38
+msgid "Save defaults"
+msgstr "Standards speichern"
+
+#: assets/js/settings/DefaultsCard.js:39
+msgid "Could not save Label defaults"
+msgstr "Label-Standards konnten nicht gespeichert werden"
+
+#: assets/js/settings/DefaultsCard.js:43
+msgid "The defaults are saved, and new Labels use them."
+msgstr "Standards gespeichert."
+
+#: assets/js/settings/FingerprintBatch.js:13
+msgid "Image not found"
+msgstr "Bild nicht gefunden"
+
+#: assets/js/settings/FingerprintBatch.js:14
+msgid "No editing permission"
+msgstr "Keine Berechtigung zum Bearbeiten"
+
+#: assets/js/settings/FingerprintBatch.js:15
+msgid "Unsupported image format"
+msgstr "Nicht unterstütztes Bildformat"
+
+#: assets/js/settings/FingerprintBatch.js:16
+msgid "File missing"
+msgstr "Datei fehlt"
+
+#: assets/js/settings/FingerprintBatch.js:17
+msgid "Fingerprint already available"
+msgstr "Fingerabdruck bereits vorhanden"
+
+#: assets/js/settings/FingerprintBatch.js:50
+msgid "Selected images"
+msgstr "Ausgewählte Bilder"
+
+#: assets/js/settings/FingerprintBatch.js:56
+msgid "Eligible image IDs"
+msgstr "IDs der geeigneten Bilder"
+
+#: assets/js/settings/FingerprintBatch.js:61
+msgid "No eligible images. Choose other images from the Media Library."
+msgstr "Bitte wählen Sie andere Bilder aus der Mediathek aus."
+
+#: assets/js/settings/FingerprintBatch.js:69
+msgid "Only eligible images will be sent to hypertyr to create fingerprints for matching."
+msgstr "WordPress sendet nur geeignete Bilder zum Abgleich an hypertyr."
+
+#: assets/js/settings/FingerprintBatch.js:83
+msgid "The Media Library selector is unavailable."
+msgstr "Die Bildauswahl in der Mediathek ist nicht verfügbar."
+
+#: assets/js/settings/FingerprintBatch.js:98
+#: assets/js/settings/useFingerprintBatch.js:12
+msgid "Select images for matching"
+msgstr "Bilder für den Abgleich auswählen"
+
+#: assets/js/settings/FingerprintBatch.js:148
+msgid "Cancel batch review"
+msgstr "Prüfung der Bildauswahl abbrechen"
+
+#. Keep %d because the server limits the number of images per batch.
+#: assets/js/settings/FingerprintBatch.js:175
+#, js-format
+msgid "Select up to %d images from the Media Library for matching."
+msgstr "Sie können bis zu %d Bilder aus der Mediathek abgleichen."
+
+#: assets/js/settings/FingerprintBatch.js:187
+msgid "Queued image IDs"
+msgstr "Bild-IDs in der Warteschlange"
+
+#. %1$d identifies the batch because %2$s can list the same image IDs in several batches.
+#: assets/js/settings/FingerprintBatch.js:198
+#, js-format
+msgid "Cancel queued images in batch %1$d (IDs %2$s)"
+msgstr "Aufträge für diese Bilder abbrechen (Stapel %1$d, IDs %2$s)"
+
+#: assets/js/settings/FingerprintBatch.js:206
+msgid "Cancel queued images"
+msgstr "Aufträge für diese Bilder abbrechen"
+
+#: assets/js/settings/Header.js:15
+msgid "AI Act Labels & DETECT by hypertyr"
+msgstr "AI-Act-Kennzeichnung & DETECT von hypertyr"
+
+#: assets/js/settings/LabelControls.js:8
+msgid "Auto, by corner brightness"
+msgstr "Automatisch, nach Helligkeit der Ecke"
+
+#: assets/js/settings/LabelControls.js:9
+msgid "Black"
+msgstr "Schwarz"
+
+#: assets/js/settings/LabelControls.js:10
+msgid "White"
+msgstr "Weiß"
+
+#: assets/js/settings/LabelControls.js:11
+msgid "Black, 50 percent"
+msgstr "Schwarz, 50 Prozent"
+
+#: assets/js/settings/LabelControls.js:12
+msgid "White, 50 percent"
+msgstr "Weiß, 50 Prozent"
+
+#: assets/js/settings/LabelControls.js:32
+msgid "Opacity, percent"
+msgstr "Deckkraft, Prozent"
+
+#: assets/js/settings/LabelControls.js:41
+msgid "Colour"
+msgstr "Farbe"
+
+#: assets/js/settings/LivePreview.js:91
+msgid "The credit fits on one line at this size."
+msgstr "Der Credit passt in dieser Größe auf eine Zeile."
+
+#: assets/js/settings/LivePreview.js:92
+msgid "The credit takes two lines at this size."
+msgstr "Der Credit braucht in dieser Größe zwei Zeilen."
+
+#: assets/js/settings/LivePreview.js:93
+msgid "At this size, only the popover and the metadata carry the credit."
+msgstr "In dieser Größe tragen nur das Popover und die Metadaten den Credit."
+
+#. because German inflects it, %s holds black or white
+#: assets/js/settings/LivePreview.js:213
+#, js-format
+msgid "Auto mode picks the %s badge by the brightness of this corner."
+msgstr "Für diese Ecke wurde automatisch das %s Abzeichen gewählt."
+
+#: assets/js/settings/LivePreview.js:218
+msgid "black"
+msgstr "schwarze"
+
+#: assets/js/settings/LivePreview.js:219
+msgid "white"
+msgstr "weiße"
+
+#: assets/js/settings/LivePreview.js:221
+msgid "This colour variant stays fixed. Auto mode adjusts each corner by its brightness."
+msgstr "Diese Farbe bleibt fest."
+
+#: assets/js/settings/LivePreview.js:273
+msgid "Preview Label"
+msgstr "Vorschau der Kennzeichnung"
+
+#: assets/js/settings/MarkCard.js:41
+#: assets/js/settings/planSummary.js:67
+#: assets/js/settings/ProtectCard.js:49
+#: assets/js/settings/StatusBadge.js:67
+msgid "Unavailable right now"
+msgstr "Derzeit nicht verfügbar"
+
+#: assets/js/settings/MarkCard.js:45
+#: assets/js/settings/planSummary.js:51
+#: assets/js/settings/planSummary.js:71
+#: assets/js/settings/planSummary.js:98
+#: assets/js/settings/ProtectCard.js:53
+#: assets/js/settings/ProtectCard.js:59
+#: assets/js/settings/SiteNotificationsCard.js:373
+#: assets/js/settings/StatusBadge.js:63
+msgid "On"
+msgstr "Ein"
+
+#: assets/js/settings/MarkCard.js:59
+msgid "Available after the beta phase. More information is available through <a>contact</a> with the hypertyr Team."
+msgstr "Nach der Beta-Phase verfügbar. <a>Kontakt</a>"
+
+#: assets/js/settings/MarkCard.js:63
+msgid "<a>Contact hypertyr</a> about WordPress Premium or a full subscription."
+msgstr "<a>Fragen Sie hypertyr</a> nach WordPress Premium oder einem Vollabonnement."
+
+#: assets/js/settings/MarkCard.js:77
+msgid "Invisible Watermark requires Signed C2PA declaration to be turned on in hypertyr PROTECT."
+msgstr "Für das unsichtbare Wasserzeichen muss die signierte C2PA-Erklärung unter hypertyr PROTECT aktiviert sein."
+
+#: assets/js/settings/MarkCard.js:87
+msgid "Go to Signed C2PA declaration"
+msgstr "Zur signierten C2PA-Erklärung wechseln"
+
+#: assets/js/settings/MarkCard.js:99
+#: assets/js/settings/MarkCard.js:142
+msgid "Invisible Watermark"
+msgstr "Unsichtbares Wasserzeichen"
+
+#: assets/js/settings/MarkCard.js:108
+msgid "Save watermark"
+msgstr "Wasserzeichen speichern"
+
+#: assets/js/settings/MarkCard.js:109
+msgid "Could not save Invisible Watermark"
+msgstr "Das unsichtbare Wasserzeichen konnte nicht gespeichert werden"
+
+#: assets/js/settings/MarkCard.js:113
+msgid "The watermark setting is saved."
+msgstr "Die Wasserzeichen-Einstellung ist gespeichert."
+
+#: assets/js/settings/MarkCard.js:150
+msgid "Adds an invisible watermark to labelled download copies."
+msgstr "Fügt gekennzeichneten Downloadkopien ein unsichtbares Wasserzeichen hinzu."
+
+#: assets/js/settings/MarkSwitch.js:8
+msgid "This option stays inactive without the paid hypertyr MARK package."
+msgstr "Ohne hypertyr MARK bleibt das Wasserzeichen deaktiviert."
+
+#: assets/js/settings/MarkSwitch.js:12
+msgid "The paid hypertyr MARK package unlocks the invisible watermark."
+msgstr "Erfordert das kostenpflichtige Paket hypertyr MARK."
+
+#: assets/js/settings/MarkSwitch.js:19
+msgid "Applies an invisible watermark to labelled download copies."
+msgstr "Fügt gekennzeichneten Downloadkopien ein unsichtbares Wasserzeichen hinzu."
+
+#: assets/js/settings/MatchingSettings.js:19
+msgid "Maximum images per manual batch"
+msgstr "Bilder pro Auswahl"
+
+#: assets/js/settings/MatchingSettings.js:24
+msgid "Monthly quota units for automatic fingerprinting"
+msgstr "Monatslimit für den automatischen Bildabgleich"
+
+#. %1$d and %2$d are the minimum and maximum because each limit has a different range.
+#: assets/js/settings/MatchingSettings.js:64
+#, js-format
+msgid "Enter a whole number from %1$d to %2$d."
+msgstr "Geben Sie eine ganze Zahl von %1$d bis %2$d ein."
+
+#: assets/js/settings/MatchingSettings.js:93
+#: assets/js/settings/SaveBar.js:36
+msgid "Retry save"
+msgstr "Speichern wiederholen"
+
+#: assets/js/settings/MatchingSettings.js:96
+#: assets/js/settings/SaveBar.js:44
+msgid "Discard changes"
+msgstr "Änderungen verwerfen"
+
+#: assets/js/settings/MatchingSettings.js:99
+#: assets/js/settings/ProtectCard.js:232
+#: assets/js/settings/SaveBar.js:58
+msgid "Could not save settings"
+msgstr "Einstellungen konnten nicht gespeichert werden"
+
+#: assets/js/settings/MatchingSettings.js:108
+msgid "Save matching settings"
+msgstr "Einstellungen für den Bildabgleich speichern"
+
+#: assets/js/settings/MatchingSettings.js:109
+msgid "Matching settings saved."
+msgstr "Die Einstellungen für den Bildabgleich wurden gespeichert."
+
+#: assets/js/settings/MatchingSettings.js:137
+msgid "Matching limits"
+msgstr "Limits für den Bildabgleich"
+
+#: assets/js/settings/MatchingSettings.js:150
+msgid "I agree to send new uploads to hypertyr for automatic image matching."
+msgstr "Ich erlaube WordPress, neue Bilder automatisch zum Abgleich an hypertyr zu senden."
+
+#: assets/js/settings/MatchingSettings.js:154
+msgid "Set the monthly limit to zero to turn off automatic matching."
+msgstr "Mit einem Monatslimit von 0 deaktivieren Sie den automatischen Bildabgleich."
+
+#: assets/js/settings/Notices.js:9
+msgid "This site is now connected to hypertyr."
+msgstr "Die Website ist jetzt mit hypertyr verbunden."
+
+#: assets/js/settings/Notices.js:13
+msgid "The connection request expired or came from another session, so the connection has to start again."
+msgstr "Die Anfrage ist abgelaufen oder stammt aus einer anderen Sitzung. Bitte erneut verbinden."
+
+#: assets/js/settings/Notices.js:20
+msgid "The hypertyr service rejected the approval code, so the connection has to start again."
+msgstr "Freigabecode abgelehnt. Bitte erneut verbinden."
+
+#: assets/js/settings/Notices.js:27
+msgid "The connection request was cancelled before approval. A new attempt can be started at any time."
+msgstr "Verbindungsanfrage abgebrochen."
+
+#: assets/js/settings/Notices.js:34
+msgid "The hypertyr service is unreachable right now. A new attempt is possible in a moment."
+msgstr "hypertyr ist vorübergehend nicht erreichbar."
+
+#: assets/js/settings/Notices.js:53
+msgid "The connection did not complete and has to start again."
+msgstr "Verbindung fehlgeschlagen. Bitte erneut verbinden."
+
+#: assets/js/settings/Notices.js:71
+msgid "hypertyr rejected the site key. Reconnect this site."
+msgstr "hypertyr akzeptiert den Website-Schlüssel nicht mehr. Bitte verbinden Sie die Website erneut."
+
+#: assets/js/settings/Notices.js:75
+msgid "WordPress could not decrypt the site key. Reconnect this site."
+msgstr "Der Website-Schlüssel lässt sich nicht mehr entschlüsseln. Bitte erneut verbinden."
+
+#: assets/js/settings/Notices.js:79
+msgid "Verifying the connection failed for more than 7 days, so the plugin locked new Labels and Checks. A verified connection unlocks it."
+msgstr "Seit mehr als 7 Tagen fehlt die Bestätigung. Verbinden Sie die Website erneut, um Bilder zu kennzeichnen und zu prüfen."
+
+#: assets/js/settings/Notices.js:98
+msgid "The web server serves the private folder with the originals. nginx needs this rule in the server block:"
+msgstr "Der Webserver liefert den privaten Ordner mit den Originalen aus. nginx braucht diese Regel im server-Block:"
+
+#: assets/js/settings/Notices.js:102
+msgid "The web server serves the private folder with the originals and ignores the protection file .htaccess in it. The hosting settings need to allow .htaccess files. Where the host delivers files through nginx, this rule belongs in the server block:"
+msgstr "Der Webserver liefert den privaten Ordner mit den Originalen aus und ignoriert die Schutzdatei .htaccess darin. Die Hosting-Einstellungen müssen .htaccess-Dateien zulassen. Liefert der Hoster Dateien über nginx aus, gehört diese Regel in den server-Block:"
+
+#: assets/js/settings/OrganisationsPanel.js:29
+msgid "Contact hypertyr"
+msgstr "hypertyr kontaktieren"
+
+#: assets/js/settings/OverviewView.js:26
+msgid "Labels on this site"
+msgstr "Kennzeichnung auf dieser Website"
+
+#: assets/js/settings/OverviewView.js:57
+msgid "Could not retry image processing."
+msgstr "Die Bildverarbeitung konnte nicht erneut gestartet werden."
+
+#: assets/js/settings/OverviewView.js:76
+msgid "Image processing failed:"
+msgstr "Bildverarbeitung fehlgeschlagen:"
+
+#: assets/js/settings/OverviewView.js:123
+msgid "Export disclosure CSV"
+msgstr "Bildliste mit Kennzeichnungsstatus exportieren"
+
+#: assets/js/settings/OverviewView.js:126
+msgid "Downloads a spreadsheet summary of labelled and unlabelled images for compliance records."
+msgstr "Enthält Bilder mit und ohne Kennzeichnung."
+
+#: assets/js/settings/planSummary.js:15
+msgid "WordPress Premium"
+msgstr "WordPress Premium"
+
+#: assets/js/settings/planSummary.js:18
+msgid "WordPress Plus"
+msgstr "WordPress Plus"
+
+#: assets/js/settings/planSummary.js:20
+#: assets/js/settings/planSummary.js:27
+#: assets/js/settings/SummaryCard.js:11
+msgid "Free"
+msgstr "Free"
+
+#: assets/js/settings/planSummary.js:34
+msgid "DETECT Beta"
+msgstr "DETECT Beta"
+
+#: assets/js/settings/planSummary.js:36
+msgid "DETECT Subscription"
+msgstr "DETECT-Abonnement"
+
+#: assets/js/settings/planSummary.js:84
+msgid "All included"
+msgstr "Vollständig enthalten"
+
+#: assets/js/settings/planSummary.js:91
+#: assets/js/settings/ProtectCard.js:98
+#: assets/js/settings/ProtectionSlider.js:99
+msgid "Download protection"
+msgstr "Download-Schutz"
+
+#: assets/js/settings/planSummary.js:96
+msgid "Labels"
+msgstr "Labels"
+
+#: assets/js/settings/planSummary.js:97
+msgid "EU AI Act Labels on this site"
+msgstr "EU-AI-Act-Labels auf dieser Website"
+
+#: assets/js/settings/planSummary.js:104
+msgid "Signed declarations and AI training protection"
+msgstr "Signierte Erklärungen und Schutz vor KI-Training"
+
+#: assets/js/settings/planSummary.js:114
+msgid "Invisible watermark on downloaded images"
+msgstr "Unsichtbares Wasserzeichen in heruntergeladenen Bildern"
+
+#: assets/js/settings/planSummary.js:123
+msgid "Certificates and download QR codes"
+msgstr "Zertifikate und QR-Codes in Downloads"
+
+#: assets/js/settings/PopoverCard.js:10
+msgid "C2PA and origin lines"
+msgstr "C2PA- und Herkunftszeilen"
+
+#: assets/js/settings/PopoverCard.js:11
+msgid "Date of the Label"
+msgstr "Datum der Kennzeichnung"
+
+#: assets/js/settings/PopoverCard.js:14
+msgid "Date of the Check"
+msgstr "Datum der Prüfung"
+
+#: assets/js/settings/PopoverCard.js:15
+msgid "QR code"
+msgstr "QR-Code"
+
+#: assets/js/settings/PopoverCard.js:18
+msgid "Certificate number and link"
+msgstr "Zertifikatsnummer und Link"
+
+#: assets/js/settings/PopoverCard.js:26
+msgid "Show in the popover"
+msgstr "Im Popover anzeigen"
+
+#: assets/js/settings/PopoverCard.js:46
+msgid "The hypertyr mark and the line that names who made each statement always stay visible."
+msgstr "Das hypertyr-Zeichen und die Zeile, wer welche Angabe gemacht hat, bleiben immer sichtbar."
+
+#: assets/js/settings/PopoverCard.js:65
+#: assets/js/settings/settingsGroups.js:53
+msgid "Popover"
+msgstr "Popover"
+
+#: assets/js/settings/PopoverCard.js:81
+msgid "Save popover"
+msgstr "Popover speichern"
+
+#: assets/js/settings/PopoverCard.js:82
+msgid "Could not save Popover"
+msgstr "Popover konnte nicht gespeichert werden"
+
+#: assets/js/settings/PopoverCard.js:83
+msgid "The popover is saved, and visitors see the new version."
+msgstr "Popover gespeichert."
+
+#: assets/js/settings/PopoverPreview.js:231
+msgid "Popover preview"
+msgstr "Popover-Vorschau"
+
+#: assets/js/settings/PopoverPreview.js:250
+msgid "Checked by hypertyr"
+msgstr "Geprüft von hypertyr"
+
+#: assets/js/settings/PopoverPreview.js:283
+msgid "The preview shows a checked image. Hidden items stay hidden for every image."
+msgstr "Die Vorschau zeigt ein geprüftes Bild."
+
+#: assets/js/settings/ProtectCard.js:19
+msgid "Only labelled images with their own switch reserve against AI training."
+msgstr "Nur gelabelte Bilder mit eigenem Schalter enthalten einen Vorbehalt gegen KI-Training."
+
+#: assets/js/settings/ProtectCard.js:23
+msgid "All pictures on this site reserve against AI training."
+msgstr "Alle Bilder auf dieser Website enthalten einen Vorbehalt gegen KI-Training."
+
+#: assets/js/settings/ProtectCard.js:27
+msgid "Pictures, pages, and texts on this site reserve against AI training."
+msgstr "Bilder, Seiten und Texte auf dieser Website enthalten einen Vorbehalt gegen KI-Training."
+
+#. because plural forms vary, %s holds the labelled images
+#: assets/js/settings/ProtectCard.js:36
+#, js-format
+msgid "<b>%s labelled image</b> carries the previous reservation."
+msgid_plural "<b>%s labelled images</b> carry the previous reservation."
+msgstr[0] "<b>%s gekennzeichnetes Bild</b> trägt den bisherigen Vorbehalt."
+msgstr[1] "<b>%s gekennzeichnete Bilder</b> tragen den bisherigen Vorbehalt."
+
+#: assets/js/settings/ProtectCard.js:65
+#: assets/js/settings/ProtectionSlider.js:78
+msgid "Open"
+msgstr "Offen"
+
+#: assets/js/settings/ProtectCard.js:68
+#: assets/js/settings/ProtectionSlider.js:88
+msgid "Blocked"
+msgstr "Blocked"
+
+#: assets/js/settings/ProtectCard.js:70
+#: assets/js/settings/ProtectionSlider.js:83
+msgid "With source"
+msgstr "Mit Quelle"
+
+#: assets/js/settings/ProtectCard.js:81
+msgid "Signed declarations are unavailable right now for this site."
+msgstr "Signierte Erklärungen sind für diese Website derzeit nicht verfügbar."
+
+#: assets/js/settings/ProtectCard.js:149
+msgid "AI training protection"
+msgstr "Schutz vor KI-Training"
+
+#: assets/js/settings/ProtectCard.js:167
+msgid "WordPress runs in a subfolder, so full-site protection cannot cover the domain root. Picture protection still applies."
+msgstr "WordPress läuft in einem Unterordner, daher deckt der Schutz für die gesamte Website die Domain-Wurzel nicht ab. Der Schutz für Bilder gilt weiterhin."
+
+#: assets/js/settings/ProtectCard.js:179
+msgid "The protection settings are saved. Labelled images update in the background."
+msgstr "Die Schutzeinstellungen sind gespeichert. Gelabelte Bilder werden im Hintergrund aktualisiert."
+
+#: assets/js/settings/ProtectCard.js:183
+msgid "The protection settings are saved."
+msgstr "Die Schutzeinstellungen sind gespeichert."
+
+#: assets/js/settings/ProtectCard.js:229
+msgid "Save protection"
+msgstr "Schutz speichern"
+
+#: assets/js/settings/ProtectCard.js:277
+msgid "When protection is enabled, WordPress sends the settings and coded image references to hypertyr. Each download with a source needs approval. The image stays on this site during approval."
+msgstr "Bei aktivem Schutz sendet WordPress die Einstellungen und codierte Bildreferenzen an hypertyr. Jeder Download mit Quelle benötigt eine Freigabe. Das Bild bleibt dabei auf dieser Website."
+
+#: assets/js/settings/ProtectionSlider.js:31
+msgid "“With source” requires the <link>Content Creator name</link>."
+msgstr "„Mit Quelle“ erfordert den <link>Namen des Content Creators</link>."
+
+#: assets/js/settings/ProtectionSlider.js:35
+msgid "“With source” requires the <link>company name</link>."
+msgstr "„Mit Quelle“ erfordert den <link>Unternehmensnamen</link>."
+
+#. because word order varies, %s holds a date
+#: assets/js/settings/QuotaMeter.js:18
+#, js-format
+msgid "The Quota renews on %s."
+msgstr "Das Kontingent erneuert sich am %s."
+
+#. because word order varies, %s holds the Quota limit
+#: assets/js/settings/QuotaMeter.js:60
+#, js-format
+msgid "of %s credit left"
+msgid_plural "of %s credits left"
+msgstr[0] "von %s Credit übrig"
+msgstr[1] "von %s Credits übrig"
+
+#: assets/js/settings/RecentChecks.js:39
+msgid "(no title)"
+msgstr "(ohne Titel)"
+
+#: assets/js/settings/RecentChecks.js:64
+msgid "Recent Checks"
+msgstr "Letzte Prüfungen"
+
+#: assets/js/settings/RecentChecks.js:68
+msgid "No Check has run on this site yet."
+msgstr "Auf dieser Website lief noch keine Prüfung."
+
+#: assets/js/settings/RemoveCard.js:51
+msgid "Disconnect this site"
+msgstr "Verbindung trennen"
+
+#: assets/js/settings/RemoveCard.js:54
+msgid "Disconnects this site from the hypertyr Account. Existing Labels stay active locally, while Checks and Certificates pause until reconnected."
+msgstr "Prüfungen und Zertifikate pausieren. Bestehende Kennzeichnungen bleiben sichtbar."
+
+#: assets/js/settings/RemoveCard.js:69
+#: assets/js/settings/RemoveCard.js:79
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: assets/js/settings/RemoveCard.js:74
+msgid "Confirm disconnect"
+msgstr "Trennen bestätigen"
+
+#: assets/js/settings/RemoveCard.js:75
+msgid "Disconnect this site from hypertyr?"
+msgstr "Diese Website von hypertyr trennen?"
+
+#: assets/js/settings/RemoveCard.js:104
+#: assets/js/settings/RemoveCard.js:139
+#: assets/js/settings/RemoveCard.js:152
+msgid "Remove all Labels"
+msgstr "Alle Labels entfernen"
+
+#: assets/js/settings/RemoveCard.js:107
+msgid "Removes all hypertyr Labels from images on this site. Original image files stay untouched."
+msgstr "Die Originaldateien bleiben unverändert."
+
+#. because plural forms vary, %s holds the labelled image count
+#: assets/js/settings/RemoveCard.js:116
+#, js-format
+msgid "%s labelled image is currently on this site."
+msgid_plural "%s labelled images are currently on this site."
+msgstr[0] "Aktuell ist %s gelabeltes Bild auf dieser Website vorhanden."
+msgstr[1] "Aktuell sind %s gelabelte Bilder auf dieser Website vorhanden."
+
+#: assets/js/settings/RemoveCard.js:124
+msgid "No labelled images are currently on this site."
+msgstr "Aktuell sind keine gelabelten Bilder auf dieser Website vorhanden."
+
+#: assets/js/settings/RemoveCard.js:144
+msgid "Confirm removing all Labels"
+msgstr "Entfernen aller Labels bestätigen"
+
+#: assets/js/settings/RemoveCard.js:148
+msgid "Remove all Labels on this site? This cannot be undone."
+msgstr "Alle Labels auf dieser Website entfernen? Dieser Vorgang lässt sich nicht rückgängig machen."
+
+#: assets/js/settings/RemoveCard.js:169
+msgid "Uninstall plugin"
+msgstr "Plugin deinstallieren"
+
+#: assets/js/settings/RemoveCard.js:172
+msgid "WordPress keeps Labels, settings and original images when you uninstall hypertyr. Disconnect first to revoke site access."
+msgstr "Bei der Deinstallation behält WordPress Labels, Einstellungen und Originalbilder. Trennen Sie zuerst die Verbindung, um den Zugriff zu widerrufen."
+
+#: assets/js/settings/RemoveCard.js:185
+msgid "Open Plugins"
+msgstr "Plugins öffnen"
+
+#. because word order varies, %1$d is removed count and %2$d is kept count
+#: assets/js/settings/RemoveCard.js:202
+#, js-format
+msgid "%1$d Labels were removed. %2$d Labels with a recorded Certificate declaration stay on this site."
+msgstr "%1$d Labels wurden entfernt. %2$d Labels mit hinterlegter Zertifikatserklärung bleiben auf dieser Website erhalten."
+
+#. because plural forms vary, %d holds the removed label count
+#: assets/js/settings/RemoveCard.js:212
+#, js-format
+msgid "%d Label was removed from this site."
+msgid_plural "%d Labels were removed from this site."
+msgstr[0] "%d Label wurde von dieser Website entfernt."
+msgstr[1] "%d Labels wurden von dieser Website entfernt."
+
+#: assets/js/settings/RemoveCard.js:276
+msgid "The site was disconnected from hypertyr."
+msgstr "Die Verbindung zu hypertyr wurde getrennt."
+
+#: assets/js/settings/RemoveCard.js:278
+msgid "Could not disconnect this site"
+msgstr "Verbindung konnte nicht getrennt werden"
+
+#: assets/js/settings/RemoveCard.js:290
+msgid "Could not remove all Labels"
+msgstr "Alle Labels konnten nicht entfernt werden"
+
+#: assets/js/settings/RolePicker.js:7
+msgid "Creator"
+msgstr "Ersteller"
+
+#: assets/js/settings/RolePicker.js:11
+msgid "Publisher"
+msgstr "Veröffentlicher"
+
+#: assets/js/settings/RolePicker.js:45
+msgid "Declarant role"
+msgstr "Rolle"
+
+#: assets/js/settings/SaveBar.js:63
+msgid "Saving did not complete. Retry saving or reload the page to see which settings apply."
+msgstr "Speichern fehlgeschlagen. Erneut versuchen oder Seite neu laden."
+
+#: assets/js/settings/SectionNav.js:18
+msgid "On this page"
+msgstr "Auf dieser Seite"
+
+#: assets/js/settings/settingsGroups.js:37
+#: assets/js/settings/settingsGroups.js:45
+#: assets/js/settings/settingsGroups.js:52
+#: assets/js/settings/settingsGroups.js:60
+#: assets/js/settings/settingsGroups.js:68
+msgid "Site defaults"
+msgstr "Website-Standards"
+
+#: assets/js/settings/settingsGroups.js:46
+msgid "Credits"
+msgstr "Credits"
+
+#: assets/js/settings/settingsGroups.js:69
+#: assets/js/settings/TestsCard.js:71
+msgid "Permissions"
+msgstr "Berechtigungen"
+
+#: assets/js/settings/settingsGroups.js:80
+#: assets/js/settings/settingsGroups.js:88
+#: assets/js/settings/settingsGroups.js:97
+msgid "Products"
+msgstr "Produkte"
+
+#: assets/js/settings/settingsGroups.js:111
+msgid "Account and Plan"
+msgstr "Konto und Tarif"
+
+#: assets/js/settings/settingsGroups.js:129
+msgid "Privacy and data"
+msgstr "Datenschutz und Daten"
+
+#: assets/js/settings/settingsGroups.js:135
+msgid "Remove"
+msgstr "Entfernen"
+
+#: assets/js/settings/SettingsView.js:31
+msgid "Open Overview"
+msgstr "Übersicht öffnen"
+
+#. because word order varies, %s holds the sender email address
+#: assets/js/settings/SiteNotificationsCard.js:60
+#, js-format
+msgid "Email (%s)"
+msgstr "E-Mail (%s)"
+
+#: assets/js/settings/SiteNotificationsCard.js:65
+msgid "GDPR Art. 6(1)(a) consent"
+msgstr "Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO"
+
+#: assets/js/settings/SiteNotificationsCard.js:66
+msgid "Browser Push"
+msgstr "Browser-Push"
+
+#: assets/js/settings/SiteNotificationsCard.js:71
+msgid "Connection verified and interrupted"
+msgstr "Änderungen an der Verbindung"
+
+#: assets/js/settings/SiteNotificationsCard.js:72
+msgid "Confirmation when the site connects and immediate alert if the site key is revoked or expires."
+msgstr "Bei erfolgreicher Verbindung oder wenn der Website-Schlüssel widerrufen wird oder abläuft."
+
+#: assets/js/settings/SiteNotificationsCard.js:76
+msgid "Only on connection state changes"
+msgstr "Nur bei Änderungen des Verbindungsstatus"
+
+#: assets/js/settings/SiteNotificationsCard.js:80
+msgid "Failed checks on this site"
+msgstr "Fehlgeschlagene Prüfungen auf dieser Website"
+
+#: assets/js/settings/SiteNotificationsCard.js:81
+msgid "Alert when an image check or certificate request fails on this site."
+msgstr "Sie erhalten auch eine Nachricht, wenn eine Zertifikatsanfrage fehlschlägt."
+
+#: assets/js/settings/SiteNotificationsCard.js:85
+msgid "Per failed check (deduplicated)"
+msgstr "Einmal pro fehlgeschlagener Prüfung"
+
+#: assets/js/settings/SiteNotificationsCard.js:89
+msgid "Upload Wizard batch completions"
+msgstr "Abgeschlossene Uploads im Assistenten"
+
+#: assets/js/settings/SiteNotificationsCard.js:90
+msgid "Once per completed batch"
+msgstr "Einmal pro abgeschlossenem Stapel"
+
+#: assets/js/settings/SiteNotificationsCard.js:117
+msgid "The hypertyr service is currently unreachable (grace period active). Notification preferences are read-only until the connection recovers."
+msgstr "hypertyr ist vorübergehend nicht erreichbar. Sie können die Benachrichtigungseinstellungen derzeit nur ansehen."
+
+#: assets/js/settings/SiteNotificationsCard.js:127
+msgid "The site connection needs attention. Reconnect in Settings to update site notification preferences."
+msgstr "Verbinden Sie die Website erneut, um die Benachrichtigungen zu ändern."
+
+#: assets/js/settings/SiteNotificationsCard.js:132
+msgid "This site is not connected to a hypertyr Account yet. Connect in Settings to configure Push and Email notifications."
+msgstr "Verbinden Sie die Website mit hypertyr, um Push- und E-Mail-Benachrichtigungen einzurichten."
+
+#: assets/js/settings/SiteNotificationsCard.js:188
+msgid "Notification settings could not be loaded right now."
+msgstr "Die Benachrichtigungseinstellungen konnten gerade nicht geladen werden."
+
+#: assets/js/settings/SiteNotificationsCard.js:238
+msgid "Site notification preferences"
+msgstr "Benachrichtigungseinstellungen dieser Website"
+
+#: assets/js/settings/SiteNotificationsCard.js:242
+msgid "Global account settings"
+msgstr "Globale Kontoeinstellungen"
+
+#: assets/js/settings/SiteNotificationsCard.js:265
+#: assets/js/settings/StatusView.js:229
+msgid "Open settings"
+msgstr "Einstellungen öffnen"
+
+#: assets/js/settings/SiteNotificationsCard.js:313
+#: assets/js/settings/SiteNotificationsCard.js:318
+msgid "Delivery mode for this site"
+msgstr "Benachrichtigungen für diese Website"
+
+#: assets/js/settings/SiteNotificationsCard.js:325
+msgid "Inherit account defaults"
+msgstr "Kontostandards übernehmen"
+
+#: assets/js/settings/SiteNotificationsCard.js:333
+msgid "Customize for this site"
+msgstr "Für diese Website anpassen"
+
+#: assets/js/settings/SiteNotificationsCard.js:383
+msgid "Current account defaults applied to this site:"
+msgstr "Aktuelle Kontostandards für diese Website:"
+
+#: assets/js/settings/SiteNotificationsCard.js:443
+msgid "Every optional channel requires explicit opt-in under GDPR Art. 6(1)(a). Changes take effect immediately and are recorded in the account consent log."
+msgstr "Jeder optionale Kanal erfordert eine ausdrückliche Einwilligung nach DSGVO Art. 6 Abs. 1 lit. a. Änderungen gelten sofort und werden im Einwilligungsprotokoll des Kontos festgehalten."
+
+#. because word order varies, %s holds a formatted date and time
+#: assets/js/settings/SiteNotificationsCard.js:452
+#, js-format
+msgid "Last consent update: %s"
+msgstr "Letzte Einwilligungsänderung: %s"
+
+#: assets/js/settings/SiteNotificationsCard.js:493
+msgid "Save notification preferences"
+msgstr "Benachrichtigungseinstellungen speichern"
+
+#: assets/js/settings/SiteNotificationsCard.js:494
+msgid "Notification preferences saved."
+msgstr "Benachrichtigungseinstellungen gespeichert."
+
+#: assets/js/settings/SiteNotificationsCard.js:542
+msgid "Loading notification settings…"
+msgstr "Benachrichtigungseinstellungen werden geladen…"
+
+#: assets/js/settings/StatTiles.js:6
+msgid "Images with a Label"
+msgstr "Bilder mit Kennzeichnung"
+
+#: assets/js/settings/StatTiles.js:7
+msgid "Images without a Label"
+msgstr "Bilder ohne Kennzeichnung"
+
+#: assets/js/settings/StatTiles.js:12
+msgid "Checks running"
+msgstr "Laufende Prüfungen"
+
+#: assets/js/settings/StatTiles.js:36
+#: assets/js/wizard/mediaFrames.js:19
+msgid "Show in Media Library"
+msgstr "In der Mediathek zeigen"
+
+#: assets/js/settings/StatTiles.js:59
+msgid "Images on this site"
+msgstr "Bilder auf dieser Website"
+
+#: assets/js/settings/StatusBadge.js:65
+msgid "Included"
+msgstr "Enthalten"
+
+#: assets/js/settings/StatusView.js:27
+msgid "Attention needed"
+msgstr "Prüfung erforderlich"
+
+#. Keep %s because it inserts the formatted date and time.
+#: assets/js/settings/StatusView.js:100
+#, js-format
+msgid "Last checked: %s"
+msgstr "Zuletzt geprüft: %s"
+
+#: assets/js/settings/StatusView.js:112
+msgid "Checking…"
+msgstr "Prüfung läuft…"
+
+#: assets/js/settings/StatusView.js:113
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+#: assets/js/settings/StatusView.js:169
+msgid "The hypertyr service is online and ready."
+msgstr "hypertyr ist erreichbar."
+
+#: assets/js/settings/StatusView.js:170
+msgid "The hypertyr service is currently unreachable."
+msgstr "hypertyr ist derzeit nicht erreichbar."
+
+#: assets/js/settings/StatusView.js:188
+msgid "Service status"
+msgstr "Dienststatus"
+
+#: assets/js/settings/StatusView.js:211
+msgid "Site connection"
+msgstr "Website-Verbindung"
+
+#: assets/js/settings/StatusView.js:260
+msgid "The status could not be refreshed right now. Check again shortly."
+msgstr "Aktualisierung fehlgeschlagen. Bitte später erneut versuchen."
+
+#: assets/js/settings/StatusView.js:272
+msgid "Checking plugin and service status…"
+msgstr "Plugin- und Dienststatus werden geprüft…"
+
+#: assets/js/settings/StatusView.js:292
+msgid "Installed version"
+msgstr "Installierte Version"
+
+#: assets/js/settings/SummaryCard.js:12
+msgid "Beta"
+msgstr "Beta"
+
+#: assets/js/settings/SummaryCard.js:13
+msgid "Starter"
+msgstr "Starter"
+
+#: assets/js/settings/SummaryCard.js:14
+msgid "Plus"
+msgstr "Plus"
+
+#: assets/js/settings/SummaryCard.js:15
+msgid "Pro"
+msgstr "Pro"
+
+#: assets/js/settings/SummaryCard.js:16
+msgid "Business"
+msgstr "Business"
+
+#: assets/js/settings/SummaryCard.js:17
+msgid "Agency"
+msgstr "Agentur"
+
+#: assets/js/settings/SummaryCard.js:18
+msgid "Enterprise"
+msgstr "Enterprise"
+
+#: assets/js/settings/SummaryCard.js:19
+msgid "Lab"
+msgstr "Lab"
+
+#: assets/js/settings/SummaryCard.js:34
+msgid "Open Upload Wizard"
+msgstr "Upload-Assistenten öffnen"
+
+#: assets/js/settings/SummaryCard.js:35
+#: assets/js/wizard/SelectStep.js:66
+msgid "Upload images"
+msgstr "Bilder hochladen"
+
+#: assets/js/settings/SummaryCard.js:42
+#: assets/js/wizard/DoneStep.js:176
+msgid "Open Media Library"
+msgstr "Mediathek öffnen"
+
+#: assets/js/settings/SummaryCard.js:66
+msgid "Account and Quota"
+msgstr "Konto und Kontingent"
+
+#. because word order varies, %s holds the Tier name
+#: assets/js/settings/SummaryCard.js:76
+#, js-format
+msgid "The Account uses the %s Tier."
+msgstr "Tarif %s"
+
+#: assets/js/settings/TestsCard.js:13
+msgid "Administrators"
+msgstr "Administratoren"
+
+#: assets/js/settings/TestsCard.js:17
+msgid "Editors and above (default)"
+msgstr "Redakteure und Administratoren (Standard)"
+
+#: assets/js/settings/TestsCard.js:21
+msgid "Everyone who uploads"
+msgstr "Alle, die hochladen"
+
+#: assets/js/settings/TestsCard.js:29
+msgid "Who may run Checks"
+msgstr "Wer Prüfungen starten darf"
+
+#: assets/js/settings/TestsCard.js:75
+msgid "Everyone on this site shares the balance."
+msgstr "Alle auf dieser Website teilen sich das Guthaben."
+
+#: assets/js/settings/TestsCard.js:88
+#: assets/js/settings/UploadWizardCard.js:20
+msgid "Shown in Upload Wizard"
+msgstr "Im Upload-Assistenten sichtbar"
+
+#: assets/js/settings/TestsCard.js:92
+msgid "Preselect “Verification with DETECT by hypertyr” for new images"
+msgstr "„Verifizierung mit DETECT von hypertyr“ für neue Bilder vorwählen"
+
+#: assets/js/settings/TestsCard.js:96
+msgid "The Choose Labels step then preselects the Check for each new image, as far as the Quota reaches. Whoever uploads can still pick a Label instead."
+msgstr "Die Vorauswahl gilt, solange das Kontingent reicht. Sie können stattdessen eine Kennzeichnung wählen."
+
+#: assets/js/settings/TestsCard.js:110
+msgid "Save permissions"
+msgstr "Berechtigungen speichern"
+
+#: assets/js/settings/TestsCard.js:111
+msgid "Could not save Permissions"
+msgstr "Berechtigungen konnten nicht gespeichert werden"
+
+#: assets/js/settings/TestsCard.js:115
+msgid "The settings are saved, and the next upload follows them."
+msgstr "Einstellungen gespeichert."
+
+#: assets/js/settings/UploadWizardCard.js:24
+msgid "The Upload Wizard replaces the WordPress uploader and settles the Label of every new image while it uploads."
+msgstr "Der Upload-Assistent ersetzt den WordPress-Uploader."
+
+#: assets/js/settings/UploadWizardCard.js:31
+msgid "Upload images through the Upload Wizard"
+msgstr "Bilder über den Upload-Assistenten hochladen"
+
+#: assets/js/settings/UploadWizardCard.js:35
+msgid "Switched off, every upload screen on this site shows the WordPress uploader again. The Label panel in the attachment details keeps working."
+msgstr "Auch ohne Assistenten können Sie Bilder in den Anhang-Details kennzeichnen."
+
+#: assets/js/settings/UploadWizardCard.js:46
+msgid "Save Upload Wizard setting"
+msgstr "Einstellung zum Upload-Assistenten speichern"
+
+#: assets/js/settings/UploadWizardCard.js:47
+msgid "Could not save Upload Wizard"
+msgstr "Upload-Assistent konnte nicht gespeichert werden"
+
+#: assets/js/settings/UploadWizardCard.js:51
+msgid "The setting is saved, and the next upload follows it."
+msgstr "Einstellung gespeichert."
+
+#: assets/js/settings/useFingerprintBatch.js:15
+msgid "Use selection"
+msgstr "Auswahl übernehmen"
+
+#: assets/js/settings/useFingerprintBatch.js:33
+msgid "No images were queued."
+msgstr "Es wurden keine Bilder in die Warteschlange aufgenommen."
+
+#: assets/js/settings/useFingerprintBatch.js:48
+msgid "Some images could not be cancelled."
+msgstr "Einige Bildaufträge konnten nicht abgebrochen werden."
+
+#: assets/js/settings/useFingerprintBatch.js:53
+msgid "Cancellation requested for queued images."
+msgstr "Der Abbruch der Bildaufträge in der Warteschlange wurde angefordert."
+
+#: assets/js/settings/useFingerprintBatch.js:80
+msgid "Review the selection again."
+msgstr "Bitte wählen Sie die Bilder erneut aus."
+
+#: assets/js/settings/useFingerprintBatch.js:105
+msgid "Select at least one image."
+msgstr "Bitte wählen Sie mindestens ein Bild aus."
+
+#: assets/js/settings/Welcome.js:47
+msgid "Close welcome"
+msgstr "Willkommen schließen"
+
+#. because tags style the words, keep act and count
+#: assets/js/settings/Welcome.js:89
+msgid "No worries about the <act>EU AI Act</act>, more time for <count>the work that matters</count>"
+msgstr "<act>Bilder</act> in WordPress <count>kennzeichnen</count>"
+
+#: assets/js/settings/Welcome.js:105
+msgid "Label the first image"
+msgstr "Erstes Bild kennzeichnen"
+
+#: assets/js/settings/WordingPicker.js:7
+msgid "Label words"
+msgstr "Kennzeichnung"
+
+#: assets/js/settings/WordingPicker.js:8
+msgid "Result words"
+msgstr "Prüfergebnis"
+
+#: assets/js/settings/WordingPicker.js:53
+msgid "Wording for checked badges"
+msgstr "Text auf dem Prüfzeichen"
+
+#: assets/js/settings/WordingPicker.js:80
+msgid "A changed choice applies to Labels set afterwards."
+msgstr "Gilt für künftige Kennzeichnungen."
+
+#: assets/js/wizard/CheckResult.js:43
+msgid "The Check did not finish. The image gets a Chosen Label."
+msgstr "Die Prüfung ist nicht abgeschlossen. Das Bild erhält eine gewählte Kennzeichnung."
+
+#. because word order varies, %d holds the number of images
+#: assets/js/wizard/DecideLines.js:19
+#, js-format
+msgid "DETECT by hypertyr checks %d image."
+msgid_plural "DETECT by hypertyr checks %d images."
+msgstr[0] "DETECT von hypertyr prüft %d Bild."
+msgstr[1] "DETECT von hypertyr prüft %d Bilder."
+
+#. because order varies, %1$d checked, %2$d all images
+#: assets/js/wizard/DecideLines.js:41
+#, js-format
+msgid "The Quota covers %1$d of %2$d image. The rest get a Chosen Label."
+msgid_plural "The Quota covers %1$d of %2$d images. The rest get a Chosen Label."
+msgstr[0] "Das Kontingent reicht für %1$d von %2$d Bild. Die übrigen erhalten eine gewählte Kennzeichnung."
+msgstr[1] "Das Kontingent reicht für %1$d von %2$d Bildern. Die übrigen erhalten eine gewählte Kennzeichnung."
+
+#: assets/js/wizard/DecideStep.js:82
+msgid "Apply to all"
+msgstr "Für alle übernehmen"
+
+#: assets/js/wizard/DecideStep.js:89
+msgid "Label for all images"
+msgstr "Kennzeichnung für alle Bilder"
+
+#. because word order varies, %d holds the number of images
+#: assets/js/wizard/DecideStep.js:106
+#, js-format
+msgid "%d image stays Unlabelled."
+msgid_plural "%d images stay Unlabelled."
+msgstr[0] "%d Bild bleibt ohne Kennzeichnung."
+msgstr[1] "%d Bilder bleiben ohne Kennzeichnung."
+
+#: assets/js/wizard/DecideStep.js:122
+msgid "Do not label"
+msgstr "Nicht kennzeichnen"
+
+#: assets/js/wizard/DecideStep.js:132
+msgid "Apply Labels"
+msgstr "Kennzeichnungen übernehmen"
+
+#: assets/js/wizard/DecideStep.js:281
+#: assets/js/wizard/Stepper.js:10
+msgid "Choose Labels"
+msgstr "Kennzeichnungen wählen"
+
+#: assets/js/wizard/DoneStep.js:19
+msgid "Labelled"
+msgstr "Gekennzeichnet"
+
+#: assets/js/wizard/DoneStep.js:20
+msgid "Checked"
+msgstr "Geprüft"
+
+#: assets/js/wizard/DoneStep.js:23
+#: assets/js/wizard/DoneStep.js:133
+#: assets/js/wizard/UploadStep.js:38
+msgid "No Label support"
+msgstr "Keine Kennzeichnung möglich"
+
+#: assets/js/wizard/DoneStep.js:76
+msgid "Certificate"
+msgstr "Zertifikat"
+
+#: assets/js/wizard/DoneStep.js:123
+msgid "Certificate follows"
+msgstr "Zertifikat folgt"
+
+#: assets/js/wizard/DoneStep.js:185
+msgid "Upload finished"
+msgstr "Upload abgeschlossen"
+
+#: assets/js/wizard/DoneStep.js:192
+msgid "You can label these images later in the attachment details."
+msgstr "Sie können Bilder später in den Anhang-Details kennzeichnen."
+
+#: assets/js/wizard/DoneStep.js:207
+msgid "Upload more images"
+msgstr "Weitere Bilder hochladen"
+
+#: assets/js/wizard/FailedUploads.js:13
+msgid "Failed uploads"
+msgstr "Fehlgeschlagene Uploads"
+
+#: assets/js/wizard/FailedUploads.js:16
+#: assets/js/wizard/uploadFile.js:41
+#: assets/js/wizard/uploadFile.js:45
+#: assets/js/wizard/UploadStep.js:39
+msgid "Upload failed"
+msgstr "Upload fehlgeschlagen"
+
+#: assets/js/wizard/ImageCard.js:83
+msgid "Publish Certificate"
+msgstr "Zertifikat veröffentlichen"
+
+#: assets/js/wizard/ImageCard.js:84
+msgid "With a public Certificate, the image popup shows a QR code and a Certificate link. With a private Certificate, the hypertyr Label stays on the image, and the popup shows neither QR code nor Certificate link."
+msgstr "Bei öffentlichen Zertifikaten zeigt das Bild-Popup einen QR-Code und einen Link. Private Zertifikate bleiben verborgen."
+
+#: assets/js/wizard/ImageCard.js:106
+msgid "Retry DETECT Label"
+msgstr "DETECT-Kennzeichnung erneut anwenden"
+
+#: assets/js/wizard/ImageCard.js:112
+msgid "Saving Label"
+msgstr "Kennzeichnung wird gespeichert"
+
+#. because the unit format varies, %s holds the maximum file size
+#: assets/js/wizard/SelectStep.js:45
+#, js-format
+msgid "Each file may be up to %s in size. JPEG, PNG and WebP images get a Label."
+msgstr "Maximal %s pro Datei. Kennzeichnung für JPEG, PNG und WebP."
+
+#: assets/js/wizard/SelectStep.js:51
+msgid "JPEG, PNG and WebP images get a Label."
+msgstr "Kennzeichnung für JPEG, PNG und WebP."
+
+#: assets/js/wizard/SelectStep.js:69
+msgid "Every image gets its Label right here. Inspection reads embedded provenance first and preselects a Label where it finds one."
+msgstr "Anhand der Herkunftsdaten schlägt der Assistent eine Kennzeichnung vor."
+
+#: assets/js/wizard/SelectStep.js:85
+msgid "Drop files here"
+msgstr "Dateien hier ablegen"
+
+#: assets/js/wizard/SelectStep.js:94
+msgid "Select files"
+msgstr "Dateien auswählen"
+
+#: assets/js/wizard/Stepper.js:8
+msgid "Select"
+msgstr "Auswahl"
+
+#: assets/js/wizard/Stepper.js:9
+msgid "Upload"
+msgstr "Upload"
+
+#: assets/js/wizard/Stepper.js:11
+msgid "Done"
+msgstr "Erledigt"
+
+#: assets/js/wizard/Stepper.js:31
+msgid "Wizard steps"
+msgstr "Schritte des Assistenten"
+
+#: assets/js/wizard/Stepper.js:54
+msgid "skipped"
+msgstr "übersprungen"
+
+#: assets/js/wizard/Stepper.js:59
+msgid "complete"
+msgstr "abgeschlossen"
+
+#: assets/js/wizard/UploaderReturn.js:10
+#: assets/js/wizard/UploadWizard.js:82
+#: assets/js/wizard/WizardDialog.js:57
+msgid "hypertyr Upload Wizard"
+msgstr "hypertyr-Upload-Assistent"
+
+#: assets/js/wizard/UploaderSwitch.js:43
+msgid "Use Upload Wizard"
+msgstr "Upload-Assistent verwenden"
+
+#: assets/js/wizard/UploaderSwitch.js:44
+msgid "Use WordPress uploader"
+msgstr "WordPress-Uploader verwenden"
+
+#: assets/js/wizard/UploaderSwitch.js:50
+msgid "The WordPress uploader suits banners, logos and other site assets. These images stay Unlabelled and get no reminder. The choice stays saved for this account."
+msgstr "Der WordPress-Uploader überspringt Kennzeichnung und Erinnerung. Ihre Wahl gilt für dieses Konto."
+
+#: assets/js/wizard/UploaderSwitch.js:57
+msgid "The choice could not be saved, so the previous choice stays."
+msgstr "Die Auswahl konnte nicht gespeichert werden."
+
+#: assets/js/wizard/UploadStep.js:34
+msgid "Queued"
+msgstr "Wartet"
+
+#: assets/js/wizard/UploadStep.js:35
+msgid "Uploading"
+msgstr "Wird hochgeladen"
+
+#: assets/js/wizard/UploadStep.js:36
+msgid "Inspection"
+msgstr "Herkunftsprüfung"
+
+#. because order varies, %1$s Label, %2$s C2PA source
+#: assets/js/wizard/UploadStep.js:73
+#, js-format
+msgid "C2PA names %2$s, so %1$s is preselected."
+msgstr "C2PA nennt %2$s als Quelle. Deshalb ist %1$s vorausgewählt."
+
+#. because word order varies, %s holds the Label name
+#: assets/js/wizard/UploadStep.js:79
+#, js-format
+msgid "The embedded provenance preselects %s."
+msgstr "Aufgrund der Herkunftsdaten ist %s vorausgewählt."
+
+#: assets/js/wizard/UploadStep.js:135
+msgid "Uploading and inspecting"
+msgstr "Hochladen und Herkunftsprüfung"
+
+#. because plural forms vary, %1$d holds uploaded, %2$d all files
+#: assets/js/wizard/UploadStep.js:140
+#, js-format
+msgid "The Upload Wizard has uploaded %1$d of %2$d file."
+msgid_plural "The Upload Wizard has uploaded %1$d of %2$d files."
+msgstr[0] "%1$d von %2$d Datei hochgeladen."
+msgstr[1] "%1$d von %2$d Dateien hochgeladen."
+
+#: assets/js/wizard/UploadStep.js:152
+msgid "Uploads"
+msgstr "Uploads"
+
+#: assets/js/wizard/useWizard.js:115
+msgid "The file exceeds the upload limit."
+msgstr "Die Datei überschreitet die Upload-Grenze."

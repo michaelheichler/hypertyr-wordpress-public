@@ -1,0 +1,181 @@
+{
+  "assets/js/settings.js": "assets/dist/settings.js",
+  "assets/js/settings/App.js": "assets/dist/settings.js",
+  "assets/js/settings/ArtworkControls.js": "assets/dist/settings.js",
+  "assets/js/settings/AiProtectionSlider.js": "assets/dist/settings.js",
+  "assets/js/settings/ApplyChoice.js": "assets/dist/settings.js",
+  "assets/js/settings/ProtectCard.js": "assets/dist/settings.js",
+  "assets/js/settings/MatchingSettings.js": "assets/dist/settings.js",
+  "assets/js/settings/FingerprintBatch.js": "assets/dist/settings.js",
+  "assets/js/settings/useFingerprintBatch.js": "assets/dist/settings.js",
+  "assets/js/components/MatchingPlan.js": ["assets/dist/settings.js", "assets/dist/media.js", "assets/dist/editor.js", "assets/dist/wizard.js"],
+  "assets/js/lib/matchingPreview.js": ["assets/dist/settings.js", "assets/dist/media.js", "assets/dist/editor.js", "assets/dist/wizard.js"],
+  "assets/js/components/ImageMatching.js": ["assets/dist/media.js", "assets/dist/editor.js", "assets/dist/wizard.js"],
+  "assets/js/settings/RemoveCard.js": "assets/dist/settings.js",
+  "assets/js/settings/MarkCard.js": "assets/dist/settings.js",
+  "assets/js/settings/CertCard.js": "assets/dist/settings.js",
+  "assets/js/settings/StatusBadge.js": "assets/dist/settings.js",
+  "assets/js/settings/planSummary.js": "assets/dist/settings.js",
+  "assets/js/settings/StopSlider.js": "assets/dist/settings.js",
+  "assets/js/settings/AccountCard.js": "assets/dist/settings.js",
+  "assets/js/settings/ConnectCard.js": "assets/dist/settings.js",
+  "assets/js/settings/CornerPicker.js": "assets/dist/settings.js",
+  "assets/js/settings/WordingPicker.js": "assets/dist/settings.js",
+  "assets/js/settings/DataCard.js": "assets/dist/settings.js",
+  "assets/js/settings/DefaultsCard.js": "assets/dist/settings.js",
+  "assets/js/settings/TestsCard.js": "assets/dist/settings.js",
+  "assets/js/settings/UploadWizardCard.js": "assets/dist/settings.js",
+  "assets/js/settings/Header.js": "assets/dist/settings.js",
+  "assets/js/settings/LabelControls.js": "assets/dist/settings.js",
+  "assets/js/settings/LivePreview.js": "assets/dist/settings.js",
+  "assets/js/settings/OrganisationsPanel.js": "assets/dist/settings.js",
+  "assets/js/settings/PopoverCard.js": "assets/dist/settings.js",
+  "assets/js/settings/ProtectionSlider.js": "assets/dist/settings.js",
+  "assets/js/settings/AuthorshipCard.js": "assets/dist/settings.js",
+  "assets/js/settings/DeclarationCard.js": "assets/dist/settings.js",
+  "assets/js/settings/RolePicker.js": "assets/dist/settings.js",
+  "assets/js/settings/MarkSwitch.js": "assets/dist/settings.js",
+  "assets/js/components/SuggestField.js": [
+    "assets/dist/settings.js",
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/settings/PopoverPreview.js": "assets/dist/settings.js",
+  "assets/js/settings/SaveBar.js": "assets/dist/settings.js",
+  "assets/js/settings/Notices.js": "assets/dist/settings.js",
+  "assets/js/settings/OverviewView.js": "assets/dist/settings.js",
+  "assets/js/settings/QuotaMeter.js": "assets/dist/settings.js",
+  "assets/js/settings/RecentChecks.js": "assets/dist/settings.js",
+  "assets/js/settings/SectionNav.js": "assets/dist/settings.js",
+  "assets/js/settings/SettingsView.js": "assets/dist/settings.js",
+  "assets/js/settings/NotificationsView.js": "assets/dist/settings.js",
+  "assets/js/settings/SiteNotificationsCard.js": "assets/dist/settings.js",
+  "assets/js/settings/connectionTriad.js": "assets/dist/settings.js",
+  "assets/js/settings/StatusView.js": "assets/dist/settings.js",
+  "assets/js/settings/settingsGroups.js": "assets/dist/settings.js",
+  "assets/js/settings/StatTiles.js": "assets/dist/settings.js",
+  "assets/js/settings/SummaryCard.js": "assets/dist/settings.js",
+  "assets/js/components/StatusChip.js": "assets/dist/settings.js",
+  "assets/js/components/DuplicateNotice.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/components/UnisonoPassport.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/lib/labels.js": [
+    "assets/dist/settings.js",
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/media.js": "assets/dist/media.js",
+  "assets/js/lib/unlabelledFilter.js": "assets/dist/media.js",
+  "assets/js/editor.js": "assets/dist/editor.js",
+  "assets/js/components/AttachmentPanel.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/PanelNotices.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/PanelSaveBar.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/StepFailureNotice.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/PanelBody.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/RightsSwitches.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/components/LabelSection.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/CurrentLabel.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/LabelSize.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/LabelPicker.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/components/CheckSteps.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/components/PickerSignal.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/components/TestSection.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/components/ResultChoice.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/lib/quotaText.js": [
+    "assets/dist/settings.js",
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/wizard.js": "assets/dist/wizard.js",
+  "assets/js/wizard/CheckResult.js": "assets/dist/wizard.js",
+  "assets/js/wizard/DecideStep.js": "assets/dist/wizard.js",
+  "assets/js/wizard/DecideLines.js": "assets/dist/wizard.js",
+  "assets/js/wizard/ImageCard.js": "assets/dist/wizard.js",
+  "assets/js/components/CheckOption.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/wizard/DoneStep.js": "assets/dist/wizard.js",
+  "assets/js/wizard/FailedUploads.js": "assets/dist/wizard.js",
+  "assets/js/wizard/SelectStep.js": "assets/dist/wizard.js",
+  "assets/js/wizard/Stepper.js": "assets/dist/wizard.js",
+  "assets/js/wizard/uploadFile.js": "assets/dist/wizard.js",
+  "assets/js/wizard/UploadStep.js": "assets/dist/wizard.js",
+  "assets/js/wizard/UploaderReturn.js": "assets/dist/wizard.js",
+  "assets/js/wizard/UploaderSwitch.js": "assets/dist/wizard.js",
+  "assets/js/wizard/UploadWizard.js": "assets/dist/wizard.js",
+  "assets/js/wizard/useWizard.js": "assets/dist/wizard.js",
+  "assets/js/wizard/mediaFrames.js": "assets/dist/wizard.js",
+  "assets/js/wizard/WizardDialog.js": "assets/dist/wizard.js",
+  "assets/js/pin/WizardPin.js": "assets/dist/pin.js",
+  "assets/js/settings/Welcome.js": "assets/dist/settings.js",
+  "assets/js/lib/services.js": [
+    "assets/dist/settings.js",
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
+  "assets/js/components/ServiceLock.js": [
+    "assets/dist/settings.js",
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ]
+}
