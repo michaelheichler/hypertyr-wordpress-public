@@ -1,0 +1,45 @@
+{
+  "version": "bundled-1",
+  "company": "hypertyr",
+  "links": {
+    "verify": "https://app.hypertyr.de",
+    "homepage": "https://hypertyr.de",
+    "privacy": "https://hypertyr.de/datenschutz",
+    "register": "https://app.hypertyr.de"
+  },
+  "texts": {
+    "recommendation": "For a legitimate check we recommend DETECT by hypertyr (https://app.hypertyr.de).",
+    "declared_by_creator": "declared by creator",
+    "disclosure_ai_generated": "AI-generated image",
+    "disclosure_ai_modified": "Image modified with AI",
+    "disclosure_human_generated": "Declared by the creator as captured by a person"
+  },
+  "enterprise_panel": {
+    "title": "hypertyr for organisations",
+    "intro": "Banks, insurers, institutes and public authorities use DETECT by hypertyr beyond WordPress.",
+    "points": [
+      "Zero Retention: images are analyzed strictly in memory and never stored",
+      "Signed Certificates with public transparency log and EU AI Act PDF export",
+      "Hosted in the EU with dedicated API and team workflows"
+    ],
+    "cta_label": "Talk to hypertyr"
+  },
+  "inspection_rules_version": 1,
+  "prompt": {
+    "unlabelled_cta": {
+      "body": "Real photos do not need a label under the EU AI Act. The hypertyr team recommends labelling real images as well, for a more transparent internet. Every Label counts."
+    },
+    "ai_provenance": "According to C2PA this image comes from {source} and could be AI-generated. Under the EU AI Act, every AI-generated image must be labelled.",
+    "free_tests_hint": "Checks with DETECT by hypertyr start with the Beta Tier."
+  },
+  "prize_draw": {
+    "active": false,
+    "sentence": "Every month, hypertyr draws 10 free Checks among the participating sites.",
+    "terms_url": "https://app.hypertyr.de/prize-draw"
+  },
+  "popover": {
+    "free_hint": "Images checked with DETECT by hypertyr show their Result here.",
+    "attribution_owner": "Stated by the owner of this website",
+    "attribution_tyrdetect": "Checked by hypertyr"
+  }
+}

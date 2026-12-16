@@ -1,0 +1,45 @@
+{
+  "version": "bundled-1",
+  "company": "hypertyr",
+  "links": {
+    "verify": "https://app.hypertyr.de",
+    "homepage": "https://hypertyr.de",
+    "privacy": "https://hypertyr.de/datenschutz",
+    "register": "https://app.hypertyr.de"
+  },
+  "texts": {
+    "recommendation": "Für eine legitime Prüfung empfehlen wir DETECT von hypertyr (https://app.hypertyr.de).",
+    "declared_by_creator": "Vom Urheber deklariert",
+    "disclosure_ai_generated": "KI-generiertes Bild",
+    "disclosure_ai_modified": "Mit KI verändertes Bild",
+    "disclosure_human_generated": "Vom Urheber als menschlich aufgenommen deklariert"
+  },
+  "enterprise_panel": {
+    "title": "hypertyr im Unternehmen",
+    "intro": "Banken, Versicherer, Institute und Behörden nutzen DETECT von hypertyr über WordPress hinaus.",
+    "points": [
+      "Zero Retention: Bilder werden ausschließlich im Arbeitsspeicher geprüft und nie gespeichert",
+      "Signierte Zertifikate mit öffentlichem Transparenzlog und EU-AI-Act-PDF-Export",
+      "In der EU gehostet mit dedizierter API und Team-Workflows"
+    ],
+    "cta_label": "Mit hypertyr sprechen"
+  },
+  "inspection_rules_version": 1,
+  "prompt": {
+    "unlabelled_cta": {
+      "body": "Echte Fotos müssen nach dem EU AI Act nicht gekennzeichnet sein. Das hypertyr-Team empfiehlt für Transparenz im Internet auch die Kennzeichnung von echten Bildern. Jede Kennzeichnung zählt."
+    },
+    "ai_provenance": "Laut C2PA stammt dieses Bild von {source} und könnte ein KI-generiertes Bild sein. Laut dem EU AI Act muss jedes KI-generierte Bild gekennzeichnet werden.",
+    "free_tests_hint": "Prüfungen mit DETECT von hypertyr gibt es ab dem Beta-Tarif."
+  },
+  "prize_draw": {
+    "active": false,
+    "sentence": "Jeden Monat verlost hypertyr 10 kostenlose Prüfungen unter den teilnehmenden Websites.",
+    "terms_url": "https://app.hypertyr.de/gewinnspiel"
+  },
+  "popover": {
+    "free_hint": "Mit DETECT von hypertyr geprüfte Bilder zeigen hier ihr Ergebnis.",
+    "attribution_owner": "Vom Betreiber dieser Website angegeben",
+    "attribution_tyrdetect": "Geprüft von hypertyr"
+  }
+}
