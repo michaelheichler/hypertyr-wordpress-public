@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hypertyr/statement",
+	"category": "widgets",
+	"icon": "shield",
+	"attributes": {
+		"style": {
+			"type": "string",
+			"default": "card"
+		},
+		"show_counts": {
+			"type": "boolean",
+			"default": true
+		}
+	}
+}
