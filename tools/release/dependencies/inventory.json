@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "composer_file": "composer.json",
+  "lock_file": "composer.lock",
+  "reproduce_command": "python3 tools/release/public_dependency_checks.py --reproduce --work-dir /path/to/empty-composer-work-dir --source-dir plugin",
+  "dependencies": [
+    {
+      "name": "woocommerce/action-scheduler",
+      "version": "3.9.3",
+      "license": "GPL-3.0-or-later",
+      "source_reference": "c58cdbab17651303d406cd3b22cf9d75c71c986c",
+      "vendor_subdir": "vendor/woocommerce/action-scheduler",
+      "runtime_prefix": "lib/action-scheduler",
+      "upstream_file_count": 101,
+      "included_file_count": 99,
+      "excluded_upstream_files": [
+        {
+          "path": "README.md",
+          "sha256": "d3b41fee991752e3b9c8556d951945438ea3f98c2ffd3e9903fa6e06d9ced121",
+          "bytes": 2799,
+          "reason": "Upstream repository overview absent from the checked-in runtime tree. The upstream readme.txt stays bundled."
+        },
+        {
+          "path": "changelog.txt",
+          "sha256": "bf1ec56a68c319680fc9a7f82046598c8690e8ae176a1e5ca0ff2e3876e85eb7",
+          "bytes": 9546,
+          "reason": "Upstream standalone changelog absent from the checked-in runtime tree. Runtime PHP code stays unchanged."
+        }
+      ],
+      "files": {
+        "action-scheduler.php": {
+          "sha256": "dad4196bd9696616495533b336ccd11e47ec33fab9be932d8742ba009f1a6710",
+          "bytes": 3023
+        },
+        "classes/ActionScheduler_ActionClaim.php": {
+          "sha256": "c33c9804df1f08249a62031e19ed66a846550fd6c0ff6367134d135b99f59b0c",
+          "bytes": 652
+        },
+        "classes/ActionScheduler_ActionFactory.php": {
+          "sha256": "0a902560599a65b8347f374dcc1140e76235658ac23b02b7934e3870d9bd5d08",
+          "bytes": 16303
+        },
+        "classes/ActionScheduler_AdminView.php": {
+          "sha256": "adc9da6974cbbb39810232260cb287be72497912b98673d6594f5e9daff977c2",
+          "bytes": 10627
+        },
+        "classes/ActionScheduler_AsyncRequest_QueueRunner.php": {
+          "sha256": "46e221f26188171e360672278cc445f65a89f87b05b57226eda1a9b628060d2c",
+          "bytes": 2163
+        },
+        "classes/ActionScheduler_Compatibility.php": {
+          "sha256": "e346d50594a97b476d20ba3fab2ae0cba5349b564473f2052ff3a0a81dfef958",
+          "bytes": 3904
+        },
+        "classes/ActionScheduler_DataController.php": {
+          "sha256": "34a821b742a73cfe800cfe09b00268c47b256c0dfe6c1c8591a1952e8d2e6965",
+          "bytes": 5769
+        },
+        "classes/ActionScheduler_DateTime.php": {
+          "sha256": "0ab1e07fc02ee7efea32ed7f85004cb497cb011f33d695ebeb69b60af1ea33d7",
+          "bytes": 2060
+        },
+        "classes/ActionScheduler_Exception.php": {
+          "sha256": "8079e43db377a4307c2075bb7fddcc23bd1116d4aca285d8ac6d7773776fd7e8",
+          "bytes": 207
+        },
+        "classes/ActionScheduler_FatalErrorMonitor.php": {
+          "sha256": "32667a1ce14e3d1be74269ca147c98ac46cdba1a45a38e8b8d3282053f4bf129",
+          "bytes": 2565
+        },
+        "classes/ActionScheduler_InvalidActionException.php": {
+          "sha256": "341ebe87d7dcd0e2ec279ceba4abc0a2d558a8ef7c4b182e371853b5693c7f48",
+          "bytes": 1487
+        },
+        "classes/ActionScheduler_ListTable.php": {
+          "sha256": "c1d2953b2d58b8ec259fc57251b8c7a3e8cefb1e771c347bc9c06811da2a00a5",
+          "bytes": 21622
+        },
+        "classes/ActionScheduler_LogEntry.php": {
+          "sha256": "6493089bbd9b7c7ac7376b7744edd0dcbfa3744db22907e128051a3d6b99f14a",
+          "bytes": 1942
+        },
+        "classes/ActionScheduler_NullLogEntry.php": {
+          "sha256": "b01753c7946dd9393e5f43eda95278079feeca46d15334107b61aaa7eb5be29d",
+          "bytes": 330
+        },
+        "classes/ActionScheduler_OptionLock.php": {
+          "sha256": "2427b13f55dd36cb233d484d516bccf6ac86d27162d5fea46ea3c6124fcc8c92",
+          "bytes": 4076
+        },
+        "classes/ActionScheduler_QueueCleaner.php": {
+          "sha256": "ce515ff831921caccf231678929527b1736d91b2e9d98497b42e712e81c51415",
+          "bytes": 8071
+        },
+        "classes/ActionScheduler_QueueRunner.php": {
+          "sha256": "dc4601923266c1d2c28404b292ed208c8a5913044daeaa1fb0eeaa5c92693309",
+          "bytes": 9720
+        },
+        "classes/ActionScheduler_RecurringActionScheduler.php": {
+          "sha256": "7df2074a6e53b6242c89383715bb1624630e3128cb3d887b7fe180934ae243ef",
+          "bytes": 3123
+        },
+        "classes/ActionScheduler_SystemInformation.php": {
+          "sha256": "43d9a0010b1cc3d1b1ee37f0d07e4c4a71f871fa7984797ecf535de5f039d5d6",
+          "bytes": 2497
+        },
+        "classes/ActionScheduler_Versions.php": {
+          "sha256": "cd2834ebb2d3196c48f664ab2f7c8a22defbb103accdda0b64b666d8058706ef",
+          "bytes": 3690
+        },
+        "classes/ActionScheduler_WPCommentCleaner.php": {
+          "sha256": "0dfd25f1a9f76815da81e8bdc258dbad9bb99a4b572cc7b3812592c1a308e37d",
+          "bytes": 4529
+        },
+        "classes/ActionScheduler_wcSystemStatus.php": {
+          "sha256": "3e0a19efab42409d12ab3da4734795aef84b075da13c2fb4a30ba8f3cf76f783",
+          "bytes": 5279
+        },
+        "classes/WP_CLI/Action/Cancel_Command.php": {
+          "sha256": "2a77a6b9a4d88c0e1acdbcb73643b36b2eadf79f672121b18438011a7618e463",
+          "bytes": 3336
+        },
+        "classes/WP_CLI/Action/Create_Command.php": {
+          "sha256": "974d996ca42b1e1a41093b2096d7e9c08ec85f04fe3bb16458ae0737a0340366",
+          "bytes": 4458
+        },
+        "classes/WP_CLI/Action/Delete_Command.php": {
+          "sha256": "72835cfd1941a100dbc78e80357648ef4366d663115bcb72014032027a229929",
+          "bytes": 2661
+        },
+        "classes/WP_CLI/Action/Generate_Command.php": {
+          "sha256": "96366a2258e1fd6e528c6f2380418ebae8abc54e4163dc46d42612a3ff6a9f3e",
+          "bytes": 3551
+        },
+        "classes/WP_CLI/Action/Get_Command.php": {
+          "sha256": "e843a5ef18893d58c9a0ee33430496fa6adccaceb1c48b38c092c1bc3244a692",
+          "bytes": 2208
+        },
+        "classes/WP_CLI/Action/List_Command.php": {
+          "sha256": "792b2944111c0852aa6cb2916b2ad10f3b01d1f7135eccdd51dd4f2f8d3b7ab2",
+          "bytes": 3127
+        },
+        "classes/WP_CLI/Action/Next_Command.php": {
+          "sha256": "e868c51db3ea986d742e7a86c18b4d6eeddd088c448ed32984021555224f499f",
+          "bytes": 1859
+        },
+        "classes/WP_CLI/Action/Run_Command.php": {
+          "sha256": "f56a987e50dfcf437d489b3e80f4466c8409443a602ca40332ef2f9513801be1",
+          "bytes": 4721
+        },
+        "classes/WP_CLI/ActionScheduler_WPCLI_Clean_Command.php": {
+          "sha256": "6e26a5f1a0df720079659734a6f492bf00365e78e5b507878f99eacb541293d8",
+          "bytes": 3827
+        },
+        "classes/WP_CLI/ActionScheduler_WPCLI_QueueRunner.php": {
+          "sha256": "3eb59733449357061e1eb4ee3afdb8604c7b5b6a3b55fb293004f5b1a2638e5a",
+          "bytes": 6361
+        },
+        "classes/WP_CLI/ActionScheduler_WPCLI_Scheduler_command.php": {
+          "sha256": "f21a7b169eb52e7ea6f3dae6f474d515942cb002acea0fd6772093340f04c015",
+          "bytes": 6855
+        },
+        "classes/WP_CLI/Action_Command.php": {
+          "sha256": "c770699e8214b643ee23538ee6992df02d31048a2d02940910dfcffffb22e3fc",
+          "bytes": 8340
+        },
+        "classes/WP_CLI/Migration_Command.php": {
+          "sha256": "1044d684a7c24e7dd4ff0e894d34666efcc89fd8cda304d55b03ae1111fb9d9f",
+          "bytes": 5048
+        },
+        "classes/WP_CLI/ProgressBar.php": {
+          "sha256": "a3722c2c5986b64ca4c87a89cd75ebeb3cfaee23d9806e874749799325e9a20c",
+          "bytes": 2766
+        },
+        "classes/WP_CLI/System_Command.php": {
+          "sha256": "0a20d3bbaf9af39ac115c4681cc36d05acc629f4b08988d6b18e69d2f415b81e",
+          "bytes": 7237
+        },
+        "classes/abstracts/ActionScheduler.php": {
+          "sha256": "92194c096d1d0fd8f2e6b3e6ea821e5e3f0402662e253136d7bc0c1d2bfcc9ed",
+          "bytes": 11405
+        },
+        "classes/abstracts/ActionScheduler_Abstract_ListTable.php": {
+          "sha256": "3b9d3922b620f85a6009e9a5bd0c2ea5a7044f3ad033d0e22d0b0617c311b5c1",
+          "bytes": 25135
+        },
+        "classes/abstracts/ActionScheduler_Abstract_QueueRunner.php": {
+          "sha256": "17f85963378e78bd24022ed402233859135eeaa3d022873a4cb61d5272c65c8a",
+          "bytes": 13770
+        },
+        "classes/abstracts/ActionScheduler_Abstract_RecurringSchedule.php": {
+          "sha256": "7f7ad9e61119713f8b7f20829db5c93529c8956189d03945bfd607245507ec0a",
+          "bytes": 3302
+        },
+        "classes/abstracts/ActionScheduler_Abstract_Schedule.php": {
+          "sha256": "0e1cf04613ab0f206733ddf7ec365bd5a5cdc8b03cf657c8528b35a8ccc63ac2",
+          "bytes": 1895
+        },
+        "classes/abstracts/ActionScheduler_Abstract_Schema.php": {
+          "sha256": "53a9c7b2b9f7f7c3f7672ba6206c9627328a7f9f508fbbd5cf663f3f13458928",
+          "bytes": 4899
+        },
+        "classes/abstracts/ActionScheduler_Lock.php": {
+          "sha256": "8e014271c047839600737675354a82184489426477f6eb1040e92ab0aeaad185",
+          "bytes": 1823
+        },
+        "classes/abstracts/ActionScheduler_Logger.php": {
+          "sha256": "aae6242942ab73d6f4ca83c974313f492b71e3b6260ef2651e12e21f27aeec05",
+          "bytes": 8021
+        },
+        "classes/abstracts/ActionScheduler_Store.php": {
+          "sha256": "f0dfeec2c62cb3ab097e75ca26485dae9e414cb08976c8d88886b737570b853f",
+          "bytes": 14393
+        },
+        "classes/abstracts/ActionScheduler_TimezoneHelper.php": {
+          "sha256": "0e92fd984c67fd2e1df2d77c194a4963f599ff009bf107968a2f96f169c80d1f",
+          "bytes": 4877
+        },
+        "classes/abstracts/ActionScheduler_WPCLI_Command.php": {
+          "sha256": "cec3000cdcef00167f2ca83c191f87d8f3a807592655d215e76637744ba42c6c",
+          "bytes": 2107
+        },
+        "classes/actions/ActionScheduler_Action.php": {
+          "sha256": "cc75be8d489f61cb9809f8bd19225bd28492e878ce68f5be8cb0d0165c6b87a2",
+          "bytes": 3912
+        },
+        "classes/actions/ActionScheduler_CanceledAction.php": {
+          "sha256": "ff1d3a80472ccc947f5a8a51d2b3665025218ed81520a4c7c516306a5c8619bb",
+          "bytes": 883
+        },
+        "classes/actions/ActionScheduler_FinishedAction.php": {
+          "sha256": "d7b9ce54350082bd335224500d995ec9a572dda66b631bc8e7132b36c48f01a8",
+          "bytes": 296
+        },
+        "classes/actions/ActionScheduler_NullAction.php": {
+          "sha256": "cff8f47a40c7c4f746324a9256298acf06a4ca4c15bfb676fe62272ef7f54176",
+          "bytes": 601
+        },
+        "classes/data-stores/ActionScheduler_DBLogger.php": {
+          "sha256": "f21ae1a15e6bfdb18c0ef3835c2560281334c606ebee85b05d661f550fef7697",
+          "bytes": 4496
+        },
+        "classes/data-stores/ActionScheduler_DBStore.php": {
+          "sha256": "a807ba9b85dcce734db80f5771f34852b2ffb0895c1ad1cd655672be967b254b",
+          "bytes": 41169
+        },
+        "classes/data-stores/ActionScheduler_HybridStore.php": {
+          "sha256": "ee5d9e25c6cbbad1031423432d3bb380345baa13a1b7ea661edc5e35330827e9",
+          "bytes": 12678
+        },
+        "classes/data-stores/ActionScheduler_wpCommentLogger.php": {
+          "sha256": "9ee8d571a25a410e24a64f64e088f5f067bf72524e3a82419d7b94b58922e14b",
+          "bytes": 7707
+        },
+        "classes/data-stores/ActionScheduler_wpPostStore.php": {
+          "sha256": "3de1fe94fb56910fcddea3eb2509be2a9b0c3f3e26147d3a66f429e525b36d86",
+          "bytes": 36619
+        },
+        "classes/data-stores/ActionScheduler_wpPostStore_PostStatusRegistrar.php": {
+          "sha256": "87caf3ade30d8bb84a349d423975af152b8d08a1f2f6c1d2baa47d0229ae22ff",
+          "bytes": 1858
+        },
+        "classes/data-stores/ActionScheduler_wpPostStore_PostTypeRegistrar.php": {
+          "sha256": "670ce13c4cf1bb0f4b5261b447fa956cb9b8e33025ba6ce7a34680a7202ac8af",
+          "bytes": 1993
+        },
+        "classes/data-stores/ActionScheduler_wpPostStore_TaxonomyRegistrar.php": {
+          "sha256": "81a020807f7124e1694c0e1545e7f2796d20c06da91b08db41047251a0d9b43d",
+          "bytes": 762
+        },
+        "classes/migration/ActionMigrator.php": {
+          "sha256": "ad18750bfc3f75595aa8c5e08d5eadc7641f382c42b1e40228318af9504db0b3",
+          "bytes": 4267
+        },
+        "classes/migration/ActionScheduler_DBStoreMigrator.php": {
+          "sha256": "3f802a037e3c03891b913f4ff7f1ad0248f8b0b4c1af42c972cc3d70643fad88",
+          "bytes": 1835
+        },
+        "classes/migration/BatchFetcher.php": {
+          "sha256": "07a37125c4a4a4fb63693e5a55c704b057f8d85a62372aefe8b4cf006aed844a",
+          "bytes": 1768
+        },
+        "classes/migration/Config.php": {
+          "sha256": "bcbb6360472258485d499b6ca6852bbaedd1f35891a7b9783bc2dfd371e4565a",
+          "bytes": 4206
+        },
+        "classes/migration/Controller.php": {
+          "sha256": "e5d2a078b39f173badb1de711f80900d56cfd5ef0feeadfd922bbe7ea3b20c56",
+          "bytes": 6524
+        },
+        "classes/migration/DryRun_ActionMigrator.php": {
+          "sha256": "4120a18be9ee293d5468e2427be855b797ca6837366966ce573c8baf65a08a96",
+          "bytes": 554
+        },
+        "classes/migration/DryRun_LogMigrator.php": {
+          "sha256": "884dec5975f9bfcff2d232d96bcd1a4fdae5b5da5473197ab6dfba3cc75ad02a",
+          "bytes": 459
+        },
+        "classes/migration/LogMigrator.php": {
+          "sha256": "b5bbacc7525fb85358d1d93a788d2470cfb8ab71a80aac2ff555c9d57193984b",
+          "bytes": 1313
+        },
+        "classes/migration/Runner.php": {
+          "sha256": "702c03fdc2dd6230d537fe6b25f77d5d69d9d7e76e6b1a13c667af805ca5d99c",
+          "bytes": 4220
+        },
+        "classes/migration/Scheduler.php": {
+          "sha256": "3b7af0dd1d18edc7278a0b74bfd5c06a3230690956d8785fd0286bc4fcf3ebec",
+          "bytes": 3112
+        },
+        "classes/schedules/ActionScheduler_CanceledSchedule.php": {
+          "sha256": "2cc00b0a0d9e57d542c855a4a00036e97cdeffde739d628174c782f2cce40c03",
+          "bytes": 1647
+        },
+        "classes/schedules/ActionScheduler_CronSchedule.php": {
+          "sha256": "163c8dc14142169a5a7b615cee600adabbcd856b8a9cbf60b6f6c6edc84839ba",
+          "bytes": 3831
+        },
+        "classes/schedules/ActionScheduler_IntervalSchedule.php": {
+          "sha256": "d72c2d367316d1d074401b2ce8f68bb14f499856ac5c8923e3b891521a2bfb1a",
+          "bytes": 2633
+        },
+        "classes/schedules/ActionScheduler_NullSchedule.php": {
+          "sha256": "8c930566cbb3cfbe94d52e2ab13eb30528dc32822253d3d73260faffa92e24ab",
+          "bytes": 709
+        },
+        "classes/schedules/ActionScheduler_Schedule.php": {
+          "sha256": "188e3d87fb0d1e7517987d7045e61cb8fbe42f915f50f90b5748eb21200d3b6a",
+          "bytes": 456
+        },
+        "classes/schedules/ActionScheduler_SimpleSchedule.php": {
+          "sha256": "ad9b4ecfc89c806c04ea1061ddc941688e17c793a6281abc123c5bdd3dc34fab",
+          "bytes": 2367
+        },
+        "classes/schema/ActionScheduler_LoggerSchema.php": {
+          "sha256": "12311d4a842b3ecb7602fcae7ea957d03b83a1f9f1f8a1746bc7dab453f26890",
+          "bytes": 3002
+        },
+        "classes/schema/ActionScheduler_StoreSchema.php": {
+          "sha256": "c917c87ed0680f2a7881c56e7a60f8bd087dcd04497a597f388150735faf0c05",
+          "bytes": 5263
+        },
+        "deprecated/ActionScheduler_Abstract_QueueRunner_Deprecated.php": {
+          "sha256": "4aa940d81a4bc0f49f66444677e4df6c70d3dbc04eb6c75c354325583efb2844",
+          "bytes": 852
+        },
+        "deprecated/ActionScheduler_AdminView_Deprecated.php": {
+          "sha256": "d7a8a3987a3693bd234a455440df11e34fc9e85ca1053e842f2f2fb182d7196c",
+          "bytes": 5466
+        },
+        "deprecated/ActionScheduler_Schedule_Deprecated.php": {
+          "sha256": "1ec3d1587648f78680352c6e1736fc63cd5da403e0ddb1727d410a93b091b91f",
+          "bytes": 832
+        },
+        "deprecated/ActionScheduler_Store_Deprecated.php": {
+          "sha256": "f43d60cc708baa0ba3e7d42b6b48b92299430e9c96153b97a4f07fa3a81a122e",
+          "bytes": 1059
+        },
+        "deprecated/functions.php": {
+          "sha256": "1b0b1ea27f9ad8ade51a4e62721da530592b3a8d2b84a13df55d587ff1acfab3",
+          "bytes": 5273
+        },
+        "functions.php": {
+          "sha256": "c9476e3a70e9ad7278c7723e2520e4119e946fecc0a9c60a6b3554750da951f8",
+          "bytes": 19736
+        },
+        "lib/WP_Async_Request.php": {
+          "sha256": "131ee0a204db867523092d869cb45912625a07aae8f2de00ffee989ed66915c0",
+          "bytes": 3718
+        },
+        "lib/cron-expression/CronExpression.php": {
+          "sha256": "ae0d8948a7323e88374d46da2560f04f54fff9eaf3657c8dd03021965c16068e",
+          "bytes": 11615
+        },
+        "lib/cron-expression/CronExpression_AbstractField.php": {
+          "sha256": "fc8e0a506a483df269ab3ffed332c4338463ca48679197d7bd0c2f8da526525a",
+          "bytes": 2576
+        },
+        "lib/cron-expression/CronExpression_DayOfMonthField.php": {
+          "sha256": "cc68ba5f1552e9d098715303fead416dedb89cfec0584af2520776635630c064",
+          "bytes": 3596
+        },
+        "lib/cron-expression/CronExpression_DayOfWeekField.php": {
+          "sha256": "63597194330ea797a585606b6a6e11ad73e8b2c5322e9efeb1c79195ef915657",
+          "bytes": 3921
+        },
+        "lib/cron-expression/CronExpression_FieldFactory.php": {
+          "sha256": "5a348504857a95fa71e2576d5f6ffe8bd2093a0f14041ff361f7322e80a39b64",
+          "bytes": 1745
+        },
+        "lib/cron-expression/CronExpression_FieldInterface.php": {
+          "sha256": "686facd8bd27a6ec80fb87a79edb9dfd83b83e65d2d637d11adc013963388c85",
+          "bytes": 1138
+        },
+        "lib/cron-expression/CronExpression_HoursField.php": {
+          "sha256": "69aa52e16952dbe386b0ea47fbbec997dbe9141d6cfcc4cecefe8d8c1f9dbbd1",
+          "bytes": 1157
+        },
+        "lib/cron-expression/CronExpression_MinutesField.php": {
+          "sha256": "7b9995d59a2e6715ae14b4edf389067e5753316cb0c17edaefdc6a878d20b478",
+          "bytes": 761
+        },
+        "lib/cron-expression/CronExpression_MonthField.php": {
+          "sha256": "8bb02be1c8b72149ee23311233772ed79dc68d2de0389caaf2673355c6e3b69e",
+          "bytes": 1399
+        },
+        "lib/cron-expression/CronExpression_YearField.php": {
+          "sha256": "06e45c5cf1816eee664691db4cb2baf329fb6321a145affae5e7339e3ec2cac1",
+          "bytes": 937
+        },
+        "lib/cron-expression/LICENSE": {
+          "sha256": "a4c99827507a6b253c00d0be2a7663cff82a4f79dbfff629bc531177393ab9aa",
+          "bytes": 1098
+        },
+        "lib/cron-expression/README.md": {
+          "sha256": "158cc8626d9a434641c8702e7d863257ea7d1885f0ba7a65542e4da349c3fd06",
+          "bytes": 3263
+        },
+        "license.txt": {
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "bytes": 35149
+        },
+        "readme.txt": {
+          "sha256": "a812408926ae27f7ec08d642cf753bcaa392fae66aa13291133286717954d838",
+          "bytes": 12314
+        }
+      }
+    }
+  ]
+}

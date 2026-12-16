@@ -1,0 +1,20 @@
+{
+  "name": "hypertyr-wordpress",
+  "private": true,
+  "description": "Admin UI for the hypertyr WordPress plugin",
+  "author": "hypertyr",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build assets/js/settings.js assets/js/media.js assets/js/editor.js assets/js/wizard.js assets/js/pin.js assets/js/frontend.js --output-path=assets/dist",
+    "start": "wp-scripts start assets/js/settings.js assets/js/media.js assets/js/editor.js assets/js/wizard.js assets/js/pin.js assets/js/frontend.js --output-path=assets/dist",
+    "test:unit": "wp-scripts test-unit-js assets/js",
+    "test:mock": "wp-scripts test-unit-js --roots=../tools/mock-backend",
+    "lint:js": "wp-scripts lint-js assets/js",
+    "lint:css": "wp-scripts lint-style 'assets/js/**/*.scss'"
+  },
+  "devDependencies": {
+    "@noble/hashes": "1.8.0",
+    "@wordpress/scripts": "^30.0.0",
+    "typescript": "~5.9.3"
+  }
+}

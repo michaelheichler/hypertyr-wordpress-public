@@ -1,0 +1,1821 @@
+{
+  "schema_version": 1,
+  "artwork_profile": "hypertyr-originals",
+  "channel": "wordpress-org-public",
+  "plugin_slug": "hypertyr",
+  "source_root": "plugin",
+  "dependency_inventory": "tools/release/dependencies/inventory.json",
+  "max_zip_mb": 4.0,
+  "reproducibility": {
+    "zip_timestamp": [
+      2026,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "file_mode": "0644"
+  },
+  "public_source": {
+    "repository_url": "https://github.com/michaelheichler/hypertyr-wordpress-public",
+    "status": "cleared",
+    "build_command": "npm ci && npm run build",
+    "notice": "Public source repository publication is authorized for audited source and build tools. WordPress.org submission remains pending."
+  },
+  "rights_groups": {
+    "php-gpl": {
+      "license": "GPL-2.0-or-later",
+      "origin": "hypertyr",
+      "status": "cleared",
+      "notice": "WordPress plugin PHP, LICENSE.txt, translations, block metadata and fallback config."
+    },
+    "ui-gpl": {
+      "license": "GPL-2.0-or-later",
+      "origin": "hypertyr (built from assets/js and assets/frontend)",
+      "status": "cleared",
+      "notice": "GPL-2.0-or-later covers plugin code and stylesheets. The original HyperTYR artwork retains its own notices."
+    },
+    "action-scheduler-3.9.3": {
+      "license": "GPL-3.0-or-later",
+      "origin": "Automattic Action Scheduler 3.9.3",
+      "status": "cleared",
+      "notice": "Installed via pinned Composer dependencies with vendor/woocommerce/action-scheduler/license.txt."
+    },
+    "cron-expression": {
+      "license": "MIT",
+      "origin": "dragonmantank/cron-expression via Action Scheduler 3.9.3",
+      "status": "cleared",
+      "notice": "Installed via pinned Composer dependencies with vendor/woocommerce/action-scheduler/lib/cron-expression/LICENSE."
+    },
+    "fira-fonts": {
+      "license": "OFL-1.1",
+      "origin": "Mozilla and bBox Type Fira Sans and Fira Mono",
+      "status": "cleared",
+      "notice": "Bundled with assets/fonts/OFL.txt."
+    }
+  },
+  "build_inputs": {
+    "required_files": [
+      "assets/js/editor.js",
+      "assets/js/frontend.js",
+      "assets/js/media.js",
+      "assets/js/pin.js",
+      "assets/js/settings.js",
+      "assets/js/wizard.js",
+      "languages/js-map.json",
+      "package-lock.json",
+      "package.json",
+      "webpack.config.js"
+    ],
+    "readable_source_dirs": [
+      "assets/js"
+    ]
+  },
+  "excluded_paths": {
+    "private_protect_matcher": [
+      "src/Protect/CompleteImage.php",
+      "src/Protect/CrossSectionRoots.php",
+      "src/Protect/Dct.php",
+      "src/Protect/GdSampler.php",
+      "src/Protect/GridHasher.php",
+      "src/Protect/LinesMatcher.php",
+      "src/Protect/PayloadCodec.php",
+      "src/Protect/Pixels.php",
+      "src/Protect/Pyramid.php",
+      "src/Protect/RegionHasher.php",
+      "src/Protect/RegionMatcher.php",
+      "src/Protect/SpectralLines.php"
+    ],
+    "private_updater": [
+      "src/Update"
+    ],
+    "proprietary_assets": [
+      "LICENSE-PROPRIETARY",
+      "assets/brand",
+      "assets/labels/raster",
+      "assets/labels/svg",
+      "assets/preview",
+      "src/Brand/PrivateDisplayOriginals.php",
+      "src/Label/private-artwork.json"
+    ],
+    "unused_or_build_assets": [
+      "assets/fonts/fira-sans-400-latin.woff2",
+      "assets/fonts/fira-sans-900-latin.woff2",
+      "assets/labels/eu",
+      "assets/labels/qr-cell.json",
+      "languages/hypertyr-de_DE.po",
+      "languages/hypertyr.pot",
+      "languages/js-map.json"
+    ],
+    "development_and_unnecessary_dependencies": [
+      ".phpunit.result.cache",
+      "assets/dist/.craft-rules.yml",
+      "composer.json",
+      "composer.lock",
+      "node_modules",
+      "package-lock.json",
+      "package.json",
+      "phpcs.xml.dist",
+      "phpstan.neon.dist",
+      "phpunit-host.xml.dist",
+      "phpunit-unit.xml.dist",
+      "tests",
+      "vendor",
+      "webpack.config.js"
+    ],
+    "source_bundled_dependencies": [
+      "lib/action-scheduler"
+    ]
+  },
+  "runtime_files": [
+    {
+      "path": "LICENSE.txt",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "assets/blocks/statement/block.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "assets/dist/editor-rtl.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/editor.asset.php",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/editor.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/editor.js",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/fonts/fira-mono-500-latin.fb610021.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/dist/fonts/fira-sans-500-latin.09e6e96b.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/dist/fonts/fira-sans-600-latin.d2f5e5bf.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/dist/fonts/fira-sans-700-latin.f7df1b29.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/dist/frontend.asset.php",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/frontend.js",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/media-rtl.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/media.asset.php",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/media.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/media.js",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/pin-rtl.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/pin.asset.php",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/pin.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/pin.js",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/settings-rtl.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/settings.asset.php",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/settings.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/settings.js",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/wizard-rtl.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/wizard.asset.php",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/wizard.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/dist/wizard.js",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/fonts/OFL.txt",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/fonts/fira-mono-500-latin.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/fonts/fira-sans-500-latin.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/fonts/fira-sans-500.ttf",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/fonts/fira-sans-600-latin.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/fonts/fira-sans-600.ttf",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/fonts/fira-sans-700-latin.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/fonts/fira-sans-800-latin.woff2",
+      "rights_group": "fira-fonts"
+    },
+    {
+      "path": "assets/frontend/frontend-badge.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/frontend/frontend-popover-details.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/frontend/frontend-popover.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/frontend/frontend-statement.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/frontend/frontend-tokens.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "assets/frontend/frontend.css",
+      "rights_group": "ui-gpl"
+    },
+    {
+      "path": "config/fallback-de.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "config/fallback-en.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "hypertyr.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "languages/hypertyr-de_DE-4c27fc05bcf5e5320a9575e26204022e.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "languages/hypertyr-de_DE-6273661ce8da9d66c567861dd18f7397.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "languages/hypertyr-de_DE-7fb2ea1c5a94cbfe8a0f16d3765a506a.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "languages/hypertyr-de_DE-bc746ec826f2eb4c7a0105c09ed7f7d1.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "languages/hypertyr-de_DE-faffa5b34f9bbbad948f6dbf30d3062c.json",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "languages/hypertyr-de_DE.mo",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "readme.txt",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/Assets.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/Chips.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/ClientState.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/DisplayImage.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/LabelFilter.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/MediaLibrary.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/NetworkOverview.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/Overview.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/OverviewExport.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/PdfDownload.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/PhpSecurityNotice.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/SettingsPage.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/SiteHealth.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/SystemStatus.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/Welcome.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/WizardPin.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Admin/WizardScreen.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Analytics/Analytics.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Analytics/AnalyticsQueue.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Analytics/Consent.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Analytics/Environment.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Analytics/InstallId.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Analytics/InteractionEvents.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Analytics/Reporter.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Api/ApiError.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Api/Client.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Api/Multipart.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Api/Response.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Authorship/Authorship.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Authorship/Credit.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Authorship/CreditRender.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Authorship/ProtectionMode.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Authorship/Rights.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ActivationResult.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ArtworkDownload.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ArtworkSync.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ArtworkTrust.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/AssetContentValidator.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/AssetPathRules.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/AssetRecord.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/BrandStorageLifecycle.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/BrandVerificationException.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/BundleVerifier.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ConnectedBundleParts.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/DisplayArtwork.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/DisplayDigests.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/Ed25519Verifier.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/Keyring.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ManifestParser.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/OfflineImporter.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/OfflineLockupBundleFrame.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/PackLimits.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/PackVerifier.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/PaidArtwork.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/PngChunkInspector.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/PrivateFileOps.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ProductLockupAccessor.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ProductLockupFrame.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ProductLockupLimits.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ProductLockupParser.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ProductLockupPaths.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ProductLockupTrust.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ProductLockupVerifier.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/QrCellValidator.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/RasterImageValidator.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ReleaseLayout.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ReleasePointer.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ReleaseRepository.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ReleaseStager.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ReleaseVerifier.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ResolvedAsset.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/ResolvedProductLockups.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SiteAssetStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SiteBrandState.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SiteLock.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SiteSerialPolicy.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SiteStateStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SiteStorageOwner.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/StageWriter.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/StagingWriter.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/StateSnapshot.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/StoragePathPolicy.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SvgPathDataValidator.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/SvgValidator.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/TrustProfile.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/UserLabelFiles.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/VerifiedBundle.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/VerifiedManifest.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/VerifiedPack.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/VerifiedProductLockups.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/VersionPin.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/WordPressSiteLock.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Brand/WordPressStateStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/BulkChecks.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/Certificates.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/CertificationFailure.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/CheckIdentity.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/CheckService.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/CheckStatus.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/CheckSubmission.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/CheckVerdict.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/FileBinding.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/PolledResult.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/ResultTier.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Check/UnisonoPassport.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Cli/PurgeCommand.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Config/Config.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Config/ConfigStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/Account.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/Connection.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/ConnectionMethod.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/ConnectionState.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/ConnectionStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/OAuth.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/Quota.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Connection/SiteKey.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Events/EventQueue.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Frontend/BadgeSvg.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Frontend/Disclosure.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Frontend/TransparencyStatement.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/C2paReader.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/CaptureHint.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/CaptureMetadata.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/CborDecoder.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/ExifStrings.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/Inspection.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/InspectionService.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/MetadataBlocks.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/PhotoEditors.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/Provenance.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/SourceRules.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Inspection/UploadInspection.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/ArtworkSchedule.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/BulkJobRunner.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/CreditRenderJobs.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/JobPurge.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/Jobs.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/LinkRestart.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/QueuedLabelJob.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/RenderJob.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/RetryJobs.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/RetryWindow.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/StepFailures.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Jobs/StepRetry.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/AttachmentWrite.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/BadgeChooser.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/BadgePainter.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Burned.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/C2paContainer.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/C2paEmbedder.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/C2paJpegApp11.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/C2paManifestExtractor.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/C2paStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Canvas.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/ChosenLabels.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Compositor.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/CopyChanged.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/CreditLayout.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/CreditPainter.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/CreditPlacement.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/GdCanvas.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/ImageIo.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/ImagickCanvas.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/JpegSegment.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/JpegSegments.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/LabelError.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/LabelKind.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/LabelPublication.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/LabelRequest.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/LabelService.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/LabelState.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/LabelStatus.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Luminance.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Metadata.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/PanelSave.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Placement.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/PngChunk.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/PngChunks.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/PrivateArtwork.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/QrCell.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/QrMatrix.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/QrPill.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/RasterArtwork.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Rect.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/RenderArtwork.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/ResultLabels.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/SizeSigner.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/TextMetrics.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/VerifiedPillArtwork.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/VerifiedPills.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/WatermarkEmbedder.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/WatermarkResult.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/WatermarkStatus.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/WebpChunks.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/WithdrawalPublication.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/WithdrawnPills.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Label/Xmp.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Lifecycle.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Lifecycle/LocalPurge.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Lifecycle/LocalPurgePreview.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Lifecycle/UninstallRetention.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/AsideRepair.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/AttachmentState.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/CopyGuard.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/CopySigning.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/DownloadPlan.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/DownloadRendition.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/DownloadSigner.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/EmbeddingPosts.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/ImageFiles.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/IssuedCredentials.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/OriginalBackup.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/PaidDownloads.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/PendingCredentials.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/PublicFacts.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/RenderVersion.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Media/ResultName.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Plugin.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Privacy.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/AiProtection.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingCandidates.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingClient.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingError.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingIndexer.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingIndexPlanStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingOperationStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingResponses.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingAutoFingerprint.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingAutoGrantStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingAutoHooks.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingAutoTransfer.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingBudget.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingBudgetLedger.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingIndexGuard.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingBudgetStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingPlanStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingQuota.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingRoutes.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingRunner.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingService.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/PrivateCopies.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/ProtectedDownload.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/ProtectionClient.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/ProtectionService.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/TdmRep.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/AnalyticsController.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/AttachmentController.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/DeclarationProof.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/Errors.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/FactsController.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/SiteController.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/WizardController.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/Crypto.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/GermanTranslations.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/LocalFiles.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/MetaQuery.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/PlanSettings.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/PluginInfo.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/Settings.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/SiteZone.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/AttachmentLock.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/CheckOffer.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/UploaderPreference.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/WizardAccess.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/WizardChecks.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/WizardImage.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/WizardService.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Wizard/WizardSession.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "uninstall.php",
+      "rights_group": "php-gpl"
+    }
+  ],
+  "composer_dependencies": {
+    "files": [
+      {
+        "path": "vendor/woocommerce/action-scheduler/action-scheduler.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_ActionClaim.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_ActionFactory.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_AdminView.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_AsyncRequest_QueueRunner.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_Compatibility.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_DataController.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_DateTime.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_Exception.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_FatalErrorMonitor.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_InvalidActionException.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_ListTable.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_LogEntry.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_NullLogEntry.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_OptionLock.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_QueueCleaner.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_QueueRunner.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_RecurringActionScheduler.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_SystemInformation.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_Versions.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_wcSystemStatus.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Cancel_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Create_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Delete_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Generate_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Get_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/List_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Next_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Run_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_Clean_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_QueueRunner.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_Scheduler_command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Migration_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ProgressBar.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/System_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_ListTable.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_QueueRunner.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_RecurringSchedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schema.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Lock.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Logger.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Store.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_TimezoneHelper.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_WPCLI_Command.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_Action.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_CanceledAction.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_FinishedAction.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_NullAction.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_DBLogger.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_DBStore.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_HybridStore.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpCommentLogger.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_PostStatusRegistrar.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_PostTypeRegistrar.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_TaxonomyRegistrar.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/ActionMigrator.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/ActionScheduler_DBStoreMigrator.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/BatchFetcher.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/Config.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/Controller.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/DryRun_ActionMigrator.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/DryRun_LogMigrator.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/LogMigrator.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/Runner.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/migration/Scheduler.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_CanceledSchedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_CronSchedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_IntervalSchedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_NullSchedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_Schedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_SimpleSchedule.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schema/ActionScheduler_LoggerSchema.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/schema/ActionScheduler_StoreSchema.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_Abstract_QueueRunner_Deprecated.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_AdminView_Deprecated.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_Schedule_Deprecated.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_Store_Deprecated.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/deprecated/functions.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/functions.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/WP_Async_Request.php",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_AbstractField.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_DayOfMonthField.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_DayOfWeekField.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_FieldFactory.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_FieldInterface.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_HoursField.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_MinutesField.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_MonthField.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression_YearField.php",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/LICENSE",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/README.md",
+        "rights_group": "cron-expression"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/license.txt",
+        "rights_group": "action-scheduler-3.9.3"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/readme.txt",
+        "rights_group": "action-scheduler-3.9.3"
+      }
+    ]
+  }
+}
