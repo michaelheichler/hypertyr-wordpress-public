@@ -1,0 +1,126 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.hypertyr-matching {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	overflow-wrap: anywhere;
+
+	fieldset {
+		display: grid;
+		min-width: 0;
+		gap: 16px;
+		margin: 4px 0 0;
+		padding: 0;
+		border: 0;
+	}
+
+	legend {
+		padding: 0 0 12px;
+		font-weight: 600;
+	}
+
+	.hypertyr-matching-limit {
+		display: grid;
+		gap: 6px;
+	}
+
+	input[type="number"] {
+		width: 9em;
+		max-width: 100%;
+	}
+
+	.hypertyr-switch__label {
+		align-items: flex-start;
+		line-height: 22px;
+	}
+
+	.hypertyr-switch__text {
+		line-height: inherit;
+	}
+
+	.hypertyr-switch__help {
+		margin-inline-start: 52px;
+		line-height: 1.5;
+	}
+
+	.hypertyr-switch__input:disabled + .hypertyr-switch__label {
+		opacity: 1;
+
+		.hypertyr-switch__text {
+			color: var(--htyr-muted);
+		}
+	}
+
+	[role="alert"] {
+		padding: 10px 12px;
+		border-inline-start: 4px solid var(--htyr-destructive);
+		background: var(--htyr-sunken);
+		color: var(--htyr-ink);
+		line-height: 1.5;
+	}
+
+	[role="group"] [role="status"] {
+		display: grid;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	.hypertyr-savebar-wrap,
+	.hypertyr-savebar {
+		margin-top: 0;
+	}
+}
+
+.hypertyr-account-connect .hypertyr-service__hint {
+	color: var(--htyr-muted);
+}
+
+.hypertyr-account-connect,
+.hypertyr-matching {
+
+	.components-button {
+		justify-content: center;
+		height: auto;
+		min-height: 40px;
+		max-width: 100%;
+		padding: 6px 16px;
+		border-radius: 4px;
+		font-family: var(--htyr-heading);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		white-space: normal;
+		box-shadow: none;
+
+		&.is-primary {
+			background: var(--htyr-action);
+			color: var(--htyr-on-action);
+
+			&:hover:not(:disabled, [aria-disabled="true"]) {
+				background: var(--htyr-action-hover);
+			}
+		}
+
+		&.is-secondary {
+			border: 1px solid var(--htyr-line);
+			background: var(--htyr-surface);
+			color: var(--htyr-ink);
+
+			&:hover:not(:disabled, [aria-disabled="true"]) {
+				border-color: var(--htyr-ink);
+				box-shadow: none;
+			}
+		}
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			background: var(--htyr-sunken);
+			color: var(--htyr-muted);
+			opacity: 1;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--htyr-brand-deep);
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+	}
+}
