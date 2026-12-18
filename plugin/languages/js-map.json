@@ -53,6 +53,7 @@
   "assets/js/settings/SiteNotificationsCard.js": "assets/dist/settings.js",
   "assets/js/settings/connectionTriad.js": "assets/dist/settings.js",
   "assets/js/settings/StatusView.js": "assets/dist/settings.js",
+  "assets/js/settings/BugReportCard.js": "assets/dist/settings.js",
   "assets/js/settings/settingsGroups.js": "assets/dist/settings.js",
   "assets/js/settings/StatTiles.js": "assets/dist/settings.js",
   "assets/js/settings/SummaryCard.js": "assets/dist/settings.js",

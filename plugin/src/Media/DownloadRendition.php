@@ -267,7 +267,8 @@ final class DownloadRendition {
 			Authorship::credit( $id ),
 			$rights['ai_training_optout'],
 			$rights['copyright'],
-			$placement->is_checked()
+			$placement->is_checked(),
+			ResultName::checked_title( $placement )
 		);
 		$targets = self::staging_paths( PrivateCopies::target( $id, $attached ) );
 		$sources = self::sources( $original, $placement, $plan->qr, $credit, $compositor );

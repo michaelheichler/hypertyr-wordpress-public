@@ -539,14 +539,14 @@ const toneOf = ( data ) => {
 	return data.checked ? KIND_TONE[ data.kind ] ?? 'label' : 'label';
 };
 
-// Because the title must read the words on the badge without conflating leaning_synthetic with AI editing.
+// Because a checked Partly synthetic pill reads AI EDIT in Label words and its Result in Result words (owner ruling 2026-12-18).
 const pillWords = ( data, config, verdict ) => {
 	if ( data.checked && toneOf( data ) === 'leaning_synthetic' ) {
-		return (
+		const result =
 			config.titles?.leaning_synthetic ??
 			config.checked?.[ data.kind ] ??
-			config.results?.leaning_synthetic?.toUpperCase()
-		);
+			config.results?.leaning_synthetic?.toUpperCase();
+		return namesResult( data ) ? result : config.titles?.ai_edit ?? result;
 	}
 	if ( ! namesResult( data ) ) {
 		return config.titles[ VERIFIED_PILL_KIND[ verdict ] ?? data.kind ];

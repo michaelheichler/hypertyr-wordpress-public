@@ -22,7 +22,7 @@ final class CreditLayout {
 	private const MIN_CONTRAST = 3.0;
 
 	// Because the capsule lines up with the visible pill, never with the clear bleed.
-	public static function choose( Rect $image, Burned $pill, Credit $credit, Canvas $canvas, TextMetrics $metrics, ?Rect $visible = null ): CreditPlacement {
+	public static function choose( Rect $image, Burned $pill, Credit $credit, Canvas $canvas, TextMeasure $metrics, ?Rect $visible = null ): CreditPlacement {
 		$fit = self::fit( $image, $pill, $credit, $metrics, $visible );
 		if ( null === $fit ) {
 			return CreditPlacement::none();
@@ -33,14 +33,14 @@ final class CreditLayout {
 		return new CreditPlacement( $layout, $rect, $lines, $font_px, $tone, $ring, $height );
 	}
 
-	public static function fits( Rect $image, Burned $pill, Credit $credit, TextMetrics $metrics, ?Rect $visible = null ): bool {
+	public static function fits( Rect $image, Burned $pill, Credit $credit, TextMeasure $metrics, ?Rect $visible = null ): bool {
 		return null !== self::fit( $image, $pill, $credit, $metrics, $visible );
 	}
 
 	/**
 	 * @return array{0: string, 1: Rect, 2: list<string>, 3: int, 4: int}|null
 	 */
-	private static function fit( Rect $image, Burned $pill, Credit $credit, TextMetrics $metrics, ?Rect $visible ): ?array {
+	private static function fit( Rect $image, Burned $pill, Credit $credit, TextMeasure $metrics, ?Rect $visible ): ?array {
 		$box     = $pill->box;
 		$height  = $box->pill > 0 ? $box->pill : $box->height;
 		$font_px = (int) round( $height * self::FONT_SHARE );
@@ -68,7 +68,7 @@ final class CreditLayout {
 	 * @param non-empty-list<string> $lines
 	 * @return array<string, array{0: float, 1: int}>
 	 */
-	private static function sizes( int $height, int $font_px, array $lines, TextMetrics $metrics ): array {
+	private static function sizes( int $height, int $font_px, array $lines, TextMeasure $metrics ): array {
 		$gap     = self::item_gap( $font_px );
 		$frame   = ( self::PAD_START + self::PAD_END ) * $height;
 		$company = $metrics->width( $lines[0], $font_px, 600 );

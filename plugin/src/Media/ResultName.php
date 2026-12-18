@@ -10,15 +10,18 @@ use Hypertyr\Label\Placement;
 
 final class ResultName {
 
+	// Because a checked Partly synthetic pill in Label words reads AI EDIT, while AI MODIFIED names only the declared Label (owner ruling 2026-12-18).
+	public const AI_EDIT = 'AI EDIT';
+
 	/**
 	 * @return array<string, string>
 	 */
 	public static function all(): array {
 		return array(
 			ResultTier::Synthetic->value        => __( 'Synthetic', 'hypertyr' ),
-			ResultTier::LeaningSynthetic->value => __( 'Leaning synthetic', 'hypertyr' ),
+			ResultTier::LeaningSynthetic->value => __( 'Partly synthetic', 'hypertyr' ),
 			ResultTier::Diffuse->value          => __( 'Diffuse', 'hypertyr' ),
-			ResultTier::LeaningAuthentic->value => __( 'Leaning authentic', 'hypertyr' ),
+			ResultTier::LeaningAuthentic->value => __( 'Likely authentic', 'hypertyr' ),
 			ResultTier::Authentic->value        => __( 'Authentic', 'hypertyr' ),
 		);
 	}
@@ -48,6 +51,13 @@ final class ResultName {
 			return mb_strtoupper( self::all()[ $placement->verified_pill->value ] );
 		}
 		return self::checked_words()[ $placement->kind->value ];
+	}
+
+	public static function checked_title( Placement $placement ): string {
+		if ( $placement->detect && LabelKind::AiModified === $placement->kind ) {
+			return $placement->reads_label_words() ? self::AI_EDIT : self::checked_words()[ $placement->kind->value ];
+		}
+		return self::on_pill( $placement );
 	}
 
 	/**

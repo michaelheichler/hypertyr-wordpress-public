@@ -72,6 +72,12 @@ A public Certificate can expose the declared information to visitors. Withdrawal
 
 Usage reporting requires a separate choice. Local labels do not require analytics. Review the privacy settings before you enable reporting.
 
+= Error reports =
+
+The plugin keeps a local log of failed hypertyr requests and plugin errors, with at most 50 entries for at most 7 days. Each entry names the failing side, the error type, the operation, the minute, the HTTP status, the duration and a random reference. Plugin errors add the PHP class name and the plugin file and line. The log holds no site address, site name, account, key, IP address, user data, file name, image, URL or error message.
+
+A connected site sends the log to [hypertyr](https://app.hypertyr.de/) after a successful request or once a day, without site details. Connecting the site agrees to these reports. A site without a connection sends nothing on its own. Its administrator can send the log with an optional description through the problem report on the System status page after giving consent. Disconnecting or uninstalling deletes the log.
+
 == Installation ==
 
 1. Install the plugin in WordPress and activate it.
@@ -111,8 +117,4 @@ The repository `README.md` explains how to update translation catalogs and verif
 * Added plan controls for certification, download protection, MARK and AI training preferences.
 * Replaced the bundled matcher with optional remote matching using encrypted fingerprints, cost previews and explicit upload consent.
 * Updated the plugin license to GPL-2.0-or-later, removed the external self-updater and preserved local Labels and settings across uninstall.
-* Updated WordPress compatibility to 6.8 through 7.2 on PHP 8.1 or later, improved keyboard and contrast accessibility, and switched opt-in usage statistics to aggregated reporting.
-
-= 1.0.0-beta.11 =
-* Updated the settings for PROTECT and CERT and improved the layout on narrow screens.
-* Added controls to disconnect a site and remove Labels.
+* Updated WordPress compatibility to 6.8 through 7.2 on PHP 8.3 or later, improved keyboard and contrast accessibility, and switched opt-in usage statistics to aggregated reporting.

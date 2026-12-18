@@ -382,6 +382,10 @@
       "rights_group": "php-gpl"
     },
     {
+      "path": "src/Admin/PhpFloorStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
       "path": "src/Admin/SettingsPage.php",
       "rights_group": "php-gpl"
     },
@@ -802,6 +806,42 @@
       "rights_group": "php-gpl"
     },
     {
+      "path": "src/ErrorReports/ConsentResult.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/ErrorLog.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/ErrorReport.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/ExceptionName.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/ExpectedAnswer.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/FailureRecord.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/FailureWatch.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/HttpFailure.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/ErrorReports/PhpFailure.php",
+      "rights_group": "php-gpl"
+    },
+    {
       "path": "src/Events/EventQueue.php",
       "rights_group": "php-gpl"
     },
@@ -1090,6 +1130,10 @@
       "rights_group": "php-gpl"
     },
     {
+      "path": "src/Label/TextMeasure.php",
+      "rights_group": "php-gpl"
+    },
+    {
       "path": "src/Label/VerifiedPillArtwork.php",
       "rights_group": "php-gpl"
     },
@@ -1327,6 +1371,10 @@
     },
     {
       "path": "src/Rest/AttachmentController.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Rest/BugReportController.php",
       "rights_group": "php-gpl"
     },
     {

@@ -10,8 +10,8 @@
   "texts": {
     "recommendation": "Für eine legitime Prüfung empfehlen wir DETECT von hypertyr (https://app.hypertyr.de).",
     "declared_by_creator": "Vom Urheber deklariert",
-    "disclosure_ai_generated": "KI-generiertes Bild",
-    "disclosure_ai_modified": "Mit KI verändertes Bild",
+    "disclosure_ai_generated": "Vom Urheber als KI-generiert deklariert",
+    "disclosure_ai_modified": "Vom Urheber als mit KI verändert deklariert",
     "disclosure_human_generated": "Vom Urheber als menschlich aufgenommen deklariert"
   },
   "enterprise_panel": {

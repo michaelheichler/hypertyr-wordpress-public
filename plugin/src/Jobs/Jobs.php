@@ -11,6 +11,7 @@ use Hypertyr\Brand\ArtworkSync;
 use Hypertyr\Brand\TrustProfile;
 use Hypertyr\Config\Config;
 use Hypertyr\Connection\Connection;
+use Hypertyr\ErrorReports\ErrorReport;
 use Hypertyr\Events\EventQueue;
 use Hypertyr\Inspection\UploadInspection;
 use Hypertyr\Label\LabelKind;
@@ -40,6 +41,7 @@ final class Jobs {
 	public const HEARTBEAT         = 'hypertyr_analytics_heartbeat';
 	public const CREDIT_RENDER     = 'hypertyr_credit_render';
 	public const INDEX_HASHES      = 'hypertyr_index_hashes';
+	public const SEND_ERRORS       = 'hypertyr_send_error_report';
 	public const BULK_TEST_SPACING = 6;
 	public const ANALYTICS_DELAY   = 300;
 
@@ -72,6 +74,7 @@ final class Jobs {
 		add_action( self::WIZARD_CHECK, array( WizardChecks::class, 'run' ) );
 		add_action( self::FLUSH_ANALYTICS, array( self::class, 'run_flush_analytics' ), 10, 0 );
 		add_action( self::HEARTBEAT, array( self::class, 'run_heartbeat' ) );
+		add_action( self::SEND_ERRORS, array( self::class, 'run_send_errors' ), 10, 0 );
 		add_action( 'add_attachment', array( self::class, 'queue_inspect_upload' ) );
 		add_action( 'init', array( self::class, 'schedule_heartbeat' ) );
 	}
@@ -92,9 +95,14 @@ final class Jobs {
 		Reporter::flush();
 	}
 
+	public static function run_send_errors(): void {
+		ErrorReport::send_automatic();
+	}
+
 	public static function run_heartbeat(): void {
 		Analytics::record( 'heartbeat' );
 		Reporter::flush();
+		ErrorReport::send_automatic();
 	}
 
 	public static function queue_index_hashes( int $attachment_id ): bool {

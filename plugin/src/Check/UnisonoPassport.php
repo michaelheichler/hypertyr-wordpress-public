@@ -12,16 +12,6 @@ namespace Hypertyr\Check;
  */
 final class UnisonoPassport {
 
-	private const JOURNEY_CODES = array(
-		'c2pa_ai_declared',
-		'c2pa_authentic_declared',
-		'c2pa_present',
-		'camera_native_exif',
-		'editor_export',
-		'compressed_or_resized',
-		'neutral_absent',
-	);
-
 	private const COMPASS_KINDS = array(
 		'aligned_authentic',
 		'aligned_synthetic',
@@ -61,32 +51,24 @@ final class UnisonoPassport {
 
 	private const JOURNEY_COPY = array(
 		'c2pa_ai_declared'        => array(
-			'de' => 'C2PA-Herkunftsnachweis vorhanden: als mit KI erstellt oder bearbeitet deklariert.',
-			'en' => 'C2PA provenance present: declared as AI-generated or AI-edited.',
-		),
-		'c2pa_authentic_declared' => array(
-			'de' => 'C2PA-Herkunftsnachweis vorhanden: Aufnahme- oder Bearbeitungshistorie eingebettet.',
-			'en' => 'C2PA provenance present: capture or editing history embedded.',
-		),
-		'c2pa_present'            => array(
-			'de' => 'C2PA-Herkunftsnachweis in der Originaldatei vorhanden.',
-			'en' => 'C2PA provenance present in the original file.',
+			'de' => 'Laut Datei hat KI das Bild erstellt oder bearbeitet.',
+			'en' => 'The file says AI created or edited this image.',
 		),
 		'camera_native_exif'      => array(
-			'de' => 'Originale EXIF-Kameradaten erhalten.',
-			'en' => 'Original camera EXIF metadata preserved.',
+			'de' => 'Die Datei enthält Angaben der Kamera.',
+			'en' => 'The file includes details from the camera.',
 		),
 		'editor_export'           => array(
-			'de' => 'Aus einer Bildbearbeitungssoftware exportiert.',
-			'en' => 'Exported from image editing software.',
+			'de' => 'Ein Bildbearbeitungsprogramm hat die Datei neu gespeichert.',
+			'en' => 'An editing app saved the image again.',
 		),
 		'compressed_or_resized'   => array(
-			'de' => 'Vor dem Upload komprimiert oder skaliert.',
-			'en' => 'Compressed or downscaled before upload.',
+			'de' => 'In dieser Datei sind feine Details schwer zu erkennen.',
+			'en' => 'Fine details are hard to see in this file.',
 		),
 		'neutral_absent'          => array(
-			'de' => 'Standard-Webdatei ohne erhaltene Metadaten.',
-			'en' => 'Standard web file without preserved metadata.',
+			'de' => 'Aus der Datei geht die Herkunft des Bildes nicht hervor.',
+			'en' => 'The file does not show where the image came from.',
 		),
 	);
 
@@ -96,7 +78,7 @@ final class UnisonoPassport {
 			return null;
 		}
 		$code = is_string( $raw['code'] ?? null ) ? $raw['code'] : '';
-		if ( ! in_array( $code, self::JOURNEY_CODES, true ) ) {
+		if ( ! isset( self::JOURNEY_COPY[ $code ] ) ) {
 			return null;
 		}
 		$text_de = self::text( $raw['text_de'] ?? null );
@@ -105,17 +87,10 @@ final class UnisonoPassport {
 			return null;
 		}
 		$actor = self::text( $raw['declared_actor'] ?? null, 64 );
-		if ( in_array( $code, array( 'c2pa_ai_declared', 'c2pa_authentic_declared', 'c2pa_present' ), true ) && null !== $actor ) {
-			$text_de = sprintf( 'C2PA-Herkunftsnachweis vorhanden: %s.', $actor );
-			$text_en = sprintf( 'C2PA provenance present: %s.', $actor );
-		} else {
-			$text_de = self::JOURNEY_COPY[ $code ]['de'];
-			$text_en = self::JOURNEY_COPY[ $code ]['en'];
-		}
 		return array(
 			'code'           => $code,
-			'text_de'        => $text_de,
-			'text_en'        => $text_en,
+			'text_de'        => $text_de ?? self::JOURNEY_COPY[ $code ]['de'],
+			'text_en'        => $text_en ?? self::JOURNEY_COPY[ $code ]['en'],
 			'declared_actor' => $actor,
 		);
 	}

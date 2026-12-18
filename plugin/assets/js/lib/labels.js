@@ -107,11 +107,15 @@ const CHECKED_TIER = {
 	ai_generated: 'synthetic',
 };
 
-// Because statistical leaning_synthetic must not be misread as factual AI editing.
-export const checkedTitle = ( kind, wording = siteWording() ) =>
-	wording === RESULT_WORDS || kind === 'ai_modified'
-		? tierName( CHECKED_TIER[ kind ] )?.toUpperCase()
-		: kindOf( kind )?.title;
+// Because a checked Partly synthetic pill in Label words reads AI EDIT, while AI MODIFIED names only the declared Label (owner ruling 2026-12-18).
+export const AI_EDIT = 'AI EDIT';
+
+export const checkedTitle = ( kind, wording = siteWording() ) => {
+	if ( wording === RESULT_WORDS ) {
+		return tierName( CHECKED_TIER[ kind ] )?.toUpperCase();
+	}
+	return kind === 'ai_modified' ? AI_EDIT : kindOf( kind )?.title;
+};
 
 export const VERIFIED_PILL = 'verified_badge';
 
@@ -208,10 +212,10 @@ export const officialCard = ( result ) => {
 export const tierName = ( tier ) =>
 	( {
 		synthetic: __( 'Synthetic', 'hypertyr' ),
-		leaning_synthetic: __( 'Leaning synthetic', 'hypertyr' ),
+		leaning_synthetic: __( 'Partly synthetic', 'hypertyr' ),
 		diffuse: __( 'Diffuse', 'hypertyr' ),
 		inconclusive: __( 'Diffuse', 'hypertyr' ),
-		leaning_authentic: __( 'Leaning authentic', 'hypertyr' ),
+		leaning_authentic: __( 'Likely authentic', 'hypertyr' ),
 		authentic: __( 'Authentic', 'hypertyr' ),
 	} )[ tier ] ?? __( 'Diffuse', 'hypertyr' );
 

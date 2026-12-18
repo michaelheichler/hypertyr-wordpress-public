@@ -19,6 +19,7 @@ use Hypertyr\Admin\WizardScreen;
 use Hypertyr\Config\Config;
 use Hypertyr\Connection\Connection;
 use Hypertyr\Connection\OAuth;
+use Hypertyr\ErrorReports\FailureWatch;
 use Hypertyr\Frontend\Disclosure;
 use Hypertyr\Frontend\TransparencyStatement;
 use Hypertyr\Inspection\CaptureHint;
@@ -30,6 +31,7 @@ use Hypertyr\Protect\TdmRep;
 use Hypertyr\Label\SizeSigner;
 use Hypertyr\Label\VerifiedPills;
 use Hypertyr\Rest\AnalyticsController;
+use Hypertyr\Rest\BugReportController;
 use Hypertyr\Rest\DeclarationProof;
 use Hypertyr\Rest\FactsController;
 use Hypertyr\Rest\WizardController;
@@ -42,6 +44,7 @@ use Hypertyr\Wizard\WizardSession;
 final class Plugin {
 
 	public static function boot(): void {
+		FailureWatch::register();
 		GermanTranslations::register();
 		Lifecycle::maybe_upgrade();
 		Jobs::register();
@@ -73,6 +76,7 @@ final class Plugin {
 		WizardController::register();
 		FactsController::register();
 		AnalyticsController::register();
+		BugReportController::register();
 	}
 
 	private static function boot_admin(): void {

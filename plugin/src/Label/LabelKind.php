@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Hypertyr\Label;
 
 use Hypertyr\Check\CheckVerdict;
+use Hypertyr\Config\Config;
 
 enum LabelKind: string {
 
@@ -58,5 +59,14 @@ enum LabelKind: string {
 
 	public function disclosure_key(): string {
 		return 'disclosure_' . $this->value;
+	}
+
+	// Because a paid Result is an assessment by hypertyr, while a declared Label is the publisher's claim.
+	public function disclosure( bool $checked, string $title ): string {
+		if ( ! $checked ) {
+			return Config::text( $this->disclosure_key() );
+		}
+		/* translators:because word order varies, %s holds the words on the checked pill */
+		return sprintf( __( '%s, checked by hypertyr', 'hypertyr' ), $title );
 	}
 }

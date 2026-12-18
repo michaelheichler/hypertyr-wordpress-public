@@ -7,6 +7,7 @@ namespace Hypertyr\Jobs;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Brand\TrustProfile;
 use Hypertyr\Check\BulkChecks;
+use Hypertyr\ErrorReports\FailureWatch;
 use Hypertyr\Label\AttachmentWrite;
 use Hypertyr\Label\CopyChanged;
 use Hypertyr\Label\LabelError;
@@ -35,6 +36,7 @@ final class BulkJobRunner {
 				as_schedule_single_action( time() + 60, Jobs::LABEL, Jobs::label_args( $id, $job ), Jobs::GROUP );
 				return;
 			}
+			FailureWatch::step_failed( $error );
 			StepFailures::record_job( $id, array( 'label' => $job ), $error instanceof ApiError ? $error->user_message() : $error->getMessage() );
 		}
 	}
@@ -53,6 +55,7 @@ final class BulkJobRunner {
 				as_schedule_single_action( time() + 60, Jobs::REMOVE, array( $id, $version ), Jobs::GROUP );
 				return;
 			}
+			FailureWatch::step_failed( $error );
 			StepFailures::record_job( $id, array( 'remove' => array( 'version' => $version ) ), $error->getMessage() );
 		}
 	}
@@ -67,6 +70,7 @@ final class BulkJobRunner {
 				as_schedule_single_action( time() + 60, Jobs::TEST, array( $id ), Jobs::GROUP );
 				return;
 			}
+			FailureWatch::step_failed( $error );
 			StepFailures::record( $id, 'test', $error instanceof LabelError ? $error->getMessage() : __( 'The image changed before the Check could start.', 'hypertyr' ) );
 		} catch ( ApiError $error ) {
 			if ( $error->is_transient() && StepFailures::can_retry( Jobs::TEST, $id ) ) {

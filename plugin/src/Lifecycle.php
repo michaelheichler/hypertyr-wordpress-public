@@ -104,7 +104,7 @@ final class Lifecycle {
 			|| array() !== Rights::labelled_ids();
 	}
 
-	// Because beta.11 forced unentitled PROTECT off and defaulted signing on.
+	// Because the earlier beta forced unentitled PROTECT off and defaulted signing on.
 	/**
 	 * @param array<mixed> $settings
 	 * @return array<mixed>

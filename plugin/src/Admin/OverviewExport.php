@@ -13,6 +13,8 @@ final class OverviewExport {
 	public const ACTION   = 'hypertyr_disclosure_csv';
 	public const BATCH    = 500;
 	public const MAX_ROWS = 5000;
+	// CSV_ESCAPE keeps the backslash because PHP 8.4 logs a deprecation when callers omit it.
+	private const CSV_ESCAPE = '\\';
 
 	public static function register(): void {
 		add_action( 'admin_post_' . self::ACTION, array( self::class, 'download' ) );
@@ -48,7 +50,7 @@ final class OverviewExport {
 		if ( false === $handle ) {
 			return '';
 		}
-		fputcsv(
+		self::write_row(
 			$handle,
 			array(
 				'attachment_id',
@@ -72,7 +74,7 @@ final class OverviewExport {
 				break;
 			}
 			foreach ( $ids as $id ) {
-				fputcsv( $handle, self::row( $id ) );
+				self::write_row( $handle, self::row( $id ) );
 				++$written;
 			}
 			if ( count( $ids ) < self::BATCH ) {
@@ -84,6 +86,14 @@ final class OverviewExport {
 		rewind( $handle );
 		// Because Excel reads a CSV as UTF-8 only when it starts with a BOM.
 		return "\xEF\xBB\xBF" . (string) stream_get_contents( $handle );
+	}
+
+	/**
+	 * @param resource     $handle
+	 * @param list<string> $row
+	 */
+	private static function write_row( $handle, array $row ): void {
+		fputcsv( $handle, $row, ',', '"', self::CSV_ESCAPE );
 	}
 
 	/**

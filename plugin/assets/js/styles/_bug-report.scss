@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+.hypertyr-bug-report {
+	margin-top: 24px;
+
+	.hypertyr-card__title {
+		margin: 0 0 16px;
+	}
+}
+
+.hypertyr-bug-report__form {
+	display: grid;
+	gap: 16px;
+	max-width: 640px;
+
+	.components-notice {
+		margin: 0;
+	}
+}
+
+.hypertyr-bug-report__result {
+	border-radius: 6px;
+
+	&:focus-visible {
+		outline: 2px solid var(--htyr-brand-deep);
+		outline-offset: 2px;
+	}
+
+	&:focus:not(:focus-visible) {
+		outline: none;
+	}
+}
+
+.hypertyr-bug-report__description textarea {
+	width: 100%;
+	border: 1px solid var(--htyr-line);
+	border-radius: 4px;
+	background: var(--htyr-surface);
+	color: var(--htyr-ink);
+	font-size: 13px;
+	line-height: 1.55;
+	resize: vertical;
+}
+
+.hypertyr-bug-report__description .components-base-control__label,
+.hypertyr-bug-report__consent .components-checkbox-control__label {
+	color: var(--htyr-ink);
+	font-size: 13px;
+}
+
+.hypertyr-bug-report__consent .components-checkbox-control__label {
+	max-width: 62ch;
+	line-height: 1.55;
+}

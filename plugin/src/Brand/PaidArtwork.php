@@ -6,14 +6,14 @@ namespace Hypertyr\Brand;
 
 final class PaidArtwork {
 
-	private const PACK_SHA256   = '0d24abadd0e82c1a53401bc678ebd0f0d23c3d70be02406b33437bf7307419bc';
-	private const ASSETS_SHA256 = '69c2c584ebdde756607875fb6009bfe208efa10416957ee37c2a6735b30d28be';
+	private const PACK_SHA256   = 'ea14abe80e94a9fe244aa270b0b27fc653a1505cec0f75d0d0ada7a8e50c4436';
+	private const ASSETS_SHA256 = 'ba38beaae0ed711122c57c3fd033e02bd51c42c3a6015df521099f0d1287646f';
 	private const LABEL         = '(?:human-generated|ai-generated|ai-modified)';
 	private const COLOR         = '(?:black|white)(?:-50)?';
 
 	public static function assert_manifest( VerifiedManifest $manifest ): void {
 		$json = $manifest->canonical_assets_json();
-		if ( 252 !== count( $manifest->assets() ) || 6020348 !== $manifest->pack_length || 47580 !== strlen( $json )
+		if ( 252 !== count( $manifest->assets() ) || 5894297 !== $manifest->pack_length || 47580 !== strlen( $json )
 			|| ! hash_equals( self::PACK_SHA256, $manifest->pack_sha256 )
 			|| ! hash_equals( self::ASSETS_SHA256, hash( 'sha256', $json ) ) ) {
 			throw new BrandVerificationException( 'incomplete_pack', 'The paid artwork does not match the approved files.' );

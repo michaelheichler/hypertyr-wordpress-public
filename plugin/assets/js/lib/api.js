@@ -11,6 +11,14 @@ export const fetchSystemStatus = () =>
 	apiFetch( { path: `${ BASE }/system-status` } );
 export const checkSystemStatus = () =>
 	apiFetch( { path: `${ BASE }/system-status/check`, method: 'POST' } );
+export const fetchBugReport = () =>
+	apiFetch( { path: `${ BASE }/bug-report` } );
+export const sendBugReport = ( description, consent ) =>
+	apiFetch( {
+		path: `${ BASE }/bug-report`,
+		method: 'POST',
+		data: { description, consent },
+	} );
 export const connectWithKey = ( key ) =>
 	apiFetch( { path: `${ BASE }/connection`, method: 'POST', data: { key } } );
 export const disconnect = () =>

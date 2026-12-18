@@ -44,17 +44,17 @@ msgstr "Widerspricht der Herkunft"
 msgid "No Label"
 msgstr "Keine Kennzeichnung"
 
-#: src/Admin/Chips.php:57
+#: src/Admin/Chips.php:53
 msgid "Label artwork unavailable"
 msgstr "Grafik der Kennzeichnung nicht verfügbar"
 
-#: src/Admin/Chips.php:69
+#: src/Admin/Chips.php:64
 #: assets/js/settings/RecentChecks.js:12
 #: assets/js/wizard/ImageCard.js:207
 msgid "Check running"
 msgstr "Prüfung läuft"
 
-#: src/Admin/Chips.php:72
+#: src/Admin/Chips.php:67
 #: assets/js/settings/RecentChecks.js:15
 msgid "Check failed"
 msgstr "Prüfung fehlgeschlagen"
@@ -198,7 +198,7 @@ msgstr "Schlüssel unlesbar"
 msgid "Not connected"
 msgstr "Nicht verbunden"
 
-#: src/Admin/OverviewExport.php:34
+#: src/Admin/OverviewExport.php:36
 msgid "The current user may not export the disclosure overview."
 msgstr "Das aktuelle Benutzerkonto darf die Offenlegungsübersicht nicht exportieren."
 
@@ -217,13 +217,13 @@ msgid "The service returned an invalid PDF document."
 msgstr "Der Dienst hat kein gültiges PDF-Dokument zurückgegeben."
 
 #. locales reorder %1$s PHP and %2$s target because grammar differs
-#: src/Admin/PhpSecurityNotice.php:59
+#: src/Admin/PhpSecurityNotice.php:104
 #, php-format
 msgid "This site runs PHP %1$s, which is affected by critical security vulnerabilities (including the October 2026 PHP2Shell remote code execution flaw) or has reached end of life. Updating to PHP %2$s is strongly recommended."
 msgstr "Diese Website nutzt PHP %1$s. Diese Version ist von kritischen Sicherheitslücken (einschließlich der PHP2Shell-RCE-Lücke vom Oktober 2026) betroffen oder hat das Support-Ende erreicht. Ein Update auf PHP %2$s wird dringend empfohlen."
 
 #. locales reorder %1$s PHP and %2$s target because grammar differs
-#: src/Admin/PhpSecurityNotice.php:66
+#: src/Admin/PhpSecurityNotice.php:111
 #, php-format
 msgid "This site runs PHP %1$s, which is reaching end of life. Updating to PHP %2$s is recommended."
 msgstr "Diese Website nutzt PHP %1$s, dessen Support-Ende bevorsteht. Ein Update auf PHP %2$s wird empfohlen."
@@ -467,203 +467,203 @@ msgstr "Nur Administratoren dürfen diese Website verbinden."
 msgid "This does not look like a hypertyr site key. Keys start with htyr_live_."
 msgstr "Ungültiger Website-Schlüssel. Der Schlüssel muss mit htyr_live_ beginnen."
 
-#: src/Frontend/Disclosure.php:200
+#: src/Frontend/Disclosure.php:209
 msgid "Certified"
 msgstr "Zertifiziert"
 
-#: src/Frontend/Disclosure.php:203
+#: src/Frontend/Disclosure.php:212
 msgid "Declared"
 msgstr "Deklariert"
 
-#: src/Frontend/Disclosure.php:342
+#: src/Frontend/Disclosure.php:347
 msgid "absent"
 msgstr "nicht vorhanden"
 
-#: src/Frontend/Disclosure.php:343
+#: src/Frontend/Disclosure.php:348
 msgid "invalid"
 msgstr "ungültig"
 
-#: src/Frontend/Disclosure.php:344
+#: src/Frontend/Disclosure.php:349
 msgid "unverified signer"
 msgstr "unbestätigter Signierer"
 
-#: src/Frontend/Disclosure.php:345
+#: src/Frontend/Disclosure.php:350
 msgid "detected"
 msgstr "erkannt"
 
-#: src/Frontend/Disclosure.php:346
+#: src/Frontend/Disclosure.php:351
 msgid "not detected"
 msgstr "nicht erkannt"
 
-#: src/Frontend/Disclosure.php:347
+#: src/Frontend/Disclosure.php:352
 msgid "not checked"
 msgstr "nicht geprüft"
 
-#: src/Frontend/Disclosure.php:355
+#: src/Frontend/Disclosure.php:360
 #: assets/js/settings/PopoverPreview.js:22
 msgid "C2PA (origin)"
 msgstr "C2PA (Herkunft)"
 
-#: src/Frontend/Disclosure.php:356
+#: src/Frontend/Disclosure.php:361
 msgid "hypertyr C2PA"
 msgstr "hypertyr C2PA"
 
-#: src/Frontend/Disclosure.php:358
+#: src/Frontend/Disclosure.php:363
 msgid "Signed self-declaration"
 msgstr "Signierte Selbsterklärung"
 
-#: src/Frontend/Disclosure.php:359
+#: src/Frontend/Disclosure.php:364
 msgid "Technical details"
 msgstr "Technische Details"
 
-#: src/Frontend/Disclosure.php:360
+#: src/Frontend/Disclosure.php:365
 msgid "hypertyr CERT"
 msgstr "hypertyr CERT"
 
-#: src/Frontend/Disclosure.php:361
+#: src/Frontend/Disclosure.php:366
 #: assets/js/settings/MarkSwitch.js:31
 msgid "hypertyr MARK"
 msgstr "hypertyr MARK"
 
-#: src/Frontend/Disclosure.php:362
+#: src/Frontend/Disclosure.php:367
 msgid "C2PA signer"
 msgstr "C2PA-Signierer"
 
-#: src/Frontend/Disclosure.php:363
+#: src/Frontend/Disclosure.php:368
 #: assets/js/settings/PopoverPreview.js:27
 msgid "Labelled on"
 msgstr "Gekennzeichnet am"
 
-#: src/Frontend/Disclosure.php:364
+#: src/Frontend/Disclosure.php:369
 #: assets/js/components/CheckSteps.js:8
 #: assets/js/settings/PopoverCard.js:12
 #: assets/js/settings/PopoverPreview.js:32
 msgid "Result"
 msgstr "Ergebnis"
 
-#: src/Frontend/Disclosure.php:365
+#: src/Frontend/Disclosure.php:370
 #: assets/js/settings/PopoverCard.js:13
 #: assets/js/settings/PopoverPreview.js:37
 msgid "Signal strength"
 msgstr "Signalstärke"
 
-#: src/Frontend/Disclosure.php:366
+#: src/Frontend/Disclosure.php:371
 #: assets/js/settings/PopoverPreview.js:42
 msgid "Checked on"
 msgstr "Geprüft am"
 
-#: src/Frontend/Disclosure.php:367
+#: src/Frontend/Disclosure.php:372
 #: assets/js/settings/PopoverPreview.js:47
 msgid "Certificate number"
 msgstr "Zertifikatsnummer"
 
-#: src/Frontend/Disclosure.php:368
+#: src/Frontend/Disclosure.php:373
 #: assets/js/settings/PopoverPreview.js:167
 msgid "View Certificate"
 msgstr "Zertifikat ansehen"
 
-#: src/Frontend/Disclosure.php:369
+#: src/Frontend/Disclosure.php:374
 #: assets/js/settings/PopoverPreview.js:148
 msgid "Big"
 msgstr "Groß"
 
-#: src/Frontend/Disclosure.php:370
+#: src/Frontend/Disclosure.php:375
 #: assets/js/settings/PopoverPreview.js:152
 msgid "Small"
 msgstr "Klein"
 
-#: src/Frontend/Disclosure.php:371
+#: src/Frontend/Disclosure.php:376
 #: assets/js/settings/PopoverPreview.js:159
 msgid "The site offers no download of this image."
 msgstr "Die Website bietet keinen Download dieses Bildes an."
 
-#: src/Frontend/Disclosure.php:372
+#: src/Frontend/Disclosure.php:377
 #: assets/js/wizard/UploadWizard.js:96
 msgid "Close"
 msgstr "Schließen"
 
-#: src/Frontend/Disclosure.php:373
+#: src/Frontend/Disclosure.php:378
 msgid "Image provenance"
 msgstr "Bildherkunft"
 
-#: src/Frontend/Disclosure.php:374
+#: src/Frontend/Disclosure.php:379
 msgid "QR code that opens the public Certificate"
 msgstr "QR-Code, der das öffentliche Zertifikat öffnet"
 
-#: src/Frontend/Disclosure.php:375
+#: src/Frontend/Disclosure.php:380
 msgid "The QR code opens the signed Certificate on another device."
 msgstr "Scannen Sie den QR-Code, um das Zertifikat auf einem anderen Gerät zu öffnen."
 
-#: src/Frontend/Disclosure.php:376
+#: src/Frontend/Disclosure.php:381
 #: assets/js/components/UnisonoPassport.js:45
 msgid "File & metadata"
 msgstr "Datei & Metadaten"
 
-#: src/Frontend/Disclosure.php:377
+#: src/Frontend/Disclosure.php:382
 #: assets/js/components/UnisonoPassport.js:73
 msgid "Authenticity passport"
 msgstr "Echtheits-Pass"
 
-#: src/Frontend/Disclosure.php:378
+#: src/Frontend/Disclosure.php:383
 msgid "Checked by"
 msgstr "Geprüft von"
 
-#: src/Frontend/Disclosure.php:379
+#: src/Frontend/Disclosure.php:384
 msgid "Analysis & metadata"
 msgstr "Analyse & Metadaten"
 
-#: src/Frontend/Disclosure.php:380
+#: src/Frontend/Disclosure.php:385
 msgid "Certificate & provenance details"
 msgstr "Zertifikat & Herkunftsdaten"
 
 #. because word order varies, %d holds the passport check count
-#: src/Frontend/Disclosure.php:382
+#: src/Frontend/Disclosure.php:387
 #, php-format
 msgid "%d checks"
 msgstr "%d Prüfungen"
 
 #. because word order varies, %d holds the detail count
-#: src/Frontend/Disclosure.php:384
+#: src/Frontend/Disclosure.php:389
 #, php-format
 msgid "%d details"
 msgstr "%d Angaben"
 
-#: src/Frontend/Disclosure.php:385
+#: src/Frontend/Disclosure.php:390
 msgid "Loading provenance details…"
 msgstr "Herkunftsdetails werden geladen…"
 
-#: src/Frontend/Disclosure.php:386
+#: src/Frontend/Disclosure.php:391
 msgid "The provenance details could not be loaded."
 msgstr "Die Herkunftsdetails konnten nicht geladen werden."
 
-#: src/Frontend/Disclosure.php:387
+#: src/Frontend/Disclosure.php:392
 #: assets/js/components/StepFailureNotice.js:20
 #: assets/js/settings/OverviewView.js:92
 msgid "Try again"
 msgstr "Erneut versuchen"
 
-#: src/Frontend/Disclosure.php:388
+#: src/Frontend/Disclosure.php:393
 #: assets/js/settings/ConnectCard.js:143
 #: assets/js/settings/PopoverPreview.js:276
 msgid "opens in a new tab"
 msgstr "öffnet in einem neuen Tab"
 
-#: src/Frontend/Disclosure.php:389
+#: src/Frontend/Disclosure.php:394
 msgid "Direct saving is protected. Download Big or Small for the labelled copy."
 msgstr "Nutzen Sie „Groß“ oder „Klein“, um die gekennzeichnete Kopie herunterzuladen."
 
-#: src/Frontend/Disclosure.php:390
+#: src/Frontend/Disclosure.php:395
 msgid "Direct saving is protected. Downloads are disabled for this image."
 msgstr "Für dieses Bild sind Downloads gesperrt."
 
 #. because word order varies, %s holds the withdrawal date
-#: src/Frontend/Disclosure.php:392
+#: src/Frontend/Disclosure.php:397
 #: assets/js/components/TestSection.js:141
 #, php-format,js-format
 msgid "Publication withdrawn on %s"
 msgstr "Veröffentlichung zurückgezogen am %s"
 
-#: src/Frontend/Disclosure.php:393
+#: src/Frontend/Disclosure.php:398
 #: assets/js/components/TestSection.js:144
 msgid "Publication withdrawn"
 msgstr "Veröffentlichung zurückgezogen"
@@ -718,7 +718,7 @@ msgstr "Die Metadaten von %s weisen auf den Einsatz von KI hin."
 msgid "The image metadata declares an AI source, so an AI Label is recommended."
 msgstr "Die Bildmetadaten weisen auf den Einsatz von KI hin."
 
-#: src/Jobs/BulkJobRunner.php:70
+#: src/Jobs/BulkJobRunner.php:74
 msgid "The image changed before the Check could start."
 msgstr "Das Bild hat sich geändert, bevor die Prüfung starten konnte."
 
@@ -794,6 +794,13 @@ msgstr "Die vorhandenen XMP-Metadaten sind zu groß, um sie zu erweitern."
 msgid "The JPEG file is damaged or incomplete."
 msgstr "Die JPEG-Datei ist beschädigt oder unvollständig."
 
+#. because word order varies, %s holds the words on the checked pill
+#: src/Label/LabelKind.php:70
+#: assets/js/lib/labels.js:202
+#, php-format,js-format
+msgid "%s, checked by hypertyr"
+msgstr "%s, geprüft von hypertyr"
+
 #: src/Label/LabelService.php:183
 msgid "The image carries no Label, so its Label size cannot change."
 msgstr "Nur bei gekennzeichneten Bildern lässt sich die Größe der Kennzeichnung ändern."
@@ -844,7 +851,7 @@ msgstr "Dieses Ergebnis bietet keine Verified Pill."
 
 #. because word order varies, %s holds the Label name
 #: src/Label/VerifiedPills.php:159
-#: assets/js/lib/labels.js:278
+#: assets/js/lib/labels.js:282
 #, php-format,js-format
 msgid "Embedded provenance points to AI, which contradicts %s."
 msgstr "Eingebettete Herkunftsdaten weisen auf KI hin. Das widerspricht der Kennzeichnung %s."
@@ -881,41 +888,41 @@ msgstr "Die Bilddatei konnte nicht gelesen werden."
 msgid "The image file could not be replaced. Nothing changed."
 msgstr "Die Bilddatei konnte nicht ersetzt werden."
 
-#: src/Media/ResultName.php:18
-#: assets/js/lib/labels.js:210
+#: src/Media/ResultName.php:21
+#: assets/js/lib/labels.js:214
 msgid "Synthetic"
 msgstr "Synthetisch"
 
-#: src/Media/ResultName.php:19
-#: assets/js/lib/labels.js:211
-msgid "Leaning synthetic"
+#: src/Media/ResultName.php:22
+#: assets/js/lib/labels.js:215
+msgid "Partly synthetic"
 msgstr "Teilweise synthetisch"
 
-#: src/Media/ResultName.php:20
-#: assets/js/lib/labels.js:212
-#: assets/js/lib/labels.js:213
+#: src/Media/ResultName.php:23
 #: assets/js/lib/labels.js:216
+#: assets/js/lib/labels.js:217
+#: assets/js/lib/labels.js:220
 msgid "Diffuse"
 msgstr "Diffus"
 
-#: src/Media/ResultName.php:21
-#: assets/js/lib/labels.js:214
-msgid "Leaning authentic"
+#: src/Media/ResultName.php:24
+#: assets/js/lib/labels.js:218
+msgid "Likely authentic"
 msgstr "Vermutlich authentisch"
 
-#: src/Media/ResultName.php:22
-#: assets/js/lib/labels.js:215
+#: src/Media/ResultName.php:25
+#: assets/js/lib/labels.js:219
 #: assets/js/settings/ConnectCard.js:40
 msgid "Authentic"
 msgstr "Authentisch"
 
-#: src/Media/ResultName.php:58
-#: assets/js/lib/labels.js:220
+#: src/Media/ResultName.php:68
+#: assets/js/lib/labels.js:224
 msgid "High"
 msgstr "Hoch"
 
-#: src/Media/ResultName.php:59
-#: assets/js/lib/labels.js:221
+#: src/Media/ResultName.php:69
+#: assets/js/lib/labels.js:225
 msgid "Medium"
 msgstr "Mittel"
 
@@ -1063,6 +1070,19 @@ msgstr "Ein Speichern stellt entweder die hypertyr-Kennzeichnung wieder her oder
 #: src/Rest/AttachmentController.php:136
 msgid "The request names neither a Label nor a size."
 msgstr "Die Anfrage nennt weder eine Kennzeichnung noch eine Größe."
+
+#: src/Rest/BugReportController.php:46
+msgid "The report needs consent."
+msgstr "Der Bericht braucht eine Einwilligung."
+
+#: src/Rest/BugReportController.php:52
+msgid "The report is empty."
+msgstr "Der Bericht ist leer."
+
+#: src/Rest/BugReportController.php:53
+#: assets/js/settings/BugReportCard.js:30
+msgid "The report could not be sent."
+msgstr "Der Bericht konnte nicht gesendet werden."
 
 #: src/Rest/Errors.php:18
 msgid "This image changed before the Label could be applied."
@@ -1461,8 +1481,8 @@ msgstr "Signalstärke %s"
 
 #: assets/js/components/TestSection.js:114
 #: assets/js/wizard/CheckResult.js:89
-msgid "The image shows moderate synthetic traces, which does not confirm AI editing on its own."
-msgstr "Das Bild zeigt moderate synthetische Spuren, die eine KI-Bearbeitung für sich genommen nicht bestätigen."
+msgid "The image shows moderate synthetic traces."
+msgstr "Das Bild zeigt moderate synthetische Spuren."
 
 #: assets/js/components/TestSection.js:128
 msgid "The Verified pill is applied."
@@ -1554,54 +1574,48 @@ msgstr "Der Urheber erklärt, dass er das Bild ohne KI erstellt hat."
 msgid "A Diffuse result returns 1 credit to the account."
 msgstr "Beim Ergebnis „Diffus“ wird dem Konto 1 Credit gutgeschrieben."
 
-#: assets/js/lib/labels.js:127
+#: assets/js/lib/labels.js:131
 msgid "Verified pill"
 msgstr "Verified Pill"
 
-#: assets/js/lib/labels.js:130
+#: assets/js/lib/labels.js:134
 msgid "The Verified pill shows the Result and links its public Certificate."
 msgstr "Die Verified Pill verlinkt das öffentliche Zertifikat."
 
-#: assets/js/lib/labels.js:148
+#: assets/js/lib/labels.js:152
 msgid "The Verified pill shows the Result and carries the QR code and the Certificate link."
 msgstr "Die Verified Pill enthält QR-Code und Zertifikatslink."
 
-#: assets/js/lib/labels.js:152
+#: assets/js/lib/labels.js:156
 msgid "The Verified pill shows the Result, and its Certificate stays private."
 msgstr "Das Zertifikat bleibt privat."
 
-#: assets/js/lib/labels.js:158
+#: assets/js/lib/labels.js:162
 msgid "This Label comes from the Result and carries the QR code and the Certificate link."
 msgstr "Die Kennzeichnung enthält QR-Code und Zertifikatslink."
 
-#: assets/js/lib/labels.js:162
+#: assets/js/lib/labels.js:166
 msgid "This Label comes from the Result, and its Certificate stays private."
 msgstr "Das Zertifikat bleibt privat."
 
-#. because word order varies, %s holds the words on the checked pill
-#: assets/js/lib/labels.js:198
-#, js-format
-msgid "%s, checked by hypertyr"
-msgstr "%s, geprüft von hypertyr"
-
-#: assets/js/lib/labels.js:226
+#: assets/js/lib/labels.js:230
 msgid "DETECT by hypertyr does not support this image type."
 msgstr "DETECT von hypertyr unterstützt diesen Bildtyp nicht."
 
-#: assets/js/lib/labels.js:230
+#: assets/js/lib/labels.js:234
 msgid "The signals point in different directions."
 msgstr "Die Signale widersprechen sich."
 
-#: assets/js/lib/labels.js:234
+#: assets/js/lib/labels.js:238
 msgid "The image holds too few usable signals."
 msgstr "Das Bild enthält zu wenige verwertbare Signale."
 
-#: assets/js/lib/labels.js:238
+#: assets/js/lib/labels.js:242
 msgid "The analysis was unavailable."
 msgstr "Die Analyse war nicht verfügbar."
 
 #. because word order varies, %s holds the Label name
-#: assets/js/lib/labels.js:270
+#: assets/js/lib/labels.js:274
 #, js-format
 msgid "C2PA names an AI generator, which contradicts %s."
 msgstr "C2PA nennt einen KI-Generator. Das widerspricht der Kennzeichnung %s."
@@ -1874,6 +1888,30 @@ msgstr "Die Urheberangaben sind gespeichert. Gekennzeichnete Bilder werden im Hi
 #: assets/js/settings/AuthorshipCard.js:141
 msgid "The credits are saved."
 msgstr "Die Urheberangaben sind gespeichert."
+
+#: assets/js/settings/BugReportCard.js:22
+msgid "The report reached hypertyr, which is grateful for the help."
+msgstr "Der Bericht ist bei hypertyr angekommen, und hypertyr dankt für die Hilfe."
+
+#: assets/js/settings/BugReportCard.js:113
+msgid "Problem report"
+msgstr "Fehlerbericht"
+
+#: assets/js/settings/BugReportCard.js:122
+msgid "Description (optional)"
+msgstr "Beschreibung (optional)"
+
+#: assets/js/settings/BugReportCard.js:131
+msgid "The report goes to hypertyr and helps improve its services."
+msgstr "Der Bericht geht an hypertyr und hilft, die Dienste zu verbessern."
+
+#: assets/js/settings/BugReportCard.js:162
+msgid "Sending…"
+msgstr "Wird gesendet…"
+
+#: assets/js/settings/BugReportCard.js:163
+msgid "Send report"
+msgstr "Bericht senden"
 
 #: assets/js/settings/CertCard.js:14
 #: assets/js/settings/MarkCard.js:35

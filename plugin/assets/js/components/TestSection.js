@@ -112,7 +112,7 @@ function ResultName( { test, result } ) {
 			{ test.tier === 'leaning_synthetic' && (
 				<p className="hypertyr-muted">
 					{ __(
-						'The image shows moderate synthetic traces, which does not confirm AI editing on its own.',
+						'The image shows moderate synthetic traces.',
 						'hypertyr'
 					) }
 				</p>

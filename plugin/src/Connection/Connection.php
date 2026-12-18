@@ -7,6 +7,7 @@ namespace Hypertyr\Connection;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Api\Client;
 use Hypertyr\Brand\ArtworkSync;
+use Hypertyr\ErrorReports\ErrorLog;
 use Hypertyr\Events\EventQueue;
 use Hypertyr\Jobs\ArtworkSchedule;
 use Hypertyr\Jobs\Jobs;
@@ -171,6 +172,7 @@ final class Connection {
 		do_action( ArtworkSchedule::CANCEL );
 		EventQueue::record( 'disconnected' );
 		EventQueue::clear();
+		ErrorLog::clear();
 		try {
 			self::client()->delete( self::SITE_ROUTE );
 		} catch ( ApiError $error ) {
@@ -187,6 +189,7 @@ final class Connection {
 			self::store()->write( $data );
 		}
 		EventQueue::clear();
+		ErrorLog::clear();
 	}
 
 	/** @param array<mixed> $quota */

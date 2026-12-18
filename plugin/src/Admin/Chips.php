@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Hypertyr\Admin;
 
-use Hypertyr\Label\LabelKind;
+use Hypertyr\Brand\DisplayArtwork;
 use Hypertyr\Label\LabelStatus;
 use Hypertyr\Label\Placement;
 use Hypertyr\Media\AttachmentState;
@@ -15,19 +15,19 @@ use Hypertyr\Check\CheckStatus;
 final class Chips {
 
 	public static function for_attachment( int $attachment_id ): string {
-		$chips   = array();
-		$kind    = AttachmentState::applied_kind( $attachment_id );
-		$attempt = AttachmentState::attempt( $attachment_id );
-		$test    = AttachmentState::test( $attachment_id );
-		if ( null !== $kind ) {
-			$chips[] = self::label_chip( $attachment_id, LabelKind::from( $kind ) );
+		$chips     = array();
+		$placement = DisplayImage::list_placement( $attachment_id );
+		$attempt   = AttachmentState::attempt( $attachment_id );
+		$test      = AttachmentState::test( $attachment_id );
+		if ( null !== $placement ) {
+			$chips[] = self::label_chip( $attachment_id, $placement );
 		}
 		// Emit verdict_chip alongside label_chip because checked images show both.
 		if ( $test ) {
 			$chips[] = self::verdict_chip( $test );
 		}
-		$pending_mislabel = null === $kind && LabelStatus::Mislabel->value === ( $attempt['status'] ?? '' );
-		$kept_mislabel    = null !== $kind && null !== AttachmentState::mislabel( $attachment_id );
+		$pending_mislabel = null === $placement && LabelStatus::Mislabel->value === ( $attempt['status'] ?? '' );
+		$kept_mislabel    = null !== $placement && null !== AttachmentState::mislabel( $attachment_id );
 		if ( $kept_mislabel || $pending_mislabel ) {
 			$chips[] = self::chip( 'state is-mislabel', __( 'Contradicts provenance', 'hypertyr' ) );
 		}
@@ -37,27 +37,22 @@ final class Chips {
 		return '<span class="hypertyr-chips">' . implode( '', $chips ) . '</span>';
 	}
 
-	private static function label_chip( int $attachment_id, LabelKind $kind ): string {
-		$state     = AttachmentState::label_state( $attachment_id );
-		$stored    = null !== $state ? $state->placement : array();
-		$placement = Placement::from_array(
-			array_merge(
-				$stored,
-				array(
-					'kind'    => $kind->value,
-					'variant' => 'black',
-				)
-			)
-		);
+	private static function label_chip( int $attachment_id, Placement $placement ): string {
+		$name = ResultName::checked_title( $placement );
 		if ( $placement->is_checked() ) {
-			return self::chip( 'state', ResultName::on_pill( $placement ) );
+			$id = DisplayImage::checked_asset( $attachment_id );
+			if ( null === $id ) {
+				return self::chip( 'state', $name );
+			}
+			$url = null === DisplayArtwork::for_current_site()->bytes( $id ) ? null : DisplayImage::checked_url( $attachment_id, $id );
+		} else {
+			$id  = 'labels/svg/' . $placement->artwork_slug( get_locale() ) . '.svg';
+			$url = null === DisplayImage::preview( $id ) ? null : DisplayImage::url( $id );
 		}
-		$id = 'labels/svg/' . $placement->artwork_slug( get_locale() ) . '.svg';
-		if ( null === DisplayImage::preview( $id ) ) {
-			return self::chip( 'state', ResultName::on_pill( $placement ) . ' (' . __( 'Label artwork unavailable', 'hypertyr' ) . ')' );
+		if ( null === $url ) {
+			return self::chip( 'state', $name . ' (' . __( 'Label artwork unavailable', 'hypertyr' ) . ')' );
 		}
-		$url = DisplayImage::url( $id );
-		return '<img class="hypertyr-chip-art" src="' . esc_url( $url ) . '" alt="' . esc_attr( ResultName::on_pill( $placement ) ) . '" height="24">';
+		return '<img class="hypertyr-chip-art" src="' . esc_url( $url ) . '" alt="' . esc_attr( $name ) . '" height="24">';
 	}
 
 	/**

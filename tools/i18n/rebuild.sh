@@ -3,7 +3,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 wp() {
-	docker run --rm --user "$(id -u):$(id -g)" -v "$repo/plugin:/plugin" -w /plugin wordpress:cli wp --allow-root "$@"
+	docker run --rm --user "$(id -u):$(id -g)" -v "$repo/plugin:/plugin" -w /plugin wordpress:cli-2.12.0 wp --allow-root "$@"
 }
 wp i18n make-pot . languages/hypertyr.pot --domain=hypertyr --file-comment="" \
 	--exclude=assets/dist,node_modules,vendor,tests,lib/action-scheduler --skip-audit

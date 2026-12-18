@@ -87,7 +87,7 @@ export default function CheckResult( { image } ) {
 			{ tier === 'leaning_synthetic' && (
 				<p className="hypertyr-wizard-image__state">
 					{ __(
-						'The image shows moderate synthetic traces, which does not confirm AI editing on its own.',
+						'The image shows moderate synthetic traces.',
 						'hypertyr'
 					) }
 				</p>

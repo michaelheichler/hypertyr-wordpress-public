@@ -29,7 +29,7 @@ final class Metadata {
 	/**
 	 * @return MetadataRecord
 	 */
-	public static function record( LabelKind $kind, ?Credit $credit = null, bool $optout = true, bool $copyright = true, bool $verified = false ): array {
+	public static function record( LabelKind $kind, ?Credit $credit = null, bool $optout = true, bool $copyright = true, bool $verified = false, ?string $title = null ): array {
 		return array(
 			'kind'           => $kind,
 			'verified'       => $verified,
@@ -37,7 +37,7 @@ final class Metadata {
 			'declared_at'    => gmdate( 'Y-m-d\TH:i:s\Z' ),
 			'recommendation' => Config::text( 'recommendation' ),
 			'verify_url'     => Config::link( 'verify' ),
-			'disclosure'     => Config::text( $kind->disclosure_key() ),
+			'disclosure'     => $kind->disclosure( $verified, $title ?? $kind->title() ),
 			'creator'        => $credit?->creator,
 			'copyright'      => null === $credit || ! $copyright ? null : '© ' . gmdate( 'Y' ) . ' ' . $credit->company,
 			'credit_line'    => null === $credit ? null : implode( ' · ', array_filter( array( $credit->company, $credit->creator ) ) ),

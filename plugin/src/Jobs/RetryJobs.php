@@ -7,6 +7,7 @@ namespace Hypertyr\Jobs;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Brand\TrustProfile;
 use Hypertyr\Check\CheckService;
+use Hypertyr\ErrorReports\FailureWatch;
 use Hypertyr\Label\ChosenLabels;
 use Hypertyr\Label\LabelError;
 use Hypertyr\Media\AttachmentState;
@@ -128,6 +129,7 @@ final class RetryJobs {
 
 	/** @param non-empty-array<string, array<string, mixed>> $step */
 	private static function failure( int $id, array $step, ApiError|LabelError $error ): void {
+		FailureWatch::step_failed( $error );
 		StepFailures::record_job( $id, $step, $error instanceof ApiError ? $error->user_message() : $error->getMessage() );
 	}
 }

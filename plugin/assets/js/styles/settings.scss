@@ -655,4 +655,5 @@ section.hypertyr-card {
 }
 
 @include meta.load-css("settings-details");
+@include meta.load-css("bug-report");
 @include meta.load-css("settings-redesign");

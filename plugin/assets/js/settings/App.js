@@ -3,6 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { boot, subscribe } from '../lib/boot';
 import { glowField } from '../lib/glowField';
 import { COMPANY_FIELD } from './ProtectionSlider';
+import BugReportCard from './BugReportCard';
 import Header from './Header';
 import { ExposedNotice, OutcomeNotice } from './Notices';
 import NotificationsView from './NotificationsView';
@@ -43,6 +44,7 @@ export default function App( { view = VIEW.overview } ) {
 			) }
 			{ onNotifications && <NotificationsView state={ state } /> }
 			{ onStatus && <StatusView state={ state } /> }
+			{ onStatus && <BugReportCard /> }
 			{ ! onNotifications && ! onStatus && (
 				<div className="hypertyr-layout">
 					<div className="hypertyr-layout__main">

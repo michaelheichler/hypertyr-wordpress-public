@@ -11,7 +11,7 @@ use Hypertyr\Brand\UserLabelFiles;
 
 final class PrivateArtwork {
 
-	private const INVENTORY_SHA256 = '561133e5c94e2e87bf4c35da451a3f9768c15d194f3cb0949293c5b4f92500e6';
+	private const INVENTORY_SHA256 = '62fab4e59c791d22a96e7bc3a465b61a7bfdb1b9b7b22de57942f1feb11bd3e3';
 
 	/** @var array<string, array<int|string, string>>|null */
 	private static ?array $hashes = null;

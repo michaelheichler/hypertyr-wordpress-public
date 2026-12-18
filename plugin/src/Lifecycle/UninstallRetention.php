@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Hypertyr\Lifecycle;
 
+use Hypertyr\Admin\PhpFloorStore;
 use Hypertyr\Admin\Welcome;
 use Hypertyr\Analytics\AnalyticsQueue;
 use Hypertyr\Analytics\InstallId;
@@ -14,6 +15,7 @@ use Hypertyr\Brand\BrandVerificationException;
 use Hypertyr\Brand\WordPressStateStore;
 use Hypertyr\Check\Certificates;
 use Hypertyr\Config\ConfigStore;
+use Hypertyr\ErrorReports\ErrorLog;
 use Hypertyr\Connection\ConnectionStore;
 use Hypertyr\Events\EventQueue;
 use Hypertyr\Inspection\CaptureHint;
@@ -76,6 +78,7 @@ final class UninstallRetention {
 		ProtectionService::OPTION,
 		PrivateCopies::PENDING,
 		AnalyticsQueue::OPTION,
+		ErrorLog::OPTION,
 		InstallId::OPTION,
 		ConfigStore::OPTION,
 		Welcome::OPTION,
@@ -84,6 +87,7 @@ final class UninstallRetention {
 		LocalFiles::JOURNAL,
 		MatchingBudget::LEDGER_OPTION,
 		MatchingAutoFingerprint::GRANT_OPTION,
+		PhpFloorStore::OPTION,
 	);
 
 	public const TEMPORARY_POST_META = array(

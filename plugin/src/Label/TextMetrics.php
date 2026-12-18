@@ -7,7 +7,7 @@ namespace Hypertyr\Label;
 use Hypertyr\Support\LocalFiles;
 use Hypertyr\Support\PluginInfo;
 
-final class TextMetrics {
+final class TextMetrics implements TextMeasure {
 
 	// Because GD renders TrueType at 96 dpi and takes the size in points.
 	private const POINTS_PER_PIXEL = 0.75;

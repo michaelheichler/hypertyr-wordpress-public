@@ -10,8 +10,8 @@
   "texts": {
     "recommendation": "For a legitimate check we recommend DETECT by hypertyr (https://app.hypertyr.de).",
     "declared_by_creator": "declared by creator",
-    "disclosure_ai_generated": "AI-generated image",
-    "disclosure_ai_modified": "Image modified with AI",
+    "disclosure_ai_generated": "Declared by the creator as generated with AI",
+    "disclosure_ai_modified": "Declared by the creator as modified with AI",
     "disclosure_human_generated": "Declared by the creator as captured by a person"
   },
   "enterprise_panel": {

@@ -10,7 +10,6 @@ use Hypertyr\Check\Certificates;
 use Hypertyr\Check\CheckVerdict;
 use Hypertyr\Check\ResultTier;
 use Hypertyr\Config\Config;
-use Hypertyr\Label\LabelKind;
 use Hypertyr\Label\LabelState;
 use Hypertyr\Label\Placement;
 use Hypertyr\Media\AttachmentState;
@@ -21,7 +20,7 @@ use Hypertyr\Support\PluginInfo;
 use Hypertyr\Support\SiteZone;
 
 /**
- * @phpstan-type ClientConfig array{rest: string, site: string, protection: string, facts_version: string, locale: string, timezone: array{string: string, offset: float}, titles: array{ai_generated: string, ai_modified: string, human_generated: string, authentic: string, leaning_synthetic: string, synthetic: string}, checked: array<string, string>, results: array<string, string>, certainties: array{high: string, medium: string}, states: array<string, string>, strings: array<string, string>}
+ * @phpstan-type ClientConfig array{rest: string, site: string, protection: string, facts_version: string, locale: string, timezone: array{string: string, offset: float}, titles: array{ai_generated: string, ai_modified: string, human_generated: string, authentic: string, leaning_synthetic: string, synthetic: string, ai_edit: string}, checked: array<string, string>, results: array<string, string>, certainties: array{high: string, medium: string}, states: array<string, string>, strings: array<string, string>}
  */
 final class Disclosure {
 
@@ -81,16 +80,10 @@ final class Disclosure {
 		$seq        = ++self::$sequence;
 		$desc_id    = 'hypertyr-d-' . $attachment_id . '-' . $seq;
 		$key        = 'hypertyr-i-' . $attachment_id . '-' . $seq;
-		$corner_key = self::placement_string( $state, 'corner', Placement::CORNER_DEFAULT );
-		$corner     = self::CORNER_CODES[ $corner_key ] ?? 'br';
-		$disclosure = Config::text( $state->kind->disclosure_key() );
+		$look       = self::look( $state );
 		$checked    = self::DECLARED_TONE !== $tone;
-		$variant    = self::placement_string( $state, 'variant', 'black' );
-		$scheme     = str_starts_with( $variant, 'white' ) ? 'light' : 'dark';
-		$size       = self::placement_int( $state, 'size', Placement::SIZE_DEFAULT );
-		$height     = self::badge_height_px( $size );
-		$opacity    = self::placement_int( $state, 'opacity', 100 );
-		$title      = self::badge_title( $state, $tone );
+		$title      = ResultName::checked_title( Placement::from_array( array( 'kind' => $state->kind->value ) + $state->placement ) );
+		$disclosure = $state->kind->disclosure( $checked, $title );
 
 		$site_id = get_current_blog_id();
 		self::$templates[ $site_id ][ $attachment_id ] ??= array( $state, $tone, $title );
@@ -102,17 +95,33 @@ final class Disclosure {
 			array(
 				'data-hypertyr'         => (string) $attachment_id,
 				'data-hypertyr-key'     => $key,
-				'data-corner'           => $corner,
+				'data-corner'           => $look['corner'],
 				'data-render-version'   => $version,
 				'data-hypertyr-tone'    => $tone,
-				'data-hypertyr-scheme'  => $scheme,
+				'data-hypertyr-scheme'  => $look['scheme'],
 				'data-hypertyr-checked' => $checked ? '1' : '0',
 				'data-hypertyr-title'   => $title,
-				'data-hypertyr-h'       => (string) $height,
-				'data-hypertyr-opacity' => (string) ( max( Placement::OPACITY_MIN, min( 100, $opacity ) ) / 100 ),
+				'data-hypertyr-h'       => $look['height'],
+				'data-hypertyr-opacity' => $look['opacity'],
 			)
 		);
-		return self::append_noscript( $html, $title, $disclosure );
+		// Because the checked line already names the pill words, the fallback skips the title prefix.
+		return self::append_noscript( $html, $checked ? '' : $title, $disclosure );
+	}
+
+	/**
+	 * @return array{corner: string, scheme: string, height: string, opacity: string}
+	 */
+	private static function look( LabelState $state ): array {
+		$corner  = self::placement_string( $state, 'corner', Placement::CORNER_DEFAULT );
+		$variant = self::placement_string( $state, 'variant', 'black' );
+		$opacity = self::placement_int( $state, 'opacity', 100 );
+		return array(
+			'corner'  => self::CORNER_CODES[ $corner ] ?? 'br',
+			'scheme'  => str_starts_with( $variant, 'white' ) ? 'light' : 'dark',
+			'height'  => (string) self::badge_height_px( self::placement_int( $state, 'size', Placement::SIZE_DEFAULT ) ),
+			'opacity' => (string) ( max( Placement::OPACITY_MIN, min( 100, $opacity ) ) / 100 ),
+		);
 	}
 
 	public static function layer_html(): string {
@@ -221,23 +230,6 @@ final class Disclosure {
 			. '</button>';
 	}
 
-	private static function badge_title( LabelState $state, string $tone ): string {
-		$results = ResultName::all();
-		if ( 'leaning_synthetic' === $tone && isset( $results['leaning_synthetic'] ) ) {
-			return mb_strtoupper( $results['leaning_synthetic'] );
-		}
-		$checked = self::DECLARED_TONE !== $tone;
-		$wording = self::placement_string( $state, 'wording', '' );
-		if ( $checked && 'result' === $wording && isset( $results[ $tone ] ) ) {
-			return mb_strtoupper( $results[ $tone ] );
-		}
-		return match ( $state->kind ) {
-			LabelKind::AiGenerated    => 'AI GENERATED',
-			LabelKind::AiModified     => 'AI MODIFIED',
-			LabelKind::HumanGenerated => 'HUMAN CREATED',
-		};
-	}
-
 	public static function badge_height_px( int $size ): int {
 		$clamped = max( Placement::SIZE_MIN, min( Placement::SIZE_MAX, $size ) );
 		return Placement::BADGE_HEIGHTS[ $clamped ];
@@ -248,6 +240,17 @@ final class Disclosure {
 		if ( '' === $verified_pill && empty( $state->placement['detect'] ) ) {
 			return self::DECLARED_TONE;
 		}
+		$tier = self::shown_tier( $attachment_id, $state );
+		if ( null === $tier ) {
+			return null;
+		}
+		if ( '' !== $verified_pill ) {
+			return self::verified_pill_tone( $tier, $verified_pill, $state );
+		}
+		return $tier->offers( $state->kind->value ) ? BadgeSvg::normalize_tone( $tier->value ) : null;
+	}
+
+	private static function shown_tier( int $attachment_id, LabelState $state ): ?ResultTier {
 		$test = AttachmentState::test( $attachment_id );
 		$tier = AttachmentState::result_tier( $attachment_id );
 		if ( null === $tier || $tier->is_diffuse() || $tier->verdict() !== CheckVerdict::of( $test ) ) {
@@ -261,11 +264,12 @@ final class Disclosure {
 		if ( ! $placement->is_checked() || null === DisplayArtwork::for_current_site()->bytes( "labels/svg/{$slug}.svg" ) ) {
 			return null;
 		}
-		if ( '' !== $verified_pill ) {
-			$matches = $tier->offers( ResultTier::VERIFIED_PILL ) && $verified_pill === $tier->verdict()->value && $state->kind->fits( $tier->verdict() );
-			return $matches ? BadgeSvg::normalize_tone( $verified_pill ) : null;
-		}
-		return $tier->offers( $state->kind->value ) ? BadgeSvg::normalize_tone( $tier->value ) : null;
+		return $tier;
+	}
+
+	private static function verified_pill_tone( ResultTier $tier, string $verified_pill, LabelState $state ): ?string {
+		$matches = $tier->offers( ResultTier::VERIFIED_PILL ) && $verified_pill === $tier->verdict()->value && $state->kind->fits( $tier->verdict() );
+		return $matches ? BadgeSvg::normalize_tone( $verified_pill ) : null;
 	}
 
 	private static function describe( string $html, string $id ): string {
@@ -327,6 +331,7 @@ final class Disclosure {
 				'authentic'         => mb_strtoupper( $results['authentic'] ),
 				'leaning_synthetic' => mb_strtoupper( $results['leaning_synthetic'] ),
 				'synthetic'         => mb_strtoupper( $results['synthetic'] ),
+				'ai_edit'           => ResultName::AI_EDIT,
 			),
 			'checked'       => ResultName::checked_words(),
 			'results'       => $results,

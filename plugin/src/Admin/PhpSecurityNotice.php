@@ -6,16 +6,21 @@ namespace Hypertyr\Admin;
 
 final class PhpSecurityNotice {
 
-	public const RECOMMENDED  = '8.4.27+ / 8.5.12+';
-	public const DISMISS_META = 'hypertyr_php_notice_dismissed_at';
-	public const DISMISS_TTL  = 30 * 86400;
-	public const AJAX_ACTION  = 'hypertyr_dismiss_php_notice';
+	public const RECOMMENDED_BRANCHES = array( '8.4', '8.5' );
+	public const DISMISS_META         = 'hypertyr_php_notice_dismissed_at';
+	public const DISMISS_TTL          = 30 * 86400;
+	public const AJAX_ACTION          = 'hypertyr_dismiss_php_notice';
 
-	private const PATCHED_FLOORS = array(
-		'8.2' => '8.2.35',
-		'8.3' => '8.3.36',
-		'8.4' => '8.4.27',
-		'8.5' => '8.5.12',
+	private const SUPPORTED_FROM   = '8.3.0';
+	private const VULNERABLE_BELOW = '8.2.0';
+
+	// Source https://www.php.net/ChangeLog-8.php, because the releases of 2026-12-17 fix 15 CVEs.
+	private const BUNDLED_FLOORS = array(
+		'8.2' => '8.2.37',
+		'8.3' => '8.3.38',
+		'8.4' => '8.4.29',
+		'8.5' => '8.5.14',
+		'8.6' => '8.6.1',
 	);
 
 	public static function register(): void {
@@ -24,24 +29,64 @@ final class PhpSecurityNotice {
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( self::class, 'dismiss' ) );
 	}
 
+	/**
+	 * Store the floors from the error report answer of hypertyr. A remote floor only raises a bundled floor.
+	 *
+	 * @param array<mixed> $floors Branch such as "8.4" mapped to the lowest patched release such as "8.4.29".
+	 */
+	public static function accept_remote_floors( array $floors ): void {
+		PhpFloorStore::save( $floors );
+	}
+
+	/**
+	 * @return array<string, string>
+	 */
+	public static function floors(): array {
+		$floors = self::BUNDLED_FLOORS;
+		$next   = self::next_branch();
+		foreach ( PhpFloorStore::load() as $branch => $remote ) {
+			if ( isset( $floors[ $branch ] ) ? version_compare( $remote, $floors[ $branch ], '>' ) : $branch === $next ) {
+				$floors[ $branch ] = $remote;
+			}
+		}
+		uksort( $floors, 'version_compare' );
+		return $floors;
+	}
+
+	private static function next_branch(): string {
+		$parts = array_map( 'intval', explode( '.', (string) array_key_last( self::BUNDLED_FLOORS ) ) );
+		return $parts[0] . '.' . ( $parts[1] + 1 );
+	}
+
+	public static function recommended(): string {
+		$floors  = self::floors();
+		$targets = array();
+		foreach ( self::RECOMMENDED_BRANCHES as $branch ) {
+			$targets[] = $floors[ $branch ] . '+';
+		}
+		return implode( ' / ', $targets );
+	}
+
 	public static function is_vulnerable( string $version = PHP_VERSION ): bool {
 		$clean = self::normalize( $version );
-		if ( version_compare( $clean, '8.2.0', '<' ) ) {
+		if ( version_compare( $clean, self::VULNERABLE_BELOW, '<' ) ) {
 			return true;
 		}
 		if ( ! preg_match( '/^(\d+\.\d+)\./', $clean, $match ) ) {
 			return false;
 		}
+		$floors = self::floors();
 		$branch = $match[1];
-		if ( ! isset( self::PATCHED_FLOORS[ $branch ] ) ) {
-			return version_compare( $clean, '8.6.0', '<' );
+		if ( isset( $floors[ $branch ] ) ) {
+			return version_compare( $clean, $floors[ $branch ], '<' );
 		}
-		return version_compare( $clean, self::PATCHED_FLOORS[ $branch ], '<' );
+		$newest = (string) array_key_last( $floors );
+		return version_compare( $branch, $newest, '<' );
 	}
 
 	public static function is_eol( string $version = PHP_VERSION ): bool {
 		$clean = self::normalize( $version );
-		return version_compare( $clean, '8.3.0', '<' );
+		return version_compare( $clean, self::SUPPORTED_FROM, '<' );
 	}
 
 	public static function should_warn( string $version = PHP_VERSION ): bool {
@@ -58,14 +103,14 @@ final class PhpSecurityNotice {
 				/* translators: locales reorder %1$s PHP and %2$s target because grammar differs */
 				__( 'This site runs PHP %1$s, which is affected by critical security vulnerabilities (including the October 2026 PHP2Shell remote code execution flaw) or has reached end of life. Updating to PHP %2$s is strongly recommended.', 'hypertyr' ),
 				$clean,
-				self::RECOMMENDED
+				self::recommended()
 			);
 		}
 		return sprintf(
 			/* translators: locales reorder %1$s PHP and %2$s target because grammar differs */
 			__( 'This site runs PHP %1$s, which is reaching end of life. Updating to PHP %2$s is recommended.', 'hypertyr' ),
 			$clean,
-			self::RECOMMENDED
+			self::recommended()
 		);
 	}
 
