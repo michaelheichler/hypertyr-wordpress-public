@@ -34,7 +34,7 @@ final class PhpFloorStore {
 		if ( array() === $merged ) {
 			return;
 		}
-		uksort( $merged, 'version_compare' );
+		uksort( $merged, static fn ( string $left, string $right ): int => version_compare( $left, $right ) );
 		update_option( self::OPTION, array_slice( $merged, -self::MAX_BRANCHES, null, true ), false );
 	}
 
@@ -51,12 +51,16 @@ final class PhpFloorStore {
 				break;
 			}
 			if ( self::is_floor( $branch, $version ) ) {
-				$valid[ (string) $branch ] = (string) $version;
+				$valid[ $branch ] = $version;
 			}
 		}
 		return $valid;
 	}
 
+	/**
+	 * @phpstan-assert-if-true string $branch
+	 * @phpstan-assert-if-true string $version
+	 */
 	private static function is_floor( mixed $branch, mixed $version ): bool {
 		if ( ! is_string( $branch ) || ! is_string( $version ) ) {
 			return false;

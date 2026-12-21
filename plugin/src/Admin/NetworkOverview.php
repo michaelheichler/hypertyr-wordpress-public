@@ -19,14 +19,13 @@ final class NetworkOverview {
 	}
 
 	public static function menu(): void {
-		add_menu_page(
+		add_submenu_page(
+			'settings.php',
 			__( 'hypertyr', 'hypertyr' ),
 			__( 'hypertyr', 'hypertyr' ),
 			'manage_network_options',
 			'hypertyr-network',
-			array( self::class, 'render' ),
-			SettingsPage::menu_icon(),
-			22
+			array( self::class, 'render' )
 		);
 	}
 
@@ -46,12 +45,13 @@ final class NetworkOverview {
 			$raw_data  = get_blog_option( $blog_id, ConnectionStore::OPTION, array() );
 			$data      = is_array( $raw_data ) ? $raw_data : array();
 			$name      = get_blog_option( $blog_id, 'blogname' );
+			$home      = get_blog_option( $blog_id, 'home' );
 			$site_data = $data['site'] ?? array();
 			$rows[]    = array(
 				'name'    => is_string( $name ) ? $name : '',
 				'url'     => get_home_url( $blog_id ),
 				'admin'   => get_admin_url( $blog_id, 'admin.php?page=' . SettingsPage::SLUG ),
-				'state'   => Connection::state_of( $data )->value,
+				'state'   => Connection::state_of( $data, is_string( $home ) ? $home : '' )->value,
 				'account' => Account::from_array( is_array( $site_data ) ? $site_data : array() ),
 			);
 		}
@@ -121,7 +121,7 @@ final class NetworkOverview {
 			'grace' => __( 'Verification pending', 'hypertyr' ),
 			'revoked' => __( 'Key revoked', 'hypertyr' ),
 			'expired' => __( 'Verification overdue', 'hypertyr' ),
-			'key_unreadable' => __( 'Key unreadable', 'hypertyr' ),
+			'key_unreadable' => __( 'Reconnect required', 'hypertyr' ),
 			default => __( 'Not connected', 'hypertyr' ),
 		};
 	}

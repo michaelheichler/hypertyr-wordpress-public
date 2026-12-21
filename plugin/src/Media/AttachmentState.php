@@ -232,7 +232,7 @@ final class AttachmentState {
 				),
 			)
 		);
-		$url    = $latest ? wp_get_attachment_image_url( (int) $latest[0], 'large' ) : false;
+		$url    = $latest && current_user_can( 'edit_post', (int) $latest[0] ) ? wp_get_attachment_image_url( (int) $latest[0], 'large' ) : false;
 		return $url ? $url : null;
 	}
 

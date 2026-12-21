@@ -6,6 +6,8 @@ namespace Hypertyr\Label;
 
 use Hypertyr\Inspection\C2paReader;
 use Hypertyr\Inspection\CborDecoder;
+use Hypertyr\Support\ImageLocks;
+use Hypertyr\Support\ImageWorkspace;
 use Hypertyr\Support\LocalFiles;
 
 final class C2paStore {
@@ -28,7 +30,7 @@ final class C2paStore {
 	}
 
 	public static function temp_path_for( string $path ): string {
-		return dirname( $path ) . '/.hypertyr-c2pa-' . bin2hex( random_bytes( 8 ) ) . '-' . basename( $path ) . '.tmp';
+		return ImageWorkspace::path( $path ) ?? '';
 	}
 
 	public static function recovery_dir( string $target = '', ?string $base_dir = null ): ?string {
@@ -118,9 +120,9 @@ final class C2paStore {
 	 * @return array{acquired: bool, value: T|null}
 	 */
 	public static function with_lock( string $scope, string $path, callable $callback ): array {
-		$lock_path = self::lock_path( $scope, $path );
-		$file      = ! isset( self::$held_locks[ $lock_path ] ) ? self::open_lock( $lock_path ) : null;
-		if ( null === $file ) {
+		$lock_path = ImageLocks::signing_path( $scope, $path );
+		$file      = null !== $lock_path && ! isset( self::$held_locks[ $lock_path ] ) ? ImageLocks::acquire( $lock_path, true ) : null;
+		if ( null === $file || null === $lock_path ) {
 			return array(
 				'acquired' => false,
 				'value'    => null,
@@ -139,7 +141,7 @@ final class C2paStore {
 	}
 
 	public static function write_verified_temp( string $temp_path, string $bytes ): bool {
-		if ( ! LocalFiles::write( $temp_path, $bytes ) ) {
+		if ( '' === $temp_path || ! LocalFiles::write( $temp_path, $bytes ) ) {
 			self::delete_temp( $temp_path );
 			return false;
 		}
@@ -580,22 +582,6 @@ final class C2paStore {
 			}
 		}
 		return false;
-	}
-
-	private static function open_lock( string $lock_path ): ?\SplFileObject {
-		try {
-			$file = new \SplFileObject( $lock_path, 'c' );
-		} catch ( \RuntimeException ) {
-			return null;
-		}
-		return $file->flock( LOCK_EX | LOCK_NB ) ? $file : null;
-	}
-
-	private static function lock_path( string $scope, string $path ): string {
-		$canonical = realpath( $path );
-		$key       = false !== $canonical ? $canonical : $path;
-		$dir       = function_exists( 'get_temp_dir' ) ? get_temp_dir() : sys_get_temp_dir();
-		return rtrim( $dir, '/\\' ) . '/hypertyr-c2pa-' . substr( hash( 'sha256', $scope . '|' . $key ), 0, 24 ) . '.lock';
 	}
 
 	/**

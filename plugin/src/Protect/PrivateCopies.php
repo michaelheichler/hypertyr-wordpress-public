@@ -13,7 +13,7 @@ use Hypertyr\Label\LabelError;
 use Hypertyr\Media\DownloadRendition;
 use Hypertyr\Support\LocalFiles;
 
-// Use private storage because uploads have public URLs.
+// Keep the local download store separate from verified artwork and the public uploads tree.
 final class PrivateCopies {
 
 	public const PENDING = 'hypertyr_download_move_pending';
@@ -22,13 +22,17 @@ final class PrivateCopies {
 
 	private static function folder( int $id, bool $create ): ?string {
 		$blog = get_current_blog_id();
-		$base = StoragePathPolicy::configured_wordpress_base_dir( $blog );
+		$base = StoragePathPolicy::configured_wordpress_base_dir( $blog, $create );
 		if ( null === $base || $blog < 1 ) {
+			return null;
+		}
+		$store = DownloadKey::reference( 'directory', '', $create );
+		if ( null === $store ) {
 			return null;
 		}
 		$policy = new StoragePathPolicy();
 		try {
-			$dir = $policy->validate_base_dir( $base . '/hypertyr-downloads-' . $blog . ( $id ? '/' . $id : '' ) );
+			$dir = $policy->validate_base_dir( $base . '/hypertyr-downloads-' . substr( $store, 0, 24 ) . ( $id ? '/' . $id : '' ) );
 			if ( $create ) {
 				return $policy->ensure_private_dir( $dir );
 			}
@@ -46,17 +50,23 @@ final class PrivateCopies {
 		return $dir;
 	}
 
-	private static function stem( int $id ): string {
-		// Bind the credit because the image already contains the source name.
+	private static function stem( int $id ): ?string {
+		// During a credit change, never release an older copy under a new source name.
 		$credit = array( Authorship::credit( $id )?->to_array(), Rights::of( $id )['copyright'] );
-		return self::PREFIX . substr( hash_hmac( 'sha256', (string) wp_json_encode( $credit ), wp_salt() ), 0, 20 );
+		$ref    = DownloadKey::reference( 'credit', (string) wp_json_encode( $credit ) );
+		return null === $ref ? null : self::PREFIX . substr( $ref, 0, 20 );
 	}
 
 	public static function target( int $id, string $attached ): string {
 		if ( ProtectionMode::Open === ProtectionMode::current() ) {
 			return $attached;
 		}
-		return self::require_storage( $id ) . '/' . self::stem( $id ) . '.' . pathinfo( $attached, PATHINFO_EXTENSION );
+		$dir  = self::require_storage( $id );
+		$stem = self::stem( $id );
+		if ( null === $stem ) {
+			throw new LabelError( 'download_storage', esc_html__( 'Protected downloads require private storage outside the public web directory.', 'hypertyr' ) );
+		}
+		return $dir . '/' . $stem . '.' . pathinfo( $attached, PATHINFO_EXTENSION );
 	}
 
 	public static function private_name( string $name ): bool {
@@ -76,8 +86,9 @@ final class PrivateCopies {
 	}
 
 	public static function eligible( int $id, string $path, string $size ): bool {
-		return self::private_name( basename( $path ) )
-			&& str_starts_with( basename( $path ), self::stem( $id ) . '-hypertyr-' . $size . '-' )
+		$stem = self::stem( $id );
+		return null !== $stem && self::private_name( basename( $path ) )
+			&& str_starts_with( basename( $path ), $stem . '-hypertyr-' . $size . '-' )
 			&& self::folder( $id, false ) === dirname( $path )
 			&& ! is_link( $path ) && realpath( $path ) === $path;
 	}
@@ -105,7 +116,7 @@ final class PrivateCopies {
 		return 1 === preg_match( '/-hypertyr-(?:big|small)-[0-9a-f-]{36}\.[a-z0-9]+\z/i', $name );
 	}
 
-	// Revoke links now because rendering runs in the background.
+	// Previously published URLs must stop working before the background render catches up.
 	public static function retire_public( bool $was_open ): void {
 		if ( ! $was_open && ! get_option( self::PENDING ) ) {
 			return;

@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace Hypertyr\Admin;
 
-use Hypertyr\Analytics\Consent;
 use Hypertyr\Authorship\Authorship;
 use Hypertyr\Authorship\Rights;
 use Hypertyr\Config\Config;
-use Hypertyr\Rest\AnalyticsController;
 use Hypertyr\Rest\DeclarationProof;
-use Hypertyr\Rest\SiteController;
 use Hypertyr\Connection\Connection;
 use Hypertyr\Connection\OAuth;
 use Hypertyr\Events\EventQueue;
@@ -47,10 +44,6 @@ final class ClientState {
 			'tdmrep_reachable' => TdmRep::reachable(),
 			'tier'             => $account->tier,
 			'capabilities'     => $account->capabilities,
-			'analytics'        => array(
-				'interaction' => Consent::interaction(),
-				'endpoint'    => esc_url_raw( add_query_arg( '_wpnonce', wp_create_nonce( 'wp_rest' ), rest_url( SiteController::NAMESPACE . AnalyticsController::PATH ) ) ),
-			),
 			'limits'           => array(
 				'sizeMin'    => Placement::SIZE_MIN,
 				'sizeMax'    => Placement::SIZE_MAX,
@@ -63,7 +56,7 @@ final class ClientState {
 				'active' => WizardAccess::wizard_active( get_current_user_id() ),
 				'mimes'  => AttachmentState::MIMES,
 			),
-			'preview'          => AttachmentState::latest_preview_url() ?? DisplayImage::url( DisplayArtwork::SAMPLE ),
+			'preview'          => ( current_user_can( 'manage_options' ) ? AttachmentState::latest_preview_url() : null ) ?? DisplayImage::url( DisplayArtwork::SAMPLE ),
 			'privacy'          => Privacy::notice(),
 			'health'           => null,
 			'imagick'          => ImageIo::imagick_available(),
@@ -93,7 +86,7 @@ final class ClientState {
 			'artwork'       => DisplayImage::url( 'labels/' ),
 			'brand'         => DisplayImage::url( 'brand/' ),
 			'pdf'           => PdfDownload::url(),
-			'overviewCsv'   => OverviewExport::url(),
+			'overviewCsv'   => current_user_can( 'manage_options' ) ? OverviewExport::url() : '',
 			'privacyPage'   => admin_url( 'options-privacy.php?tab=policyguide' ),
 			'media'         => rest_url( 'wp/v2/media' ),
 			'library'       => admin_url( 'upload.php' ),

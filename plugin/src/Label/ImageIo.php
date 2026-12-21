@@ -10,11 +10,20 @@ final class ImageIo {
 
 	public const MAX_PIXELS = 50_000_000;
 
+	/** Verified database artwork stays in memory. Packaged free labels use paths. */
+	public static function is_png_blob( string $source ): bool {
+		return str_starts_with( $source, "\x89PNG\r\n\x1a\n" );
+	}
+
+	public static function read_png( string $source ): \GdImage|false {
+		return self::is_png_blob( $source ) ? imagecreatefromstring( $source ) : imagecreatefrompng( $source );
+	}
+
 	/**
 	 * @return array{0: int, 1: int, 2: string}
 	 */
 	public function dimensions( string $path ): array {
-		$info = wp_getimagesize( $path );
+		$info = self::is_png_blob( $path ) ? getimagesizefromstring( $path ) : wp_getimagesize( $path );
 		if ( ! $info ) {
 			throw new LabelError( 'unreadable', esc_html__( 'WordPress cannot read this image.', 'hypertyr' ) );
 		}
@@ -34,7 +43,7 @@ final class ImageIo {
 	}
 
 	public function readable( string $path ): bool {
-		return is_readable( $path );
+		return self::is_png_blob( $path ) || is_readable( $path );
 	}
 
 	/**

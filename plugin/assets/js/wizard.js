@@ -2,7 +2,6 @@
 import apiFetch from '@wordpress/api-fetch';
 import { createRoot } from '@wordpress/element';
 import domReady from '@wordpress/dom-ready';
-import startTracking from './lib/analytics';
 import { startWizard } from './lib/api';
 import { applyTheme } from './lib/theme';
 import UploaderReturn from './wizard/UploaderReturn';
@@ -43,7 +42,6 @@ domReady( () => {
 	);
 	if ( takeover ) {
 		mountAfterTitle( takeover, <UploadWizard /> );
-		startTracking( 'wizard' );
 		return;
 	}
 	const core = document.querySelector( '.hypertyr-core-uploader .wrap' );

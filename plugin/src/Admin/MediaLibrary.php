@@ -36,7 +36,7 @@ final class MediaLibrary {
 	}
 
 	public static function column( string $column, int $attachment_id ): void {
-		if ( self::COLUMN !== $column || ! AttachmentState::is_labellable( $attachment_id ) ) {
+		if ( self::COLUMN !== $column || ! current_user_can( 'edit_post', $attachment_id ) || ! AttachmentState::is_labellable( $attachment_id ) ) {
 			return;
 		}
 		echo wp_kses_post( Chips::for_attachment( $attachment_id ) );
@@ -47,7 +47,7 @@ final class MediaLibrary {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function fields( array $fields, \WP_Post $post ): array {
-		if ( ! AttachmentState::is_labellable( $post->ID ) ) {
+		if ( ! current_user_can( 'edit_post', $post->ID ) || ! AttachmentState::is_labellable( $post->ID ) ) {
 			return $fields;
 		}
 		$fields['hypertyr'] = array(
@@ -87,7 +87,8 @@ final class MediaLibrary {
 	 * @param array<int, int|string> $ids
 	 */
 	public static function handle_bulk( string $redirect, string $action, array $ids ): string {
-		if ( ! str_starts_with( $action, 'hypertyr_' ) ) {
+		// WordPress verifies the bulk-media nonce before invoking handle_bulk_actions-upload.
+		if ( ! str_starts_with( $action, 'hypertyr_' ) || ! current_user_can( 'upload_files' ) ) {
 			return $redirect;
 		}
 		$features = array(
@@ -97,7 +98,7 @@ final class MediaLibrary {
 		if ( isset( $features[ $action ] ) && ! self::can_use( $features[ $action ] ) ) {
 			return $redirect;
 		}
-		$ids = array_values( array_filter( array_map( 'intval', $ids ), static fn ( int $id ): bool => current_user_can( 'edit_post', $id ) && AttachmentState::is_labellable( $id ) ) );
+		$ids = array_values( array_filter( array_map( 'intval', $ids ), static fn ( int $id ): bool => 'attachment' === get_post_type( $id ) && current_user_can( 'edit_post', $id ) && AttachmentState::is_labellable( $id ) ) );
 		if ( 'hypertyr_pdf' === $action ) {
 			return PdfDownload::url( $ids );
 		}

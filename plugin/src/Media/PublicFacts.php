@@ -56,10 +56,7 @@ final class PublicFacts {
 	 * @return array<string, mixed>|null
 	 */
 	public function for_attachment( int $attachment_id ): ?array {
-		if ( 'attachment' !== get_post_type( $attachment_id ) ) {
-			return null;
-		}
-		if ( ! self::is_public( $attachment_id ) && ! current_user_can( 'edit_post', $attachment_id ) ) {
+		if ( ! self::can_view( $attachment_id ) ) {
 			return null;
 		}
 		$account_items = array_values( array_filter( $this->account->popover_items(), 'is_string' ) );
@@ -147,8 +144,7 @@ final class PublicFacts {
 	 * @return array{big: ?string, small: ?string}
 	 */
 	private static function downloads( int $attachment_id ): array {
-		$protected = ProtectionMode::Open !== ProtectionMode::current();
-		if ( ! Authorship::downloadable( $attachment_id ) || ! self::is_public( $attachment_id, $protected ) ) {
+		if ( ! Authorship::downloadable( $attachment_id ) || ! self::is_public( $attachment_id, require_unprotected: true ) ) {
 			return self::NO_DOWNLOADS;
 		}
 		return array(
@@ -157,13 +153,25 @@ final class PublicFacts {
 		);
 	}
 
+	public static function can_view( int $attachment_id ): bool {
+		if ( $attachment_id <= 0 || 'attachment' !== get_post_type( $attachment_id ) ) {
+			return false;
+		}
+		$parent = wp_get_post_parent_id( $attachment_id );
+		if ( post_password_required( $attachment_id ) || ( $parent && post_password_required( $parent ) ) ) {
+			return false;
+		}
+		return self::is_public( $attachment_id, require_unprotected: false )
+			|| ( current_user_can( 'edit_post', $attachment_id ) && ( ! $parent || current_user_can( 'edit_post', $parent ) ) );
+	}
+
 	// Because this public route must not reveal files or metadata that core media hides.
-	public static function is_public( int $attachment_id, bool $require_unprotected = false ): bool {
+	public static function is_public( int $attachment_id, bool $require_unprotected = true ): bool {
 		$parent = wp_get_post_parent_id( $attachment_id );
 		if ( ! is_post_publicly_viewable( $attachment_id ) || ( $parent && ! is_post_publicly_viewable( $parent ) ) ) {
 			return false;
 		}
-		// Check passwords directly because download rules apply to all visitors.
+		// Protection rules and grants are independent of any visitor password cookie.
 		return ! $require_unprotected || ( '' === get_post_field( 'post_password', $attachment_id, 'raw' )
 			&& ( ! $parent || '' === get_post_field( 'post_password', $parent, 'raw' ) ) );
 	}

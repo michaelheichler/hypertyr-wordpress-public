@@ -1,6 +1,6 @@
 /* Proprietary, all rights reserved, not under the GPL. See LICENSE-PROPRIETARY. */
 import { sha256 } from '@noble/hashes/sha2.js';
-import { bytesToHex } from '@noble/hashes/utils.js';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { LogoShapes } from './HypertyrLogo';
 
 // Pin each ordered array from PrivateDisplayOriginals::PATHS because the browser receives mutable data.
@@ -19,7 +19,7 @@ function originalPaths( { name, count } ) {
 	if ( ! paths.every( ( d ) => typeof d === 'string' ) ) {
 		return null;
 	}
-	const digest = bytesToHex( sha256( JSON.stringify( paths ) ) );
+	const digest = bytesToHex( sha256( utf8ToBytes( JSON.stringify( paths ) ) ) );
 	return digest === PATH_DIGESTS[ name ] ? paths : null;
 }
 

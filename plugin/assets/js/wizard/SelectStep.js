@@ -87,7 +87,6 @@ export default function SelectStep( { onSelect, headingRef } ) {
 				<Button
 					variant="primary"
 					className="hypertyr-drop__button"
-					data-hypertyr-track="wizard.select"
 					onClick={ () => input.current?.click() }
 					__next40pxDefaultSize
 				>

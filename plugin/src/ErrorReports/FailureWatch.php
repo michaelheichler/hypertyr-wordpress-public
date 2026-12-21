@@ -91,7 +91,7 @@ final class FailureWatch {
 		}
 	}
 
-	/** @param array<int, mixed> $hook_args */
+	/** @param array<mixed> $hook_args */
 	private static function close_request( array $hook_args ): void {
 		$response = $hook_args[0] ?? null;
 		$args     = $hook_args[3] ?? array();

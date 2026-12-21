@@ -6,6 +6,7 @@ namespace Hypertyr\Media;
 
 use Hypertyr\Api\Multipart;
 use Hypertyr\Label\LabelError;
+use Hypertyr\Support\ImageWorkspace;
 use Hypertyr\Support\LocalFiles;
 
 final class ImageFiles {
@@ -77,7 +78,7 @@ final class ImageFiles {
 	}
 
 	public static function temp_for( string $file ): string {
-		return dirname( $file ) . '/.hypertyr-' . wp_generate_password( 8, false ) . '-' . basename( $file );
+		return ImageWorkspace::path( $file ) ?? throw new LabelError( 'write_failed', esc_html__( 'The labelled image could not be written.', 'hypertyr' ) );
 	}
 
 	public static function swap( string $temp, string $file ): void {

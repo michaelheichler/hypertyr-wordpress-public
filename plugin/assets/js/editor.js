@@ -4,10 +4,8 @@ import { registerBlockType } from '@wordpress/blocks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
-import { useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import AttachmentPanel from './components/AttachmentPanel';
-import startTracking from './lib/analytics';
 import { applyTheme } from './lib/theme';
 import './styles/admin.scss';
 import './styles/panel.scss';
@@ -21,9 +19,6 @@ function themeImagePanel( panel ) {
 }
 
 function BlockAttachmentPanel( { id } ) {
-	useEffect( () => {
-		startTracking( 'editor' );
-	}, [] );
 	return <AttachmentPanel key={ id } id={ id } showBrand={ false } />;
 }
 

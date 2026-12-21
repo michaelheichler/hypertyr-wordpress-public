@@ -252,7 +252,7 @@ final class DownloadRendition {
 	/**
 	 * @return array{hypertyr_download: ?string, hypertyr_download_small: ?string}
 	 */
-	public static function stage( int $id, LabelState $state, ?DownloadPlan $plan, callable $assert_owned, ?Credit $credit = null, ?Compositor $compositor = null ): array {
+	public static function stage( int $id, LabelState $state, ?DownloadPlan $plan, callable $assert_owned, ?Credit $credit = null, ?Compositor $compositor = null, ?string $workspace = null ): array {
 		if ( null === $plan || ! $plan->copies ) {
 			return self::NONE;
 		}
@@ -271,13 +271,21 @@ final class DownloadRendition {
 			ResultName::checked_title( $placement )
 		);
 		$targets = self::staging_paths( PrivateCopies::target( $id, $attached ) );
+		if ( null !== $workspace ) {
+			$targets = array_map( static fn ( string $target ): string => $workspace . '/' . basename( $target ), $targets );
+		}
+		$finish  = static function ( string $stage ) use ( $original, $record, $assert_owned ): void {
+			if ( ! Metadata::write( $original, $stage, $record ) ) {
+				throw new LabelError( 'write_failed', esc_html__( 'The labelled image could not be written.', 'hypertyr' ) );
+			}
+			$assert_owned();
+		};
 		$sources = self::sources( $original, $placement, $plan->qr, $credit, $compositor );
 		$staged  = array();
 		try {
 			foreach ( array_filter( $sources ) as $key => $source ) {
-				self::burn( $source, $targets[ $key ], $placement, $plan->qr, $assert_owned, $credit, $compositor );
+				self::burn( $source, $targets[ $key ], $placement, $plan->qr, $finish, $credit, $compositor );
 				$staged[ $key ] = basename( $targets[ $key ] );
-				Metadata::write( $original, $targets[ $key ], $record );
 			}
 		} catch ( \Throwable $error ) {
 			self::delete_staged( dirname( $targets[ self::FILE ] ), $staged );
@@ -435,13 +443,13 @@ final class DownloadRendition {
 		return 'pill' === $choice['form'];
 	}
 
-	private static function burn( string $source, string $target, Placement $placement, ?QrMatrix $qr, callable $assert_owned, ?Credit $credit, Compositor $compositor ): void {
+	private static function burn( string $source, string $target, Placement $placement, ?QrMatrix $qr, callable $finish, ?Credit $credit, Compositor $compositor ): void {
 		$temp = ImageFiles::temp_for( $target );
 		try {
 			if ( null === $qr || ! self::burned_with_qr( $compositor, $source, $temp, new QrPill( $placement, $qr ), $credit ) ) {
 				$compositor->burn( $source, $temp, $placement, $credit );
 			}
-			$assert_owned();
+			$finish( $temp );
 			ImageFiles::swap( $temp, $target );
 		} finally {
 			if ( is_file( $temp ) ) {

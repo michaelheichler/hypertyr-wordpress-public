@@ -26,7 +26,7 @@ If WordPress runs in a subdirectory, the plugin cannot publish rules at the doma
 
 == External services ==
 
-Review the [privacy policy](https://app.hypertyr.de/datenschutz) before you use an online service.
+Before using an online service, review the hypertyr [Terms of Use](https://hypertyr.de/nutzungsbedingungen/) and [Privacy Policy](https://hypertyr.de/datenschutz/).
 
 = Optional free hUp signing =
 
@@ -38,7 +38,7 @@ The C2PA signature records the publisher's declaration. Only DETECT assesses the
 
 Connect with OAuth or a site key. WordPress sends your site address, site name, language, software versions and multisite status to hypertyr.
 The service associates your site with your Account. The plugin retrieves plan access, Quota, settings and service information.
-Domain validation and notification settings use this connection. Disconnect to stop future account access from this site.
+Domain validation and notification settings use this connection. Disconnect to stop future account access from this site. Reconnect after changing the site address or the WordPress security keys that protect your connection.
 
 = Certification artwork =
 
@@ -46,7 +46,7 @@ WordPress automatically retrieves signed artwork from hypertyr for eligible site
 
 Only an image with a valid certificate can carry a certification badge. New checks in the wizard start with publication selected. Clear the switch to keep the certificate private.
 
-WordPress needs private storage outside the web root. If automatic setup fails, ask your host to configure HYPERTYR_BRAND_STORAGE_DIR.
+The plugin verifies the signed package and stores the original artwork in a separate table in your WordPress database. Editors with access to an image can preview the badge on a reduced copy of the image.
 
 = Optional download and training protection =
 
@@ -55,6 +55,8 @@ When you save protection settings, WordPress sends the connected site ID and you
 On labelled images, With source and Blocked cover direct links to image files, download buttons, right-click and drag. Links to pages work as usual. Free and Open leave these actions alone. These settings cannot prevent screenshots or copying an image that a browser already displays.
 
 With source requires a credit. WordPress requests approval for each download using a coded copy reference, the requested size, credit status, policy version and a one-time code. The protection service receives no image files or visitor details. WordPress keeps the files in private local storage and serves the approved copy. If approval fails, the download stays unavailable. Blocked offers no download.
+
+Protected downloads need private storage outside the web root. If automatic setup fails, ask your host to configure HYPERTYR_DOWNLOAD_STORAGE_DIR.
 
 = Images and credentials =
 
@@ -70,7 +72,7 @@ A public Certificate can expose the declared information to visitors. Withdrawal
 
 = Usage statistics =
 
-Usage reporting requires a separate choice. Local labels do not require analytics. Review the privacy settings before you enable reporting.
+If you enable usage reporting on a connected site, hypertyr receives counts of plugin activity, connections, labels applied, kept or removed, and checks by result. Each count must reach five before WordPress sends it. Local labels work without reporting.
 
 = Error reports =
 
@@ -112,6 +114,14 @@ To rebuild the JavaScript and CSS bundles from that repository, install Node.js 
 The repository `README.md` explains how to update translation catalogs and verify bundled dependencies.
 
 == Changelog ==
+
+= 1.0.1 =
+* Raised the minimum WordPress version to 6.9 and updated Action Scheduler to 4.2.0.
+* Removed interaction analytics. Optional usage statistics and error reporting remain separate.
+* Moved certified artwork into the site database and restricted previews to editors of each image.
+* Protected image facts on private and password-protected posts and removed downloads from password-protected popovers.
+* Updated temporary image storage, download keys, request checks and admin menus.
+* Added links to the Terms of Use and Privacy Policy for hypertyr online services.
 
 = 1.0.0 =
 * Added plan controls for certification, download protection, MARK and AI training preferences.

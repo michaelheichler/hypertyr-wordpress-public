@@ -27,7 +27,6 @@ export default function SaveBar( {
 			<div className="hypertyr-savebar">
 				<Button
 					variant="primary"
-					data-hypertyr-track="settings.save"
 					onClick={ () => onSave() }
 					isBusy={ status === SAVE.saving }
 					disabled={ ! canSave( status ) }

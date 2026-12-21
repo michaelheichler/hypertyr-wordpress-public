@@ -23,7 +23,7 @@ final class TdmRep {
 		add_action( 'wp_head', array( self::class, 'meta' ), 1 );
 		add_filter( 'wp_headers', array( self::class, 'headers' ) );
 		add_action( 'updated_option', array( self::class, 'on_option_change' ), 10, 1 );
-		// Flush on post edits because the parent controls image visibility.
+		// Parent visibility and passwords can change without touching any attachment metadata.
 		add_action( 'clean_post_cache', array( self::class, 'flush_cache' ), 10, 0 );
 		add_action( 'added_post_meta', array( self::class, 'on_meta_change' ), 10, 3 );
 		add_action( 'updated_post_meta', array( self::class, 'on_meta_change' ), 10, 3 );

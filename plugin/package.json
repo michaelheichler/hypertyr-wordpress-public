@@ -7,14 +7,20 @@
   "scripts": {
     "build": "wp-scripts build assets/js/settings.js assets/js/media.js assets/js/editor.js assets/js/wizard.js assets/js/pin.js assets/js/frontend.js --output-path=assets/dist",
     "start": "wp-scripts start assets/js/settings.js assets/js/media.js assets/js/editor.js assets/js/wizard.js assets/js/pin.js assets/js/frontend.js --output-path=assets/dist",
-    "test:unit": "wp-scripts test-unit-js assets/js",
-    "test:mock": "wp-scripts test-unit-js --roots=../tools/mock-backend",
+    "test:unit": "wp-scripts test-unit-jest assets/js",
+    "test:mock": "wp-scripts test-unit-jest --roots=../tools/mock-backend",
     "lint:js": "wp-scripts lint-js assets/js",
     "lint:css": "wp-scripts lint-style 'assets/js/**/*.scss'"
   },
   "devDependencies": {
-    "@noble/hashes": "1.8.0",
-    "@wordpress/scripts": "^30.0.0",
-    "typescript": "~5.9.3"
+    "@babel/core": "7.29.21",
+    "@noble/hashes": "2.5.1",
+    "@wordpress/babel-preset-default": "10.4.1",
+    "@wordpress/jest-preset-default": "14.2.0",
+    "@wordpress/scripts": "38.0.1",
+    "babel-jest": "30.5.2",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "typescript": "7.1.2"
   }
 }

@@ -50,23 +50,23 @@ final class UnisonoPassport {
 	}
 
 	private const JOURNEY_COPY = array(
-		'c2pa_ai_declared'        => array(
+		'c2pa_ai_declared'      => array(
 			'de' => 'Laut Datei hat KI das Bild erstellt oder bearbeitet.',
 			'en' => 'The file says AI created or edited this image.',
 		),
-		'camera_native_exif'      => array(
+		'camera_native_exif'    => array(
 			'de' => 'Die Datei enthält Angaben der Kamera.',
 			'en' => 'The file includes details from the camera.',
 		),
-		'editor_export'           => array(
+		'editor_export'         => array(
 			'de' => 'Ein Bildbearbeitungsprogramm hat die Datei neu gespeichert.',
 			'en' => 'An editing app saved the image again.',
 		),
-		'compressed_or_resized'   => array(
+		'compressed_or_resized' => array(
 			'de' => 'In dieser Datei sind feine Details schwer zu erkennen.',
 			'en' => 'Fine details are hard to see in this file.',
 		),
-		'neutral_absent'          => array(
+		'neutral_absent'        => array(
 			'de' => 'Aus der Datei geht die Herkunft des Bildes nicht hervor.',
 			'en' => 'The file does not show where the image came from.',
 		),

@@ -32,7 +32,6 @@ export function Action( { service } ) {
 			<a
 				href={ service === 'local' ? urls.connect : urls.overview }
 				className={ `${ BUTTON } is-primary hypertyr-service__action` }
-				data-hypertyr-track={ `service.${ service }` }
 			>
 				{ service === 'local'
 					? __( 'Connect with hypertyr', 'hypertyr' )
@@ -55,7 +54,6 @@ export function Action( { service } ) {
 			className={ `${ BUTTON } is-secondary hypertyr-service__action${
 				busy ? ' is-busy' : ''
 			}` }
-			data-hypertyr-track="service.retry"
 		>
 			{ __( 'Check connection', 'hypertyr' ) }
 		</button>

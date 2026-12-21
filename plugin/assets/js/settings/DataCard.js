@@ -2,11 +2,11 @@
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { Button, Card, CardBody, ToggleControl } from '@wordpress/components';
-import { boot, updateBoot } from '../lib/boot';
+import { boot } from '../lib/boot';
 import SaveBar from './SaveBar';
 import useSettingsDraft from './useSettingsDraft';
 
-const KEYS = [ 'analytics_site', 'analytics_interaction' ];
+const KEYS = [ 'analytics_site' ];
 
 function PrivacyNotice( { privacy, guideUrl } ) {
 	const [ copied, setCopied ] = useState( false );
@@ -76,12 +76,6 @@ function PrivacyNotice( { privacy, guideUrl } ) {
 }
 
 function Analytics( { settings, change, policyUrl } ) {
-	const site = ( on ) => {
-		change( 'analytics_site' )( on );
-		if ( ! on ) {
-			change( 'analytics_interaction' )( false );
-		}
-	};
 	return (
 		<>
 			<h2 className="hypertyr-card__title hypertyr-data__analytics">
@@ -94,17 +88,7 @@ function Analytics( { settings, change, policyUrl } ) {
 						'hypertyr'
 					) }
 					checked={ !! settings.analytics_site }
-					onChange={ site }
-					__nextHasNoMarginBottom
-				/>
-				<ToggleControl
-					label={ __(
-						'Include counts of views and clicks on hypertyr screens',
-						'hypertyr'
-					) }
-					checked={ !! settings.analytics_interaction }
-					disabled={ ! settings.analytics_site }
-					onChange={ change( 'analytics_interaction' ) }
+					onChange={ change( 'analytics_site' ) }
 					__nextHasNoMarginBottom
 				/>
 			</div>
@@ -129,16 +113,6 @@ export default function DataCard() {
 	// Because no switch on this card may save on its own (owner ruling of 2026-11-23).
 	const { settings, status, change, save, reset } = useSettingsDraft( KEYS );
 
-	const persist = async () => {
-		await save();
-		updateBoot( {
-			analytics: {
-				...boot().analytics,
-				interaction: !! boot().settings?.analytics_interaction,
-			},
-		} );
-	};
-
 	return (
 		<Card className="hypertyr-card hypertyr-data">
 			<CardBody>
@@ -153,7 +127,7 @@ export default function DataCard() {
 				/>
 				<SaveBar
 					status={ status }
-					onSave={ persist }
+					onSave={ save }
 					onDiscard={ reset }
 					label={ __( 'Save privacy settings', 'hypertyr' ) }
 					errorTitle={ __(

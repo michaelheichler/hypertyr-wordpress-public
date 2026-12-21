@@ -6,7 +6,7 @@ namespace Hypertyr\Support;
 
 final class PluginInfo {
 
-	public const VERSION = '1.0.0';
+	public const VERSION = '1.0.1';
 
 	private const DEFAULT_API_BASE = 'https://app.hypertyr.de';
 

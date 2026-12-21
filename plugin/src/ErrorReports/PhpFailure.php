@@ -46,7 +46,7 @@ final class PhpFailure {
 			return null;
 		}
 		$message  = is_string( $error['message'] ?? null ) ? $error['message'] : '';
-		$location = self::location( (string) ( $error['file'] ?? '' ), (int) ( $error['line'] ?? 0 ) );
+		$location = self::location( is_string( $error['file'] ?? null ) ? $error['file'] : '', is_int( $error['line'] ?? null ) ? $error['line'] : 0 );
 		$thrown   = preg_match( '/\AUncaught ([A-Za-z_\\\\][A-Za-z0-9_\\\\]*)/', $message, $match ) ? $match[1] : null;
 		if ( null !== $thrown ) {
 			$location ??= self::message_location( $message );

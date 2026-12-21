@@ -16,10 +16,10 @@ final class JobPurge {
 		if ( ! self::exists( $actions ) || ! self::exists( $groups ) ) {
 			return;
 		}
-		// Check both markers because plugins can share a group.
+		// Other plugins can use the same group or a similar hook. Our jobs always have both markers.
 		$hooks = $wpdb->esc_like( Jobs::GROUP . '_' ) . '%';
 		if ( self::exists( $claims ) ) {
-			// Keep mixed claims because other plugins still need them.
+			// A claim belongs to us only when every action in the batch belongs to us.
 			$wpdb->query(
 				$wpdb->prepare(
 					'DELETE FROM %i WHERE claim_id IN (

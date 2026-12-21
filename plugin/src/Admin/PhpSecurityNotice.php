@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Hypertyr\Admin;
 
+use Hypertyr\Support\PluginInfo;
+
 final class PhpSecurityNotice {
 
 	public const RECOMMENDED_BRANCHES = array( '8.4', '8.5' );
@@ -24,6 +26,7 @@ final class PhpSecurityNotice {
 	);
 
 	public static function register(): void {
+		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
 		add_action( 'admin_notices', array( self::class, 'render' ) );
 		add_action( 'network_admin_notices', array( self::class, 'render' ) );
 		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( self::class, 'dismiss' ) );
@@ -49,7 +52,7 @@ final class PhpSecurityNotice {
 				$floors[ $branch ] = $remote;
 			}
 		}
-		uksort( $floors, 'version_compare' );
+		uksort( $floors, static fn ( string $left, string $right ): int => version_compare( $left, $right ) );
 		return $floors;
 	}
 
@@ -132,21 +135,24 @@ final class PhpSecurityNotice {
 		wp_send_json_success();
 	}
 
+	private static function visible(): bool {
+		return current_user_can( 'manage_options' ) && ! self::is_dismissed( get_current_user_id() ) && self::should_warn();
+	}
+
+	public static function enqueue(): void {
+		if ( ! is_user_admin() && self::visible() ) {
+			wp_enqueue_script( 'hypertyr-php-security-notice', PluginInfo::url() . 'assets/admin/php-security-notice.js', array(), PluginInfo::VERSION, true );
+		}
+	}
+
 	public static function render(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-		if ( self::is_dismissed( get_current_user_id() ) ) {
-			return;
-		}
-		$text = self::message( PHP_VERSION );
+		$text = self::visible() ? self::message( PHP_VERSION ) : null;
 		if ( null === $text ) {
 			return;
 		}
 		$level = self::is_vulnerable( PHP_VERSION ) ? 'notice-error' : 'notice-warning';
 		$nonce = wp_create_nonce( self::AJAX_ACTION );
-		echo '<div class="notice ' . esc_attr( $level ) . ' is-dismissible hypertyr-php-notice" data-hypertyr-php-nonce="' . esc_attr( $nonce ) . '"><p><strong>hypertyr:</strong> ' . esc_html( $text ) . '</p></div>';
-		echo '<script>(function(){var n=document.querySelector(".hypertyr-php-notice[data-hypertyr-php-nonce]");if(!n)return;n.addEventListener("click",function(e){if(!e.target.closest(".notice-dismiss"))return;var f=new FormData();f.append("action","' . esc_js( self::AJAX_ACTION ) . '");f.append("nonce",n.getAttribute("data-hypertyr-php-nonce")||"");if(window.ajaxurl&&window.fetch){window.fetch(window.ajaxurl,{method:"POST",credentials:"same-origin",body:f});}});})();</script>';
+		echo '<div class="notice ' . esc_attr( $level ) . ' is-dismissible hypertyr-php-notice" data-hypertyr-php-action="' . esc_attr( self::AJAX_ACTION ) . '" data-hypertyr-php-nonce="' . esc_attr( $nonce ) . '"><p><strong>hypertyr:</strong> ' . esc_html( $text ) . '</p></div>';
 	}
 
 	private static function normalize( string $version ): string {

@@ -1,6 +1,6 @@
 # hypertyr WordPress plugin source
 
-This repository contains the readable source for **hypertyr AI Act Labels & DETECT 1.0.0**. It supports code review and local builds. Use the installable ZIP to add the plugin to WordPress.
+This repository contains the readable source for **hypertyr AI Act Labels & DETECT 1.0.1**. It supports code review and local builds. Use the installable ZIP to add the plugin to WordPress.
 
 Publishers can label images offline. Free hUp signing records the publisher’s declaration in a C2PA credential. A separate DETECT check gives hypertyr’s assessment of the image.
 
@@ -24,7 +24,7 @@ python3 -B tools/release/prepare.py
 
 This command combines the [WordPress metadata](tools/release/wordpress.json) with the [entry point](tools/release/entrypoint.php) and [directory description](tools/release/description.txt). It creates `plugin/hypertyr.php` and `plugin/readme.txt`.
 
-Composer restores [Action Scheduler 3.9.3](https://github.com/woocommerce/action-scheduler/tree/c58cdbab17651303d406cd3b22cf9d75c71c986c) from the lock file. The build disables Composer plugins and scripts. It checks every upstream file against the [inventory](tools/release/dependencies/inventory.json) and copies the 99 runtime files into `plugin/lib/action-scheduler/`. The installable ZIP bundles this library. WordPress needs no Composer installation.
+Composer restores [Action Scheduler 4.2.0](https://github.com/woocommerce/action-scheduler/tree/9e2c6b02e89652bade4445ea2ca5fb12e0fa7242) from the lock file. The build disables Composer plugins and scripts. It checks every upstream file against the [inventory](tools/release/dependencies/inventory.json) and copies the 100 runtime files into `plugin/lib/action-scheduler/`. The installable ZIP bundles this library. WordPress needs no Composer installation.
 
 To check the restored files offline, run the following command.
 

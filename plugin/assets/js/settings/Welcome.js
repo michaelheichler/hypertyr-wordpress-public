@@ -100,7 +100,6 @@ export default function Welcome( { connection } ) {
 					<a
 						href={ urls.upload }
 						className="components-button is-primary is-next-40px-default-size"
-						data-hypertyr-track="welcome.upload"
 					>
 						{ __( 'Label the first image', 'hypertyr' ) }
 					</a>
@@ -108,7 +107,6 @@ export default function Welcome( { connection } ) {
 						<a
 							href={ urls.connect }
 							className="components-button is-secondary is-next-40px-default-size hypertyr-welcome__connect"
-							data-hypertyr-track="welcome.connect"
 						>
 							{ __( 'Connect with hypertyr', 'hypertyr' ) }
 						</a>

@@ -39,28 +39,11 @@ final class DisplayArtwork {
 			if ( $profile?->paid_only ) {
 				return new self( SiteAssetStore::try_for_current_site(), $profile, $dir );
 			}
-			$base = null === $profile ? null : StoragePathPolicy::configured_wordpress_base_dir( $site_id );
-			if ( null !== $base ) {
-				return new self( self::site_store( $site_id, $base ), $profile, $dir );
-			}
 			$state = ( new WordPressStateStore() )->read_snapshot( $site_id )->state;
 			return new self( null, null, null === $state->active ? $dir : '' );
 		} catch ( BrandVerificationException ) {
 			return new self( null, null, '' );
 		}
-	}
-
-	private static function site_store( int $site_id, string $base ): SiteAssetStore {
-		// Cache only the store because activation and rollback can change the release between two badges.
-		static $store;
-		static $site;
-		static $directory;
-		if ( null === $store || $site !== $site_id || $directory !== $base ) {
-			$store     = SiteAssetStore::for_current_site( $base );
-			$site      = $site_id;
-			$directory = $base;
-		}
-		return $store;
 	}
 
 	public function bytes( string $id ): ?string {

@@ -27,7 +27,6 @@ function Actions( { urls, wizard } ) {
 			<Button
 				variant="primary"
 				href={ urls.upload }
-				data-hypertyr-track="overview.upload"
 				__next40pxDefaultSize
 			>
 				{ wizard

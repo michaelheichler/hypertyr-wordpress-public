@@ -10,7 +10,7 @@ use Hypertyr\Connection\Connection;
 use Hypertyr\Support\PlanSettings;
 use Hypertyr\Support\Settings;
 
-/** @phpstan-type Policy array{download:string,training:string,revision:string,patterns:list<string>,site_reservation:bool,image_reservation:bool} */
+/** @phpstan-type Policy array{download: string, training: string, revision: string, patterns: list<string>, site_reservation: bool, image_reservation: bool} */
 final class ProtectionService {
 
 	public const OPTION = 'hypertyr_protection_policy';
@@ -103,7 +103,7 @@ final class ProtectionService {
 		$training = $account->can( 'protect' ) ? $clean['ai_protection'] : 'off';
 		$previous = self::current();
 		if ( ( $previous['download'] ?? 'open' ) === $download && ( $previous['training'] ?? 'off' ) === $training ) {
-			// Allow a retry because the site may have missed the policy response.
+			// An explicit retry can repair a lost policy reply. Keep hUp independent.
 			if ( null === $previous || $visible['signed_c2pa_declaration'] !== $clean['signed_c2pa_declaration'] || $visible['declarant_role'] !== $clean['declarant_role'] ) {
 				return;
 			}
@@ -120,7 +120,7 @@ final class ProtectionService {
 			if ( ! $choice ) {
 				return false;
 			}
-			// Keep the default off because the choice covers only one image.
+			// A site can reserve a single image while the site-wide default stays off.
 			self::configure( 'open', 'off' );
 			$policy = self::current();
 		}

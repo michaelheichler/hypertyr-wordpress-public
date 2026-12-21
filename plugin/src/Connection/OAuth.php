@@ -70,11 +70,13 @@ final class OAuth {
 	}
 
 	public static function complete( string $state, string $code ): Account {
-		$pending = '' === $state ? false : get_transient( self::TRANSIENT . $state );
-		delete_transient( self::TRANSIENT . $state );
+		$pending  = '' === $state ? false : get_transient( self::TRANSIENT . $state );
 		$user     = is_array( $pending ) ? self::pending_user( $pending ) : -1;
 		$verifier = is_array( $pending ) && is_string( $pending['verifier'] ?? null ) ? $pending['verifier'] : '';
 		if ( ! is_array( $pending ) || get_current_user_id() !== $user || '' === $verifier || '' === $code ) {
+			throw new ApiError( 'oauth_state' );
+		}
+		if ( ! delete_transient( self::TRANSIENT . $state ) ) {
 			throw new ApiError( 'oauth_state' );
 		}
 		$token = self::exchange_token( $code, $verifier );

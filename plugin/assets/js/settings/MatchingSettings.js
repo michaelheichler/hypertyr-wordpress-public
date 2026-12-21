@@ -84,12 +84,7 @@ function MatchingSaveBar( { status, valid, save, reset } ) {
 	if ( status === SAVE.error || ( failed && status === SAVE.dirty ) ) {
 		return (
 			<div className="hypertyr-savebar">
-				<Button
-					variant="primary"
-					disabled={ ! valid }
-					data-hypertyr-track="settings.save"
-					onClick={ save }
-				>
+				<Button variant="primary" disabled={ ! valid } onClick={ save }>
 					{ __( 'Retry save', 'hypertyr' ) }
 				</Button>
 				<Button variant="secondary" onClick={ reset }>

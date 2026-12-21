@@ -20,7 +20,7 @@ use Hypertyr\Support\PluginInfo;
 use Hypertyr\Support\SiteZone;
 
 /**
- * @phpstan-type ClientConfig array{rest: string, site: string, protection: string, facts_version: string, locale: string, timezone: array{string: string, offset: float}, titles: array{ai_generated: string, ai_modified: string, human_generated: string, authentic: string, leaning_synthetic: string, synthetic: string, ai_edit: string}, checked: array<string, string>, results: array<string, string>, certainties: array{high: string, medium: string}, states: array<string, string>, strings: array<string, string>}
+ * @phpstan-type ClientConfig array{rest: string, rest_nonce: string, site: string, protection: string, facts_version: string, locale: string, timezone: array{string: string, offset: float}, titles: array{ai_generated: string, ai_modified: string, human_generated: string, authentic: string, leaning_synthetic: string, synthetic: string, ai_edit: string}, checked: array<string, string>, results: array<string, string>, certainties: array{high: string, medium: string}, states: array<string, string>, strings: array<string, string>}
  */
 final class Disclosure {
 
@@ -44,6 +44,14 @@ final class Disclosure {
 		add_filter( 'wp_content_img_tag', array( self::class, 'content_image' ), 20, 3 );
 		add_filter( 'wp_get_attachment_image', array( self::class, 'attachment_image' ), 20, 2 );
 		add_action( 'wp_footer', array( self::class, 'render_layer' ), 20 );
+		add_action( 'send_headers', array( self::class, 'protect_password_pages' ) );
+	}
+
+	public static function protect_password_pages(): void {
+		// Password-protected media can appear on other pages after the theme sends headers.
+		if ( defined( 'COOKIEHASH' ) && isset( $_COOKIE[ 'wp-postpass_' . COOKIEHASH ] ) && ! headers_sent() ) {
+			nocache_headers();
+		}
 	}
 
 	public static function reset(): void {
@@ -68,8 +76,11 @@ final class Disclosure {
 			return $html;
 		}
 		$state = AttachmentState::label_state( $attachment_id );
-		if ( null === $state ) {
+		if ( null === $state || ! PublicFacts::can_view( $attachment_id ) ) {
 			return $html;
+		}
+		if ( ! headers_sent() && ! PublicFacts::is_public( $attachment_id ) ) {
+			nocache_headers();
 		}
 		$tone = self::tone( $attachment_id, $state );
 		if ( null === $tone ) {
@@ -151,7 +162,7 @@ final class Disclosure {
 	}
 
 	/**
-	 * Add data attributes to the first `<img>` tag and preserve its parent.
+	 * Inject data attributes onto the first <img> tag without wrapping it.
 	 *
 	 * @param array<string, string> $attributes
 	 */
@@ -319,6 +330,7 @@ final class Disclosure {
 		$results = ResultName::all();
 		return array(
 			'rest'          => esc_url_raw( rest_url( 'hypertyr/v1/facts/' ) ),
+			'rest_nonce'    => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
 			'site'          => esc_url_raw( Config::link( 'homepage' ), array( 'https' ) ),
 			'protection'    => ProtectionMode::current()->value,
 			'facts_version' => PublicFacts::facts_version(),

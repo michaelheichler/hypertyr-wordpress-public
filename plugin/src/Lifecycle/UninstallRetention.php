@@ -30,6 +30,8 @@ use Hypertyr\Protect\MatchingAutoFingerprint;
 use Hypertyr\Protect\MatchingBudget;
 use Hypertyr\Protect\PrivateCopies;
 use Hypertyr\Protect\ProtectionService;
+use Hypertyr\Support\ImageLocks;
+use Hypertyr\Support\ImageWorkspace;
 use Hypertyr\Support\LocalFiles;
 use Hypertyr\Support\Settings;
 use Hypertyr\Wizard\WizardChecks;
@@ -120,6 +122,8 @@ final class UninstallRetention {
 	}
 
 	public static function clean_site(): void {
+		ImageLocks::purge();
+		ImageWorkspace::cleanup();
 		self::clear_temporary_options();
 		BrandStorageLifecycle::on_uninstall();
 		self::clear_site_transients_and_locks();

@@ -33,7 +33,7 @@ final class Privacy {
 					__( 'Free hUp signing sends the site address, file hashes and declaration data to hypertyr. The site confirms each request over HTTPS. Withdrawal sends the declaration ID and site confirmation.', 'hypertyr' ),
 					__( 'Signing for a connected site can send filenames and available provenance data. A signature does not prove that a claim is true.', 'hypertyr' ),
 					$account->allows( 'watermark' ) ? __( 'MARK receives labeled download copies and rights information. The service records the site, mark identifier, hashes, date and origin details.', 'hypertyr' ) : null,
-					__( 'Automatic services can transfer data without a new prompt. Usage statistics require separate permission. Review the site settings and the privacy policy at https://app.hypertyr.de/datenschutz.', 'hypertyr' ),
+					__( 'Automatic services can transfer data without a new prompt. Usage statistics require separate permission. Review the site settings and the privacy policy at https://hypertyr.de/datenschutz/.', 'hypertyr' ),
 				)
 			)
 		);

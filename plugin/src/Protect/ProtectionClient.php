@@ -8,7 +8,7 @@ use Hypertyr\Api\ApiError;
 use Hypertyr\Api\Client;
 use Hypertyr\Connection\Connection;
 
-// Use site credentials because visitors are outside the approval flow.
+// A protection request never updates the connection or forwards visitor headers.
 final class ProtectionClient {
 
 	private const PREFIX = '/api/integrations/wordpress/protection/';

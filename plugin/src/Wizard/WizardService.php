@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Hypertyr\Wizard;
 
-use Hypertyr\Analytics\Analytics;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Authorship\Authorship;
 use Hypertyr\Authorship\Rights;
@@ -64,13 +63,6 @@ final class WizardService {
 	/** @param array<int, array<int|string, mixed>> $decisions */
 	public function decide( WizardSession $session, array $decisions ): void {
 		$left = $this->checks->left( $session );
-		Analytics::record(
-			'wizard_run',
-			array(
-				'images' => min( 1000, count( $decisions ) ),
-				'checks' => min( 1000, count( array_filter( $decisions, static fn ( array $decision ): bool => ! empty( $decision['check'] ) ) ) ),
-			)
-		);
 		foreach ( $decisions as $decision ) {
 			$raw_id = $decision['id'] ?? 0;
 			$id     = is_int( $raw_id ) || is_numeric( $raw_id ) ? (int) $raw_id : 0;

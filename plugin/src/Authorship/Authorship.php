@@ -157,7 +157,7 @@ final class Authorship {
 			'company' => $company ?? self::clean( get_bloginfo( 'name' ) ),
 			'creator' => $frequent['value'] ?? null,
 		);
-		// Skip caching on error because a failed query needs a retry.
+		// An empty result is valid. Retry a failed query on the next request.
 		if ( false !== $copyright && false !== $frequent ) {
 			set_transient( self::SUGGESTIONS_TRANSIENT, $suggestions, 12 * HOUR_IN_SECONDS );
 		}

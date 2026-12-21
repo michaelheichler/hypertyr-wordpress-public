@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Hypertyr\Admin;
 
-use Hypertyr\Brand\DisplayArtwork;
 use Hypertyr\Label\LabelStatus;
 use Hypertyr\Label\Placement;
 use Hypertyr\Media\AttachmentState;
@@ -44,7 +43,7 @@ final class Chips {
 			if ( null === $id ) {
 				return self::chip( 'state', $name );
 			}
-			$url = null === DisplayArtwork::for_current_site()->bytes( $id ) ? null : DisplayImage::checked_url( $attachment_id, $id );
+			$url = null === DisplayImage::preview_path( $attachment_id ) ? null : DisplayImage::checked_url( $attachment_id, $id );
 		} else {
 			$id  = 'labels/svg/' . $placement->artwork_slug( get_locale() ) . '.svg';
 			$url = null === DisplayImage::preview( $id ) ? null : DisplayImage::url( $id );

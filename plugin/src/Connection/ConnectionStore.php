@@ -34,6 +34,7 @@ final class ConnectionStore {
 		$this->write(
 			array(
 				'key'          => Crypto::seal( $key->value ),
+				'home'         => get_option( 'home' ),
 				'site'         => $account->to_array(),
 				'method'       => $method->value,
 				'connected_at' => time(),

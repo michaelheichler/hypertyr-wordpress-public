@@ -18,40 +18,27 @@ final class BrandStorageLifecycle {
 		if ( ! function_exists( 'get_current_blog_id' ) || ! isset( $GLOBALS['wpdb'] ) || ! is_object( $GLOBALS['wpdb'] ) ) {
 			return;
 		}
-		$site_id  = (int) get_current_blog_id();
-		$base_dir = StoragePathPolicy::configured_wordpress_base_dir( $site_id );
-		try {
-			if ( self::has_site_directory( $base_dir, $site_id ) ) {
-				$store = SiteAssetStore::for_current_site( $base_dir );
-				if ( $purge ) {
-					$store->purge_site();
-				} else {
-					$store->clean_ephemeral_on_uninstall();
-				}
-				return;
-			}
-		} catch ( BrandVerificationException $error ) {
-			if ( ! in_array( $error->error_code(), array( BrandVerificationException::INVALID_DESTINATION, BrandVerificationException::INTEGRITY_FAILED ), true ) ) {
-				throw $error;
-			}
-		}
-
-		if ( ! self::has_state_row() ) {
+		if ( ! self::has_state_row() && ! DatabaseReleases::exists() ) {
 			return;
 		}
-		if ( $purge ) {
-			self::delete_option_under_lock( $site_id );
-		} else {
-			self::clear_option_pins_only( $site_id );
+		try {
+			$store = SiteAssetStore::for_current_site();
+			if ( $purge ) {
+				$store->purge_site();
+			} else {
+				$store->clean_ephemeral_on_uninstall();
+			}
+		} catch ( BrandVerificationException $error ) {
+			// A refused offline repository may be foreign. Clean only our own site options.
+			if ( UserLabelFiles::packaged() || ! in_array( $error->error_code(), array( BrandVerificationException::INVALID_DESTINATION, BrandVerificationException::INTEGRITY_FAILED ), true ) ) {
+				throw $error;
+			}
+			if ( $purge ) {
+				self::delete_option_under_lock( get_current_blog_id() );
+			} else {
+				self::clear_option_pins_only( get_current_blog_id() );
+			}
 		}
-	}
-
-	private static function has_site_directory( ?string $base_dir, int $site_id ): bool {
-		if ( null === $base_dir || '' === $base_dir ) {
-			return false;
-		}
-		$site_root = ( new StoragePathPolicy() )->site_root_path( $base_dir, $site_id );
-		return file_exists( $site_root );
 	}
 
 	private static function has_state_row(): bool {

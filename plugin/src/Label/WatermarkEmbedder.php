@@ -58,17 +58,16 @@ final class WatermarkEmbedder {
 		}
 		$guard->before_install();
 		$temp = ImageFiles::temp_for( $target_path );
-		if ( ! LocalFiles::write( $temp, $response->body ) ) {
-			return null;
-		}
-		if ( ! is_file( $target_path ) || ! LocalFiles::replace( $temp, $target_path ) ) {
+		try {
+			if ( ! LocalFiles::write( $temp, $response->body ) || ! is_file( $target_path ) || ! LocalFiles::replace( $temp, $target_path ) ) {
+				return null;
+			}
+			return WatermarkResult::applied( $mark_id, sanitize_key( $response->header( 'x-hypertyr-watermark-scheme' ) ) );
+		} finally {
 			if ( is_file( $temp ) ) {
 				wp_delete_file( $temp );
 			}
-			return null;
 		}
-
-		return WatermarkResult::applied( $mark_id, sanitize_key( $response->header( 'x-hypertyr-watermark-scheme' ) ) );
 	}
 
 	private function enabled(): bool {

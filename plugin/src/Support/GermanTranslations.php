@@ -17,7 +17,7 @@ final class GermanTranslations {
 		add_filter( 'load_script_translation_file', array( self::class, 'script_file' ), 10, 3 );
 	}
 
-	// Set the path because WordPress 6.8 skips it on network activation.
+	// WordPress 6.8 skips the Domain Path header for network-activated plugins.
 	public static function language_dir( mixed $path, string $domain, string $locale ): mixed {
 		if ( false === $path && self::DOMAIN === $domain && str_starts_with( $locale, 'de_' ) ) {
 			return self::directory();

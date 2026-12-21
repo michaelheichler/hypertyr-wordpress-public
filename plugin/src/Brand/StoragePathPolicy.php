@@ -8,9 +8,9 @@ use Hypertyr\Support\PluginInfo;
 
 final class StoragePathPolicy {
 
-	public const ENV_VAR           = 'HYPERTYR_BRAND_STORAGE_DIR';
-	public const FILTER            = 'hypertyr_brand_storage_dir';
-	public const ROOT_OPTION       = 'hypertyr_artwork_root';
+	public const ENV_VAR           = 'HYPERTYR_DOWNLOAD_STORAGE_DIR';
+	public const FILTER            = 'hypertyr_download_storage_dir';
+	public const ROOT_OPTION       = 'hypertyr_download_root';
 	public const SITE_REGEX        = '/\Ahypertyr-site-[1-9][0-9]*\z/';
 	private const WINDOWS_ABS_PATH = '/\A[A-Za-z]:\/.+/';
 	private const UNC_ABS_PATH     = '/\A\/\/[^\/]+\/[^\/]+(?:\/.+)?\z/';
@@ -22,7 +22,7 @@ final class StoragePathPolicy {
 		private readonly array $extra_forbidden_roots = array()
 	) {}
 
-	public static function configured_wordpress_base_dir( int $site_id ): ?string {
+	public static function configured_wordpress_base_dir( int $site_id, bool $remember = false ): ?string {
 		$configured = '';
 		if ( defined( self::ENV_VAR ) && is_string( constant( self::ENV_VAR ) ) ) {
 			$configured = trim( (string) constant( self::ENV_VAR ) );
@@ -39,15 +39,40 @@ final class StoragePathPolicy {
 				$configured = trim( $filtered );
 			}
 		}
-		if ( '' !== $configured || ! defined( 'ABSPATH' ) || ! UserLabelFiles::packaged() ) {
+		if ( '' !== $configured || ! UserLabelFiles::packaged() ) {
 			return '' !== $configured ? $configured : null;
 		}
-		// Cron can lack DOCUMENT_ROOT, so remember only the verified root match for this installation.
-		$root = isset( $_SERVER['DOCUMENT_ROOT'] ) ? wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		if ( '' === $root && ABSPATH === get_option( self::ROOT_OPTION ) ) {
-			$root = ABSPATH;
+		return self::download_base( $remember );
+	}
+
+	private static function download_base( bool $remember ): ?string {
+		$base    = self::wordpress_upload_basedir();
+		$uploads = null !== $base ? realpath( $base ) : false;
+		if ( false === $uploads ) {
+			return null;
 		}
-		return is_string( $root ) ? self::private_sibling( ABSPATH, $root ) : null;
+		$root = isset( $_SERVER['DOCUMENT_ROOT'] ) ? wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		// Cron can lack DOCUMENT_ROOT, so accept only the mapping verified for these uploads.
+		if ( '' === $root ) {
+			$saved = get_option( self::ROOT_OPTION );
+			$root  = is_array( $saved ) && ( $saved['uploads'] ?? null ) === $uploads ? ( $saved['root'] ?? '' ) : '';
+		}
+		if ( ! is_string( $root ) || '' === $root || ! self::is_strict_descendant( $uploads, $root ) ) {
+			return null;
+		}
+		$canonical = realpath( $root );
+		$private   = false === $canonical ? null : self::private_sibling( $canonical, $root );
+		if ( null !== $private && $remember ) {
+			update_option(
+				self::ROOT_OPTION,
+				array(
+					'uploads' => $uploads,
+					'root'    => $root,
+				),
+				false
+			);
+		}
+		return $private;
 	}
 
 	public static function private_sibling( string $wordpress, string $document_root ): ?string {

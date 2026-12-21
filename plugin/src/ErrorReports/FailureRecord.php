@@ -76,25 +76,32 @@ final class FailureRecord {
 	 */
 	public static function clean( array $raw ): ?array {
 		$failure_class = $raw['class'] ?? null;
-		if ( ! self::listed( $raw['side'] ?? null, self::SIDES ) || ! self::listed( $failure_class, self::CLASSES ) || ! self::listed( $raw['operation'] ?? null, self::OPERATIONS ) ) {
+		$side          = $raw['side'] ?? null;
+		$operation     = $raw['operation'] ?? null;
+		$local_ref     = $raw['local_ref'] ?? null;
+		$at            = $raw['at'] ?? null;
+		if ( ! self::listed( $side, self::SIDES ) || ! self::listed( $failure_class, self::CLASSES ) || ! self::listed( $operation, self::OPERATIONS ) ) {
 			return null;
 		}
-		if ( ! self::matches( $raw['local_ref'] ?? null, self::UUID_PATTERN ) || ! self::matches( $raw['at'] ?? null, self::AT_PATTERN ) ) {
+		if ( ! self::matches( $local_ref, self::UUID_PATTERN ) || ! self::matches( $at, self::AT_PATTERN ) ) {
 			return null;
 		}
-		$php = in_array( $failure_class, self::PHP_CLASSES, true );
+		$php       = in_array( $failure_class, self::PHP_CLASSES, true );
+		$ref       = $raw['ref'] ?? null;
+		$exception = $raw['exception'] ?? null;
+		$location  = $raw['location'] ?? null;
 		return array(
-			'local_ref'   => (string) $raw['local_ref'],
-			'ref'         => self::matches( $raw['ref'] ?? null, self::REF_PATTERN ) ? (string) $raw['ref'] : null,
-			'at'          => (string) $raw['at'],
-			'side'        => (string) $raw['side'],
-			'class'       => (string) $failure_class,
+			'local_ref'   => $local_ref,
+			'ref'         => self::matches( $ref, self::REF_PATTERN ) ? $ref : null,
+			'at'          => $at,
+			'side'        => $side,
+			'class'       => $failure_class,
 			'status'      => self::bounded( $raw['status'] ?? null, 100, 599 ),
-			'operation'   => (string) $raw['operation'],
+			'operation'   => $operation,
 			'duration_ms' => self::bounded( $raw['duration_ms'] ?? null, 0, self::MAX_DURATION_MS ),
 			'attempts'    => self::bounded( $raw['attempts'] ?? null, 1, self::MAX_ATTEMPTS ) ?? 1,
-			'exception'   => $php && self::matches( $raw['exception'] ?? null, self::CLASS_PATTERN ) ? self::short( (string) $raw['exception'] ) : null,
-			'location'    => $php && self::matches( $raw['location'] ?? null, self::PLACE_PATTERN ) ? (string) $raw['location'] : null,
+			'exception'   => $php && self::matches( $exception, self::CLASS_PATTERN ) ? self::short( $exception ) : null,
+			'location'    => $php && self::matches( $location, self::PLACE_PATTERN ) ? $location : null,
 		);
 	}
 
@@ -117,11 +124,15 @@ final class FailureRecord {
 		return null === $later['ref'];
 	}
 
-	/** @param list<string> $allowed */
+	/**
+	 * @param list<string> $allowed
+	 * @phpstan-assert-if-true string $value
+	 */
 	private static function listed( mixed $value, array $allowed ): bool {
 		return is_string( $value ) && in_array( $value, $allowed, true );
 	}
 
+	/** @phpstan-assert-if-true string $value */
 	private static function matches( mixed $value, string $pattern ): bool {
 		return is_string( $value ) && 1 === preg_match( $pattern, $value );
 	}

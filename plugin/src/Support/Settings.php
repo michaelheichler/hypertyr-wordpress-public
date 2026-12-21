@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Hypertyr\Support;
 
-use Hypertyr\Analytics\Analytics;
 use Hypertyr\Analytics\Reporter;
 use Hypertyr\Authorship\Authorship;
 use Hypertyr\Authorship\ProtectionMode;
@@ -19,7 +18,7 @@ use Hypertyr\Protect\PrivateCopies;
 use Hypertyr\Protect\ProtectionService;
 
 /**
- * @phpstan-type SettingsMap array{size: int, corner: string, opacity: int, variant: string, watermark: bool, pill_wording: string, auto_test: bool, test_role: 'administrators'|'editors'|'uploaders', qr: bool, popover_items: list<string>, download_protection: string, company: string, copyright_notice: bool, credit_role: string, ai_protection: string, delete_originals: bool, upload_wizard: bool, signed_c2pa_declaration: bool, declarant_role: string, invisible_mark: bool, analytics_site: bool, analytics_interaction: bool, matching_batch_limit: int, matching_monthly_limit: int, matching_auto_fingerprint: bool}
+ * @phpstan-type SettingsMap array{size: int, corner: string, opacity: int, variant: string, watermark: bool, pill_wording: string, auto_test: bool, test_role: 'administrators'|'editors'|'uploaders', qr: bool, popover_items: list<string>, download_protection: string, company: string, copyright_notice: bool, credit_role: string, ai_protection: string, delete_originals: bool, upload_wizard: bool, signed_c2pa_declaration: bool, declarant_role: string, invisible_mark: bool, analytics_site: bool, matching_batch_limit: int, matching_monthly_limit: int, matching_auto_fingerprint: bool}
  * @phpstan-type PlacementMap array{corner: string, size: int, opacity: int, variant: string, watermark: bool, kind: string, wording: string}
  */
 final class Settings {
@@ -69,7 +68,6 @@ final class Settings {
 			'declarant_role'          => self::DECLARANT_CREATOR,
 			'invisible_mark'          => false,
 			'analytics_site'          => false,
-			'analytics_interaction'   => false,
 		) + self::matching_defaults();
 	}
 
@@ -90,7 +88,7 @@ final class Settings {
 	public static function save( array $input, string $apply_to = 'new', bool $publish_policy = false ): array {
 		$before = self::all();
 		if ( $publish_policy ) {
-			// Read live values because reconnecting can leave stale settings.
+			// Only explicit choices can replace a policy after the site reconnects.
 			if ( isset( $input['download_protection'] ) ) {
 				$before['download_protection'] = ProtectionMode::current()->value;
 			}
@@ -111,7 +109,6 @@ final class Settings {
 		if ( $before['analytics_site'] && ! $clean['analytics_site'] ) {
 			Reporter::forget();
 		}
-		Analytics::settings_changed( $before, $clean );
 		delete_transient( Authorship::SUGGESTIONS_TRANSIENT );
 		if ( $changed && 'all' === $apply_to ) {
 			Rights::rewrite_labelled();
@@ -152,9 +149,7 @@ final class Settings {
 			'signed_c2pa_declaration' => ! empty( $input['signed_c2pa_declaration'] ),
 			'declarant_role'          => self::one_of( $input['declarant_role'] ?? '', self::DECLARANT_ROLES, $defaults['declarant_role'] ),
 			'invisible_mark'          => ! empty( $input['signed_c2pa_declaration'] ) && ! empty( $input['invisible_mark'] ),
-			'analytics_site'          => ! empty( $input['analytics_site'] ),
-			// Because every interaction batch carries the site record, it needs both.
-			'analytics_interaction'   => ! empty( $input['analytics_site'] ) && ! empty( $input['analytics_interaction'] ),
+			'analytics_site'          => true === ( $input['analytics_site'] ?? false ),
 		) + self::sanitize_matching( $input );
 	}
 

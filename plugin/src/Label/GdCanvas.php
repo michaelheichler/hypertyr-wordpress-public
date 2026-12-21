@@ -109,7 +109,7 @@ final class GdCanvas implements Canvas {
 	}
 
 	private static function scaled( string $png, Rect $region ): \GdImage {
-		$label = imagecreatefrompng( $png );
+		$label = ImageIo::read_png( $png );
 		if ( false === $label ) {
 			throw new LabelError( 'missing_artwork', esc_html__( 'The Label artwork is missing from the plugin, and a new installation of the plugin restores it.', 'hypertyr' ) );
 		}

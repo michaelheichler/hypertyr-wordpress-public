@@ -73,7 +73,7 @@ export function LockedNotice( { state, actions = [] } ) {
 			'hypertyr'
 		),
 		key_unreadable: __(
-			'WordPress could not decrypt the site key. Reconnect this site.',
+			'WordPress could not verify the saved connection. Reconnect this site to hypertyr.',
 			'hypertyr'
 		),
 		expired: __(

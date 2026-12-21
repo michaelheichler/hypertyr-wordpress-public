@@ -64,7 +64,6 @@ function QuotaConfirm( { quota, label, onRun, onCancel, busy } ) {
 				variant="primary"
 				isBusy={ busy }
 				disabled={ busy || ( label && ! label.kind ) }
-				data-hypertyr-track="panel.check"
 				onClick={ onRun }
 				__next40pxDefaultSize
 			>

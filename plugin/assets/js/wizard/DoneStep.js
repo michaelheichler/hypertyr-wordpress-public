@@ -200,7 +200,6 @@ export default function DoneStep( { session, onRestart, exit, headingRef } ) {
 				<Exit exit={ exit } />
 				<Button
 					variant="primary"
-					data-hypertyr-track="wizard.restart"
 					onClick={ onRestart }
 					__next40pxDefaultSize
 				>

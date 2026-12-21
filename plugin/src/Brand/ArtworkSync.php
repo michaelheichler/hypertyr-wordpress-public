@@ -21,10 +21,6 @@ final class ArtworkSync {
 			return;
 		}
 		try {
-			$base = StoragePathPolicy::configured_wordpress_base_dir( get_current_blog_id() );
-			if ( null !== $base && defined( 'ABSPATH' ) && StoragePathPolicy::private_sibling( ABSPATH, ABSPATH ) === $base ) {
-				update_option( StoragePathPolicy::ROOT_OPTION, ABSPATH, false );
-			}
 			$args = array( self::initial_token( $account, ArtworkSchedule::current() ) );
 			if ( ! wp_next_scheduled( ArtworkSchedule::HOOK, $args ) && ! wp_schedule_single_event( time(), ArtworkSchedule::HOOK, $args ) ) {
 				update_option( ArtworkSchedule::ERROR, 'schedule_failed', false );

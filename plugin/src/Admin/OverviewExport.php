@@ -32,7 +32,7 @@ final class OverviewExport {
 
 	public static function download(): void {
 		check_admin_referer( self::ACTION );
-		if ( ! current_user_can( 'upload_files' ) ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'The current user may not export the disclosure overview.', 'hypertyr' ), 403 );
 		}
 		$csv = self::build_csv();
@@ -69,13 +69,19 @@ final class OverviewExport {
 		$written = 0;
 		$paged   = 1;
 		while ( $written < self::MAX_ROWS ) {
-			$ids = self::page_ids( $paged, min( self::BATCH, self::MAX_ROWS - $written ) );
+			$ids = self::page_ids( $paged, self::BATCH );
 			if ( array() === $ids ) {
 				break;
 			}
 			foreach ( $ids as $id ) {
+				if ( ! current_user_can( 'edit_post', $id ) ) {
+					continue;
+				}
 				self::write_row( $handle, self::row( $id ) );
 				++$written;
+				if ( self::MAX_ROWS === $written ) {
+					break;
+				}
 			}
 			if ( count( $ids ) < self::BATCH ) {
 				break;

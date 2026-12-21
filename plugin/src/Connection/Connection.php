@@ -38,12 +38,15 @@ final class Connection {
 	}
 
 	/** @param array<mixed> $data */
-	public static function state_of( array $data ): ConnectionState {
+	public static function state_of( array $data, ?string $home = null ): ConnectionState {
 		if ( empty( $data['key'] ) ) {
 			return ConnectionState::Disconnected;
 		}
 		if ( ! empty( $data['revoked'] ) ) {
 			return ConnectionState::Revoked;
+		}
+		if ( array_key_exists( 'home', $data ) && ( ! is_string( $data['home'] ) || '' === $data['home'] || ( $home ?? get_option( 'home' ) ) !== $data['home'] ) ) {
+			return ConnectionState::KeyUnreadable;
 		}
 		if ( ! is_string( $data['key'] ) || null === Crypto::open( $data['key'] ) ) {
 			return ConnectionState::KeyUnreadable;

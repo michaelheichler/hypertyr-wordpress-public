@@ -37,20 +37,24 @@ final class ProtectedDownload {
 		return array_merge( $vars, array( self::ID, self::SIZE, self::VERSION ) );
 	}
 
-	private static function version( int $id, string $size, string $path ): string {
-		$parts = array( get_current_blog_id(), $id, $size, basename( $path ), RenderVersion::get( $id ), ProtectionService::current()['revision'] ?? '' );
-		return hash_hmac( 'sha256', implode( '|', $parts ), wp_salt() );
+	private static function version( int $id, string $size, string $path ): ?string {
+		$parts = array( $id, $size, basename( $path ), RenderVersion::get( $id ), ProtectionService::current()['revision'] ?? '' );
+		return DownloadKey::reference( 'version', implode( '|', $parts ) );
 	}
 
 	public static function url( int $id, string $size, string $path ): ?string {
 		if ( ProtectionMode::Credited !== ProtectionMode::current() || ! Authorship::downloadable( $id ) || ! PrivateCopies::eligible( $id, $path, $size ) ) {
 			return null;
 		}
+		$version = self::version( $id, $size, $path );
+		if ( null === $version ) {
+			return null;
+		}
 		return add_query_arg(
 			array(
 				self::ID      => $id,
 				self::SIZE    => $size,
-				self::VERSION => self::version( $id, $size, $path ),
+				self::VERSION => $version,
 			),
 			home_url( '/' )
 		);
@@ -61,7 +65,7 @@ final class ProtectedDownload {
 			&& null !== AttachmentState::label_state( $id ) && ! isset( AttachmentState::test( $id )['withdrawal'] );
 	}
 
-	// Check live facts because the image may still show a withdrawn badge.
+	// A queued withdrawal must take effect before the replacement render runs.
 	private static function active_certificate( int $id ): bool {
 		$certificate = Certificates::active_id( $id ) ?? Certificates::linked_id( $id );
 		if ( null === $certificate || ! Certificates::label_matches( $id ) ) {
@@ -79,14 +83,14 @@ final class ProtectedDownload {
 		return 'active' === ( $facts['status'] ?? null );
 	}
 
-	/** @return array{path:string,name:string,mime:string,stream:\SplFileObject}|null */
+	/** @return array{path: string, name: string, mime: string, stream: \SplFileObject}|null */
 	public static function authorize( int $id, string $size, string $version ): ?array {
 		if ( $id < 1 || ! isset( self::SIZES[ $size ] ) || 1 !== preg_match( '/\A[a-f0-9]{64}\z/', $version ) || ProtectionMode::Credited !== ProtectionMode::current() || ! self::published( $id ) ) {
 			return null;
 		}
 		$key  = self::SIZES[ $size ];
 		$path = DownloadRendition::paths( $id )[ $key ];
-		if ( null === $path || ! PrivateCopies::eligible( $id, $path, $size ) || ! hash_equals( self::version( $id, $size, $path ), $version ) ) {
+		if ( null === $path || ! PrivateCopies::eligible( $id, $path, $size ) || ! hash_equals( self::version( $id, $size, $path ) ?? '', $version ) ) {
 			return null;
 		}
 		$mime = wp_get_image_mime( $path );
@@ -95,23 +99,23 @@ final class ProtectedDownload {
 			return null;
 		}
 		$credited = null !== Authorship::credit( $id );
-		// Salt the reference because the link version is public.
-		$ref = hash_hmac( 'sha256', $hash . '|' . $version, wp_salt() );
-		if ( ! ProtectionService::allows_download( $ref, $size, $credited ) ) {
+		// The browser sees the link version. Only WordPress can derive the service reference.
+		$ref = DownloadKey::reference( 'approval', $hash . '|' . $version );
+		if ( null === $ref || ! ProtectionService::allows_download( $ref, $size, $credited ) ) {
 			return null;
 		}
 		return self::open_current( $id, $size, $version, $path, $mime, $hash );
 	}
 
-	// Recheck after approval because an image may change during the request.
-	/** @return array{path:string,name:string,mime:string,stream:\SplFileObject}|null */
+	// A replacement or withdrawal while the grant was in flight invalidates it.
+	/** @return array{path: string, name: string, mime: string, stream: \SplFileObject}|null */
 	private static function open_current( int $id, string $size, string $version, string $path, string $mime, string $hash ): ?array {
 		AttachmentState::forget_cached_meta( $id );
 		$state = AttachmentState::label_state( $id );
-		if ( null === $state || ! self::published( $id ) || DownloadRendition::paths( $id )[ self::SIZES[ $size ] ] !== $path || ! PrivateCopies::eligible( $id, $path, $size ) || ! hash_equals( self::version( $id, $size, $path ), $version ) ) {
+		if ( null === $state || ! self::published( $id ) || DownloadRendition::paths( $id )[ self::SIZES[ $size ] ] !== $path || ! PrivateCopies::eligible( $id, $path, $size ) || ! hash_equals( self::version( $id, $size, $path ) ?? '', $version ) ) {
 			return null;
 		}
-		// Keep the handle because another request can replace the file.
+		// Stream the same handle that was checked even if the filename is replaced.
 		try {
 			$stream = new \SplFileObject( $path, 'rb' );
 			$digest = hash_init( 'sha256' );

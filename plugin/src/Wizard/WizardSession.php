@@ -100,6 +100,7 @@ final class WizardSession {
 				),
 			)
 		);
-		return array_values( array_map( static fn ( \WP_Post|int $post ): int => $post instanceof \WP_Post ? $post->ID : $post, $posts ) );
+		$ids   = array_map( static fn ( \WP_Post|int $post ): int => $post instanceof \WP_Post ? $post->ID : $post, $posts );
+		return array_values( array_filter( $ids, static fn ( int $id ): bool => current_user_can( 'edit_post', $id ) ) );
 	}
 }

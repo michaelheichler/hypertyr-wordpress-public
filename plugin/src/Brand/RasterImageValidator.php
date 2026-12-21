@@ -262,7 +262,7 @@ final class RasterImageValidator {
 		}
 	}
 
-	// Reject warnings because GD can decode incomplete JPEG scans.
+	// GD may return pixels for a truncated scan. Treat decoder warnings as failures.
 	private function read_strict_jpeg( string $path ): \GdImage|false {
 		$setting  = 'gd.jpeg_ignore_warning';
 		$previous = function_exists( 'ini_get' ) ? ini_get( $setting ) : false;

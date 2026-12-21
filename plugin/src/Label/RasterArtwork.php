@@ -31,7 +31,8 @@ final class RasterArtwork {
 
 	public function path( string $slug, float $height ): string {
 		if ( $this->render?->requires_download( $slug ) ) {
-			return $this->render->asset( "labels/raster/{$slug}@192.png" )->path;
+			$asset = $this->render->asset( "labels/raster/{$slug}@192.png" );
+			return '' === $asset->path ? $asset->bytes : $asset->path;
 		}
 		$selected = 192;
 		if ( $this->multi_size() ) {
@@ -46,7 +47,7 @@ final class RasterArtwork {
 	}
 
 	private function verified_path( string $slug, int $height ): string {
-		// Map names because the directory forbids @ in file names.
+		// The ZIP uses directory-safe filenames. The inventory keeps the original asset IDs.
 		$separator = UserLabelFiles::packaged() ? '-h' : '@';
 		$path      = "{$this->raster_dir}/{$slug}{$separator}{$height}.png";
 		PrivateArtwork::verify( $path, $slug, $height );
@@ -110,7 +111,7 @@ final class RasterArtwork {
 		if ( array_key_exists( $path, $this->columns ) ) {
 			return $this->columns[ $path ];
 		}
-		$raster = function_exists( 'imagecreatefrompng' ) && $this->io->readable( $path ) ? @imagecreatefrompng( $path ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		$raster = function_exists( 'imagecreatefrompng' ) && $this->io->readable( $path ) ? @ImageIo::read_png( $path ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		if ( false === $raster ) {
 			$this->columns[ $path ] = null;
 			return null;

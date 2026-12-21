@@ -31,8 +31,8 @@ final class PdfDownload {
 		check_admin_referer( self::ACTION );
 		$raw = isset( $_GET['ids'] ) && is_string( $_GET['ids'] ) ? sanitize_text_field( wp_unslash( $_GET['ids'] ) ) : '';
 		$ids = array_filter( array_map( 'absint', explode( ',', $raw ) ) );
-		$ids = array_values( array_filter( $ids, static fn ( int $id ): bool => current_user_can( 'edit_post', $id ) ) );
-		if ( ! $ids || ! Connection::effective_account()->can( 'extended_cert' ) || ! current_user_can( CheckService::capability() ) ) {
+		$ids = array_values( array_filter( $ids, static fn ( int $id ): bool => 'attachment' === get_post_type( $id ) && current_user_can( 'edit_post', $id ) ) );
+		if ( ! $ids || ! current_user_can( 'upload_files' ) || ! Connection::effective_account()->can( 'extended_cert' ) || ! current_user_can( CheckService::capability() ) ) {
 			wp_die( esc_html__( 'The current user may not export these Checks.', 'hypertyr' ), 403 );
 		}
 		try {

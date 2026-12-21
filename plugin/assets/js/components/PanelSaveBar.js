@@ -26,7 +26,6 @@ export default function PanelSaveBar( {
 			<div className="hypertyr-panel-save__actions">
 				<Button
 					variant="primary"
-					data-hypertyr-track="panel.save"
 					className={ `hypertyr-action${ keep ? ' is-keep' : '' }` }
 					disabled={ !! busy }
 					isBusy={ busy === 'save' }
@@ -39,7 +38,6 @@ export default function PanelSaveBar( {
 				</Button>
 				<Button
 					variant="tertiary"
-					data-hypertyr-track="panel.discard"
 					disabled={ !! busy }
 					onClick={ onDiscard }
 					__next40pxDefaultSize

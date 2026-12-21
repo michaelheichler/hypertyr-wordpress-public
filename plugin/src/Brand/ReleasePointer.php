@@ -108,7 +108,7 @@ final class ReleasePointer {
 			&& str_ends_with( $release_id, '-' . substr( $lockup_frame_sha256, 0, 16 ) );
 	}
 
-	private static function build_release_id( VerifiedManifest $manifest, ?string $lockup_sha ): string {
+	public static function build_release_id( VerifiedManifest $manifest, ?string $lockup_sha ): string {
 		$base = sprintf(
 			'hypertyr-rel-s%d-%s-%s',
 			$manifest->serial,

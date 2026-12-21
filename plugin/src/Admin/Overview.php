@@ -33,7 +33,7 @@ final class Overview {
 				'ai_unlabelled' => self::library_view( LabelFilter::AI_UNLABELLED ),
 			),
 			'recent'   => self::recent(),
-			'failures' => StepFailures::recent(),
+			'failures' => array_values( array_filter( StepFailures::recent(), static fn ( array $failure ): bool => current_user_can( 'edit_post', $failure['id'] ) ) ),
 		);
 	}
 
@@ -110,6 +110,7 @@ final class Overview {
 				'no_found_rows'  => true,
 			)
 		);
+		$checked = array_filter( $checked, static fn ( \WP_Post $post ): bool => current_user_can( 'edit_post', $post->ID ) );
 		$rows    = array_map( static fn ( \WP_Post $post ): array => self::row( $post ), $checked );
 		$rows    = array_values( array_filter( $rows, static fn ( array $row ): bool => null !== $row['status'] ) );
 		usort( $rows, static fn ( array $a, array $b ): int => $b['at'] <=> $a['at'] );

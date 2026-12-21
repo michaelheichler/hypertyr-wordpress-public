@@ -45,7 +45,7 @@ final class Reporter {
 	public static function payload( array $counts ): array {
 		return array(
 			'schema' => self::SCHEMA,
-			'counts' => $counts,
+			'counts' => AnalyticsQueue::filter( $counts ),
 		);
 	}
 
@@ -75,17 +75,14 @@ final class Reporter {
 			AnalyticsQueue::clear();
 			return array();
 		}
-		if ( ! Consent::any() ) {
+		if ( ! Consent::site() ) {
 			AnalyticsQueue::clear();
 			if ( InstallId::forget_pending() ) {
 				self::forget();
 			}
 			return array();
 		}
-		if ( ! Consent::interaction() ) {
-			AnalyticsQueue::keep_only_site();
-		}
-		return array_slice( AnalyticsQueue::chunks( AnalyticsQueue::reportable( Consent::interaction() ) ), 0, self::MAX_BATCHES );
+		return array_slice( AnalyticsQueue::chunks( AnalyticsQueue::counts() ), 0, self::MAX_BATCHES );
 	}
 
 	/** @param ReportableCounts $counts */

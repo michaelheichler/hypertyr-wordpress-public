@@ -201,7 +201,6 @@ export default function ConnectCard( { reconnect = false } ) {
 						variant="primary"
 						href={ urls.connect }
 						className="hypertyr-connect__primary"
-						data-hypertyr-track="connect.oauth"
 						__next40pxDefaultSize
 					>
 						{ __( 'Connect with hypertyr', 'hypertyr' ) }

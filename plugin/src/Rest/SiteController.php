@@ -134,7 +134,7 @@ final class SiteController {
 	}
 
 	public static function update_site_notifications( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
-		$payload = self::sanitize_site_notifications_payload( (array) $request->get_json_params() );
+		$payload = self::sanitize_site_notifications_payload( $request->get_params() );
 		return Errors::respond(
 			static function () use ( $payload ): array {
 				$raw = Connection::client()->update_site_notifications( $payload );
@@ -185,6 +185,10 @@ final class SiteController {
 				$removed = 0;
 				$kept    = 0;
 				foreach ( Rights::labelled_ids() as $id ) {
+					if ( 'attachment' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+						++$kept;
+						continue;
+					}
 					try {
 						$service->remove( $id );
 						++$removed;
@@ -207,8 +211,26 @@ final class SiteController {
 		return rest_ensure_response( array( 'core' => UploaderPreference::prefers_core( $user ) ) );
 	}
 
+	/**
+	 * @param array<string, mixed> $defaults
+	 * @return array<string, array{type: string}>
+	 */
+	private static function boolean_args( array $defaults ): array {
+		return array_fill_keys( array_keys( array_filter( $defaults, 'is_bool' ) ), array( 'type' => 'boolean' ) );
+	}
+
 	private static function route( string $endpoint, string|\Closure $capability, callable $callback ): void {
-		$args  = self::ARGS[ $endpoint ] ?? array();
+		$args = self::ARGS[ $endpoint ] ?? array();
+		if ( 'POST /settings' === $endpoint ) {
+			$args = self::boolean_args( Settings::defaults() );
+		} elseif ( 'POST /site/notifications' === $endpoint ) {
+			$args         = self::boolean_args( self::sanitize_site_notifications_payload( array() ) );
+			$args['mode'] = array(
+				'type'     => 'string',
+				'required' => true,
+				'enum'     => array( 'custom', 'inherit' ),
+			);
+		}
 		$parts = explode( ' ', $endpoint, 2 );
 		if ( count( $parts ) < 2 || '' === $parts[1] || '0' === $parts[1] ) {
 			return;

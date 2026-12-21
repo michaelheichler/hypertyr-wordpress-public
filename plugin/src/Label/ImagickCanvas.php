@@ -78,7 +78,12 @@ final class ImagickCanvas implements Canvas {
 	}
 
 	private static function scaled( string $png, Rect $region ): \Imagick {
-		$label = new \Imagick( $png );
+		$label = new \Imagick();
+		if ( ImageIo::is_png_blob( $png ) ) {
+			$label->readImageBlob( $png );
+		} else {
+			$label->readImage( $png );
+		}
 		$label->resizeImage( $region->width, $region->height, \Imagick::FILTER_LANCZOS, 1 );
 		return $label;
 	}

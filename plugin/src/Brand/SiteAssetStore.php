@@ -17,7 +17,7 @@ final class SiteAssetStore {
 	 */
 	public function __construct(
 		private readonly int $site_id,
-		private readonly ReleaseRepository $repository,
+		private readonly DatabaseReleases|ReleaseRepository $repository,
 		private readonly SiteStateStore $state_store,
 		private readonly SiteLock $lock,
 		private readonly OfflineImporter $importer,
@@ -36,16 +36,18 @@ final class SiteAssetStore {
 		if ( ! function_exists( 'get_current_blog_id' ) ) {
 			throw new BrandVerificationException( 'site_mismatch', 'Active WordPress site context is unavailable.' );
 		}
-		$site_id       = (int) get_current_blog_id();
-		$resolved_base = $base_dir ?? StoragePathPolicy::configured_wordpress_base_dir( $site_id );
-		if ( null === $resolved_base || '' === $resolved_base ) {
-			throw new BrandVerificationException( 'invalid_destination', 'A private non-web brand storage directory must be configured.' );
+		$site_id = (int) get_current_blog_id();
+		if ( null === $base_dir && ! UserLabelFiles::packaged() && function_exists( 'apply_filters' ) ) {
+			$offline  = apply_filters( 'hypertyr_offline_artwork_dir', null, $site_id );
+			$base_dir = is_string( $offline ) ? $offline : null;
 		}
 		$verifier = PackVerifier::create();
 		$lockups  = ProductLockupVerifier::create();
 		return new self(
 			$site_id,
-			new ReleaseRepository( $site_id, $resolved_base, $verifier, new StagingWriter(), new StoragePathPolicy(), $lockups ),
+			null !== $base_dir && ! UserLabelFiles::packaged()
+				? new ReleaseRepository( $site_id, $base_dir, $verifier, new StagingWriter(), new StoragePathPolicy(), $lockups )
+				: new DatabaseReleases( $site_id, $verifier, $lockups ),
 			new WordPressStateStore(),
 			new WordPressSiteLock(),
 			new OfflineImporter( $verifier, new StagingWriter() ),
@@ -58,7 +60,9 @@ final class SiteAssetStore {
 	public static function try_for_current_site( ?string $base_dir = null ): ?self {
 		try {
 			$store = self::for_current_site( $base_dir );
-			$store->repository->assert_storage_available();
+			if ( $store->repository instanceof ReleaseRepository ) {
+				$store->repository->assert_storage_available();
+			}
 			return $store;
 		} catch ( BrandVerificationException ) {
 			return null;
@@ -104,7 +108,9 @@ final class SiteAssetStore {
 			function ( string $token ) use ( $profile ): ActivationResult {
 				$now      = ( $this->clock )();
 				$snapshot = $this->state_store->read_snapshot( $this->site_id );
-				$this->repository->sweep_abandoned_staging();
+				if ( $this->repository instanceof ReleaseRepository ) {
+					$this->repository->sweep_abandoned_staging();
+				}
 				if ( null === $snapshot->state->previous ) {
 					throw new BrandVerificationException( 'rollback_unavailable', 'No verified previous asset set is available for rollback.' );
 				}
@@ -209,7 +215,9 @@ final class SiteAssetStore {
 	public function clean_ephemeral_on_uninstall(): void {
 		$this->with_site_lock(
 			function ( string $token ): void {
-				$this->repository->sweep_abandoned_staging();
+				if ( $this->repository instanceof ReleaseRepository ) {
+					$this->repository->sweep_abandoned_staging();
+				}
 				try {
 					$snapshot = $this->state_store->read_snapshot( $this->site_id );
 				} catch ( BrandVerificationException ) {
@@ -244,7 +252,9 @@ final class SiteAssetStore {
 				$download?->assert_current();
 				$snapshot = $this->state_store->read_snapshot( $this->site_id );
 				$this->assert_lock_held( $token );
-				$this->repository->sweep_abandoned_staging();
+				if ( $this->repository instanceof ReleaseRepository ) {
+					$this->repository->sweep_abandoned_staging();
+				}
 				$idempotent = SiteSerialPolicy::evaluate_verified( $snapshot->state, $verified );
 				if ( null !== $idempotent ) {
 					$this->stage_release_under_lock( $verified, $idempotent, $token, $download );
@@ -256,11 +266,19 @@ final class SiteAssetStore {
 	}
 
 	private function commit_new_release( StateSnapshot $snapshot, VerifiedPack|VerifiedBundle $verified, string $token, ?ArtworkDownload $download ): ActivationResult {
-		$now           = ( $this->clock )();
-		$next_pointer  = SiteSerialPolicy::pointer_for_verified( $verified, $now );
-		$published_new = $this->stage_release_under_lock( $verified, $next_pointer, $token, $download );
-		$next_state    = $snapshot->state->without_expired_pins( $now )->with_activation( $next_pointer );
+		$now          = ( $this->clock )();
+		$next_pointer = SiteSerialPolicy::pointer_for_verified( $verified, $now );
 		try {
+			$published_new = $this->stage_release_under_lock( $verified, $next_pointer, $token, $download );
+		} catch ( \Throwable $error ) {
+			// A failed first install can leave rows before the owner option is set.
+			if ( $this->repository instanceof DatabaseReleases ) {
+				$this->prune_if_held( $snapshot->state, $token );
+			}
+			throw $error;
+		}
+		try {
+			$next_state = $snapshot->state->without_expired_pins( $now )->with_activation( $next_pointer );
 			$this->commit_activation( $snapshot, $next_state, $token, $download );
 		} catch ( \Throwable $error ) {
 			if ( $published_new && $this->lock->is_held_by( $this->site_id, $token ) && ! in_array( $next_pointer->release_id, $snapshot->state->referenced_release_ids( $now ), true ) ) {
@@ -319,7 +337,9 @@ final class SiteAssetStore {
 		}
 		$this->repository->prune_unreferenced_releases( $next_state->referenced_release_ids( ( $this->clock )() ) );
 		if ( null === $next_state->active && null === $next_state->previous ) {
-			$this->repository->cleanup_empty_site_directory();
+			if ( $this->repository instanceof ReleaseRepository ) {
+				$this->repository->cleanup_empty_site_directory();
+			}
 		}
 	}
 
@@ -356,7 +376,9 @@ final class SiteAssetStore {
 			throw new BrandVerificationException( 'lock_contention', 'Another brand asset operation is currently active for this site.' );
 		}
 		try {
-			$this->repository->assert_storage_available();
+			if ( $this->repository instanceof ReleaseRepository ) {
+				$this->repository->assert_storage_available();
+			}
 			return $action( $token );
 		} finally {
 			$this->lock->release( $this->site_id, $token );

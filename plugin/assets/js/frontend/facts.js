@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
+import { config } from './dom';
+
 const cache = new Map();
 
 const factsUrl = ( rest, id, version, factsVersion ) => {
@@ -32,7 +34,13 @@ export default function factsFor( rest, id, version, factsVersion ) {
 	}
 
 	const entry = { expires: Infinity };
-	entry.pending = fetch( url, { credentials: 'omit' } )
+	const options = { credentials: 'same-origin' };
+	const nonce = config()?.rest_nonce;
+	if ( nonce ) {
+		options.mode = 'same-origin';
+		options.headers = { 'X-WP-Nonce': nonce };
+	}
+	entry.pending = fetch( url, options )
 		.then( async ( response ) => {
 			if ( ! response.ok ) {
 				throw new Error( response.status );

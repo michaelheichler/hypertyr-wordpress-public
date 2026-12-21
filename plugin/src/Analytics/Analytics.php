@@ -21,8 +21,6 @@ final class Analytics {
 		'mislabel_kept',
 		'check_started',
 		'check_finished',
-		'wizard_run',
-		'settings_changed',
 	);
 
 	public const ACCOUNT_EVENTS = array(
@@ -60,16 +58,11 @@ final class Analytics {
 		'check_finished:diffuse',
 		'check_finished:leaning_synthetic',
 		'check_finished:synthetic',
-		'wizard_run',
-		'wizard_images',
-		'wizard_checks',
-		'settings_changed',
 	);
 
 	private const KIND_EVENTS  = array( 'label_set', 'label_removed', 'mislabel_kept' );
 	private const LABEL_KINDS  = array( 'ai_generated', 'ai_modified', 'human_generated' );
 	private const RESULT_TIERS = array( 'authentic', 'leaning_authentic', 'diffuse', 'leaning_synthetic', 'synthetic' );
-	private const WIZARD_CAP   = 1000;
 
 	/** @param array<string, mixed> $props */
 	public static function record( string $type, array $props = array() ): void {
@@ -90,26 +83,6 @@ final class Analytics {
 		self::record( $mapped, in_array( $mapped, self::KIND_EVENTS, true ) ? array( 'kind' => $label_kind ) : array() );
 	}
 
-	public static function record_interaction( string $metric ): void {
-		if ( ! Consent::interaction() || ! Connection::is_usable() ) {
-			return;
-		}
-		AnalyticsQueue::increment( 'interaction', $metric, 1 );
-		self::maybe_schedule_flush();
-	}
-
-	// Because setting key lists can fingerprint a site, only the save count aggregates.
-	/**
-	 * @param array<string, mixed> $before
-	 * @param array<string, mixed> $after
-	 */
-	public static function settings_changed( array $before, array $after ): void {
-		$changed = array_filter( $after, static fn ( mixed $value, string $key ): bool => ( $before[ $key ] ?? null ) !== $value, ARRAY_FILTER_USE_BOTH );
-		if ( array() !== $changed ) {
-			self::record( 'settings_changed' );
-		}
-	}
-
 	/**
 	 * @param array<string, mixed> $props
 	 * @return array<string, int>
@@ -123,7 +96,7 @@ final class Analytics {
 			$tier = is_string( $props['result_tier'] ?? null ) ? $props['result_tier'] : '';
 			return array( self::suffixed( $type, $tier, self::RESULT_TIERS ) => 1 );
 		}
-		return 'wizard_run' === $type ? self::wizard_increments( $props ) : array( $type => 1 );
+		return array( $type => 1 );
 	}
 
 	/** @param list<string> $allowed */
@@ -131,24 +104,8 @@ final class Analytics {
 		return in_array( $value, $allowed, true ) ? $base . ':' . $value : $base;
 	}
 
-	/**
-	 * @param array<string, mixed> $props
-	 * @return array<string, int>
-	 */
-	private static function wizard_increments( array $props ): array {
-		$images = is_numeric( $props['images'] ?? null ) ? (int) $props['images'] : 0;
-		$checks = is_numeric( $props['checks'] ?? null ) ? (int) $props['checks'] : 0;
-		return array_filter(
-			array(
-				'wizard_run'    => 1,
-				'wizard_images' => max( 0, min( self::WIZARD_CAP, $images ) ),
-				'wizard_checks' => max( 0, min( self::WIZARD_CAP, $checks ) ),
-			)
-		);
-	}
-
 	private static function maybe_schedule_flush(): void {
-		if ( ! AnalyticsQueue::has_reportable( Consent::interaction() ) ) {
+		if ( ! AnalyticsQueue::has_reportable() ) {
 			return;
 		}
 		if ( did_action( 'init' ) ) {

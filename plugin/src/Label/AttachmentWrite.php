@@ -8,6 +8,7 @@ use Hypertyr\Check\Certificates;
 use Hypertyr\Check\FileBinding;
 use Hypertyr\Media\AttachmentState;
 use Hypertyr\Media\RenderVersion;
+use Hypertyr\Support\ImageLocks;
 use Hypertyr\Wizard\AttachmentLock;
 
 /**
@@ -17,10 +18,9 @@ use Hypertyr\Wizard\AttachmentLock;
  */
 final class AttachmentWrite {
 
-	public const BUSY             = 'label_busy';
-	private const LOCK            = 'label_write';
-	private const LEASE_SECONDS   = 60;
-	private const FILE_LOCK_SLOTS = 256;
+	public const BUSY           = 'label_busy';
+	private const LOCK          = 'label_write';
+	private const LEASE_SECONDS = 60;
 
 	/**
 	 * @var array<string, int>
@@ -28,8 +28,7 @@ final class AttachmentWrite {
 	private static array $file_locks = array();
 
 	private static function lock_path( int $id ): string {
-		$site = substr( hash( 'sha256', ABSPATH . '|' . (string) get_current_blog_id() ), 0, 12 );
-		return trailingslashit( get_temp_dir() ) . 'hypertyr-write-' . $site . '-' . ( $id % self::FILE_LOCK_SLOTS ) . '.lock';
+		return ImageLocks::attachment_path( $id ) ?? throw self::busy();
 	}
 
 	/**
@@ -69,15 +68,7 @@ final class AttachmentWrite {
 	}
 
 	private static function open_lock( string $path, bool $exclusive ): \SplFileObject {
-		try {
-			$file = new \SplFileObject( $path, 'c' );
-		} catch ( \RuntimeException ) {
-			throw self::busy();
-		}
-		if ( ! $file->flock( $exclusive ? ( LOCK_EX | LOCK_NB ) : ( LOCK_SH | LOCK_NB ) ) ) {
-			throw self::busy();
-		}
-		return $file;
+		return ImageLocks::acquire( $path, $exclusive ) ?? throw self::busy();
 	}
 
 	/**

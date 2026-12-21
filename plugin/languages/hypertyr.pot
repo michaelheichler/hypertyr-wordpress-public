@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: hypertyr AI Act Labels & DETECT 1.0.0\n"
+"Project-Id-Version: hypertyr AI Act Labels & DETECT 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,12 +25,12 @@ msgstr ""
 #: hypertyr.php
 #: src/Admin/MediaLibrary.php:54
 #: src/Admin/MediaLibrary.php:66
-#: src/Admin/NetworkOverview.php:23
 #: src/Admin/NetworkOverview.php:24
+#: src/Admin/NetworkOverview.php:25
 #: src/Admin/SettingsPage.php:44
 #: src/Admin/SettingsPage.php:45
-#: src/Admin/SettingsPage.php:52
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:51
+#: src/Admin/SettingsPage.php:62
 #: src/Privacy.php:17
 msgid "hypertyr"
 msgstr ""
@@ -40,25 +40,25 @@ msgstr ""
 msgid "https://hypertyr.de/"
 msgstr ""
 
-#: src/Admin/Chips.php:32
+#: src/Admin/Chips.php:31
 msgid "Contradicts provenance"
 msgstr ""
 
-#: src/Admin/Chips.php:35
+#: src/Admin/Chips.php:34
 msgid "No Label"
 msgstr ""
 
-#: src/Admin/Chips.php:53
+#: src/Admin/Chips.php:52
 msgid "Label artwork unavailable"
 msgstr ""
 
-#: src/Admin/Chips.php:64
+#: src/Admin/Chips.php:63
 #: assets/js/settings/RecentChecks.js:12
 #: assets/js/wizard/ImageCard.js:207
 msgid "Check running"
 msgstr ""
 
-#: src/Admin/Chips.php:67
+#: src/Admin/Chips.php:66
 #: assets/js/settings/RecentChecks.js:15
 msgid "Check failed"
 msgstr ""
@@ -101,8 +101,8 @@ msgid "Remove Label"
 msgstr ""
 
 #: src/Admin/MediaLibrary.php:77
-#: assets/js/components/TestSection.js:73
-#: assets/js/components/TestSection.js:432
+#: assets/js/components/TestSection.js:72
+#: assets/js/components/TestSection.js:431
 msgid "Run Check"
 msgstr ""
 
@@ -111,21 +111,21 @@ msgid "Download EU AI Act PDF"
 msgstr ""
 
 #. because word order varies, %d holds the count of unchecked images
-#: src/Admin/MediaLibrary.php:153
+#: src/Admin/MediaLibrary.php:154
 #, php-format
 msgid "%d image has no Label and Inspection suggests none, so it was not checked. The image needs a Label first."
 msgid_plural "%d images have no Label and Inspection suggests none, so they were not checked. These images need a Label first."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/MediaLibrary.php:168
+#: src/Admin/MediaLibrary.php:169
 msgid "The queued work is done."
 msgstr ""
 
 #. locales reorder %1$d Labels and %2$d Checks because grammar differs
 #. because order varies, %1$d holds Labels, %2$d Checks
-#: src/Admin/MediaLibrary.php:172
-#: assets/js/media.js:179
+#: src/Admin/MediaLibrary.php:173
+#: assets/js/media.js:177
 #, php-format,js-format
 msgid "The queue is still running. %1$d Labels and %2$d Checks are waiting."
 msgstr ""
@@ -152,7 +152,7 @@ msgstr ""
 
 #: src/Admin/NetworkOverview.php:70
 #: assets/js/settings/AccountCard.js:138
-#: assets/js/settings/SummaryCard.js:67
+#: assets/js/settings/SummaryCard.js:66
 msgid "Account"
 msgstr ""
 
@@ -193,7 +193,7 @@ msgstr ""
 
 #: src/Admin/NetworkOverview.php:124
 #: assets/js/components/StatusChip.js:29
-msgid "Key unreadable"
+msgid "Reconnect required"
 msgstr ""
 
 #: src/Admin/NetworkOverview.php:125
@@ -212,7 +212,7 @@ msgstr ""
 
 #: src/Admin/PdfDownload.php:41
 #: src/Admin/PdfDownload.php:44
-#: assets/js/components/TestSection.js:440
+#: assets/js/components/TestSection.js:439
 msgid "EU AI Act PDF"
 msgstr ""
 
@@ -221,13 +221,13 @@ msgid "The service returned an invalid PDF document."
 msgstr ""
 
 #. locales reorder %1$s PHP and %2$s target because grammar differs
-#: src/Admin/PhpSecurityNotice.php:104
+#: src/Admin/PhpSecurityNotice.php:107
 #, php-format
 msgid "This site runs PHP %1$s, which is affected by critical security vulnerabilities (including the October 2026 PHP2Shell remote code execution flaw) or has reached end of life. Updating to PHP %2$s is strongly recommended."
 msgstr ""
 
 #. locales reorder %1$s PHP and %2$s target because grammar differs
-#: src/Admin/PhpSecurityNotice.php:111
+#: src/Admin/PhpSecurityNotice.php:114
 #, php-format
 msgid "This site runs PHP %1$s, which is reaching end of life. Updating to PHP %2$s is recommended."
 msgstr ""
@@ -237,51 +237,51 @@ msgid "The hypertyr service can no longer use the key of this site. Labels alrea
 msgstr ""
 
 #: src/Admin/SettingsPage.php:34
-#: assets/js/components/ServiceLock.js:39
+#: assets/js/components/ServiceLock.js:38
 msgid "Connect again"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:52
-#: src/Admin/SettingsPage.php:91
+#: src/Admin/SettingsPage.php:51
+#: src/Admin/SettingsPage.php:90
 #: assets/js/settings/SectionNav.js:55
 msgid "Overview"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:53
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:52
+#: src/Admin/SettingsPage.php:66
 #: assets/js/settings/Header.js:20
 msgid "hypertyr Settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:53
-#: src/Admin/SettingsPage.php:92
-#: assets/js/settings/SummaryCard.js:49
+#: src/Admin/SettingsPage.php:52
+#: src/Admin/SettingsPage.php:91
+#: assets/js/settings/SummaryCard.js:48
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:54
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:53
+#: src/Admin/SettingsPage.php:70
 msgid "hypertyr Notifications"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:54
+#: src/Admin/SettingsPage.php:53
 #: assets/js/settings/Header.js:32
 #: assets/js/settings/NotificationsView.js:11
 msgid "Notifications"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:55
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:54
+#: src/Admin/SettingsPage.php:74
 msgid "hypertyr System status"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:55
+#: src/Admin/SettingsPage.php:54
 #: assets/js/settings/Header.js:43
 #: assets/js/settings/StatusView.js:89
 msgid "System status"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:81
+#: src/Admin/SettingsPage.php:80
 msgid "The hypertyr settings need JavaScript."
 msgstr ""
 
@@ -433,7 +433,7 @@ msgid "The hypertyr service could not be reached."
 msgstr ""
 
 #: src/Check/CheckIdentity.php:25
-#: src/Wizard/WizardService.php:171
+#: src/Wizard/WizardService.php:163
 msgid "A newer Check replaced this Result."
 msgstr ""
 
@@ -447,7 +447,7 @@ msgid "Checks support JPEG, PNG and WebP images."
 msgstr ""
 
 #: src/Check/CheckService.php:98
-#: src/Label/AttachmentWrite.php:187
+#: src/Label/AttachmentWrite.php:178
 msgid "The image changed. Label it again before checking it."
 msgstr ""
 
@@ -463,7 +463,7 @@ msgstr ""
 msgid "The hypertyr service did not confirm the Check."
 msgstr ""
 
-#: src/Connection/OAuth.php:154
+#: src/Connection/OAuth.php:156
 msgid "Only administrators may connect this site."
 msgstr ""
 
@@ -471,214 +471,214 @@ msgstr ""
 msgid "This does not look like a hypertyr site key. Keys start with htyr_live_."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:209
+#: src/Frontend/Disclosure.php:220
 msgid "Certified"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:212
+#: src/Frontend/Disclosure.php:223
 msgid "Declared"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:347
+#: src/Frontend/Disclosure.php:359
 msgid "absent"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:348
+#: src/Frontend/Disclosure.php:360
 msgid "invalid"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:349
+#: src/Frontend/Disclosure.php:361
 msgid "unverified signer"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:350
+#: src/Frontend/Disclosure.php:362
 msgid "detected"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:351
+#: src/Frontend/Disclosure.php:363
 msgid "not detected"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:352
+#: src/Frontend/Disclosure.php:364
 msgid "not checked"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:360
+#: src/Frontend/Disclosure.php:372
 #: assets/js/settings/PopoverPreview.js:22
 msgid "C2PA (origin)"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:361
+#: src/Frontend/Disclosure.php:373
 msgid "hypertyr C2PA"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:363
+#: src/Frontend/Disclosure.php:375
 msgid "Signed self-declaration"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:364
+#: src/Frontend/Disclosure.php:376
 msgid "Technical details"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:365
+#: src/Frontend/Disclosure.php:377
 msgid "hypertyr CERT"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:366
+#: src/Frontend/Disclosure.php:378
 #: assets/js/settings/MarkSwitch.js:31
 msgid "hypertyr MARK"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:367
+#: src/Frontend/Disclosure.php:379
 msgid "C2PA signer"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:368
+#: src/Frontend/Disclosure.php:380
 #: assets/js/settings/PopoverPreview.js:27
 msgid "Labelled on"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:369
+#: src/Frontend/Disclosure.php:381
 #: assets/js/components/CheckSteps.js:8
 #: assets/js/settings/PopoverCard.js:12
 #: assets/js/settings/PopoverPreview.js:32
 msgid "Result"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:370
+#: src/Frontend/Disclosure.php:382
 #: assets/js/settings/PopoverCard.js:13
 #: assets/js/settings/PopoverPreview.js:37
 msgid "Signal strength"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:371
+#: src/Frontend/Disclosure.php:383
 #: assets/js/settings/PopoverPreview.js:42
 msgid "Checked on"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:372
+#: src/Frontend/Disclosure.php:384
 #: assets/js/settings/PopoverPreview.js:47
 msgid "Certificate number"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:373
+#: src/Frontend/Disclosure.php:385
 #: assets/js/settings/PopoverPreview.js:167
 msgid "View Certificate"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:374
+#: src/Frontend/Disclosure.php:386
 #: assets/js/settings/PopoverPreview.js:148
 msgid "Big"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:375
+#: src/Frontend/Disclosure.php:387
 #: assets/js/settings/PopoverPreview.js:152
 msgid "Small"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:376
+#: src/Frontend/Disclosure.php:388
 #: assets/js/settings/PopoverPreview.js:159
 msgid "The site offers no download of this image."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:377
+#: src/Frontend/Disclosure.php:389
 #: assets/js/wizard/UploadWizard.js:96
 msgid "Close"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:378
+#: src/Frontend/Disclosure.php:390
 msgid "Image provenance"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:379
+#: src/Frontend/Disclosure.php:391
 msgid "QR code that opens the public Certificate"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:380
+#: src/Frontend/Disclosure.php:392
 msgid "The QR code opens the signed Certificate on another device."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:381
+#: src/Frontend/Disclosure.php:393
 #: assets/js/components/UnisonoPassport.js:45
 msgid "File & metadata"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:382
+#: src/Frontend/Disclosure.php:394
 #: assets/js/components/UnisonoPassport.js:73
 msgid "Authenticity passport"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:383
+#: src/Frontend/Disclosure.php:395
 msgid "Checked by"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:384
+#: src/Frontend/Disclosure.php:396
 msgid "Analysis & metadata"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:385
+#: src/Frontend/Disclosure.php:397
 msgid "Certificate & provenance details"
 msgstr ""
 
 #. because word order varies, %d holds the passport check count
-#: src/Frontend/Disclosure.php:387
+#: src/Frontend/Disclosure.php:399
 #, php-format
 msgid "%d checks"
 msgstr ""
 
 #. because word order varies, %d holds the detail count
-#: src/Frontend/Disclosure.php:389
+#: src/Frontend/Disclosure.php:401
 #, php-format
 msgid "%d details"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:390
+#: src/Frontend/Disclosure.php:402
 msgid "Loading provenance details…"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:391
+#: src/Frontend/Disclosure.php:403
 msgid "The provenance details could not be loaded."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:392
+#: src/Frontend/Disclosure.php:404
 #: assets/js/components/StepFailureNotice.js:20
 #: assets/js/settings/OverviewView.js:92
 msgid "Try again"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:393
+#: src/Frontend/Disclosure.php:405
 #: assets/js/settings/ConnectCard.js:143
 #: assets/js/settings/PopoverPreview.js:276
 msgid "opens in a new tab"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:394
+#: src/Frontend/Disclosure.php:406
 msgid "Direct saving is protected. Download Big or Small for the labelled copy."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:395
+#: src/Frontend/Disclosure.php:407
 msgid "Direct saving is protected. Downloads are disabled for this image."
 msgstr ""
 
 #. because word order varies, %s holds the withdrawal date
-#: src/Frontend/Disclosure.php:397
-#: assets/js/components/TestSection.js:141
+#: src/Frontend/Disclosure.php:409
+#: assets/js/components/TestSection.js:140
 #, php-format,js-format
 msgid "Publication withdrawn on %s"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:398
-#: assets/js/components/TestSection.js:144
+#: src/Frontend/Disclosure.php:410
+#: assets/js/components/TestSection.js:143
 msgid "Publication withdrawn"
 msgstr ""
 
 #: src/Frontend/TransparencyStatement.php:40
-#: assets/js/editor.js:106
+#: assets/js/editor.js:101
 msgid "Image transparency statement"
 msgstr ""
 
 #: src/Frontend/TransparencyStatement.php:41
-#: assets/js/editor.js:107
+#: assets/js/editor.js:102
 msgid "Displays an EU AI Act image transparency notice with live site counts."
 msgstr ""
 
@@ -699,12 +699,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Frontend/TransparencyStatement.php:109
-#: assets/js/editor.js:92
+#: assets/js/editor.js:87
 msgid "Image transparency"
 msgstr ""
 
 #: src/Frontend/TransparencyStatement.php:110
-#: assets/js/editor.js:94
+#: assets/js/editor.js:89
 msgid "Images published on this website are disclosed with visible origin Labels and embedded provenance metadata in accordance with EU AI Act Article 50."
 msgstr ""
 
@@ -738,7 +738,7 @@ msgstr ""
 msgid "The Certificate link requires verified artwork and an active connection."
 msgstr ""
 
-#: src/Label/AttachmentWrite.php:172
+#: src/Label/AttachmentWrite.php:163
 msgid "Another operation is updating this image. The change can be retried when it finishes."
 msgstr ""
 
@@ -748,7 +748,7 @@ msgid "The C2PA signature is missing."
 msgstr ""
 
 #: src/Label/ChosenLabels.php:45
-#: src/Wizard/WizardService.php:192
+#: src/Wizard/WizardService.php:184
 msgid "This Result offers other Labels."
 msgstr ""
 
@@ -772,21 +772,23 @@ msgstr ""
 
 #: src/Label/GdCanvas.php:176
 #: src/Label/GdCanvas.php:189
-#: src/Label/ImagickCanvas.php:125
+#: src/Label/ImagickCanvas.php:130
 #: src/Label/LabelPublication.php:200
 #: src/Label/LabelService.php:91
 #: src/Label/WithdrawalPublication.php:196
-#: src/Media/ImageFiles.php:117
+#: src/Media/DownloadRendition.php:279
+#: src/Media/ImageFiles.php:81
+#: src/Media/ImageFiles.php:118
 msgid "The labelled image could not be written."
 msgstr ""
 
-#: src/Label/ImageIo.php:19
-#: src/Media/ImageFiles.php:99
-#: src/Media/ImageFiles.php:103
+#: src/Label/ImageIo.php:28
+#: src/Media/ImageFiles.php:100
+#: src/Media/ImageFiles.php:104
 msgid "WordPress cannot read this image."
 msgstr ""
 
-#: src/Label/ImageIo.php:25
+#: src/Label/ImageIo.php:34
 msgid "This image has more than 50 megapixels, so only a scaled-down version can get a Label."
 msgstr ""
 
@@ -862,7 +864,7 @@ msgstr ""
 
 #. because word order varies, %s holds the Label name
 #: src/Label/VerifiedPills.php:161
-#: assets/js/components/TestSection.js:173
+#: assets/js/components/TestSection.js:172
 #: assets/js/wizard/CheckResult.js:99
 #, php-format,js-format
 msgid "The Verified pill replaces the %s Label."
@@ -880,15 +882,15 @@ msgstr ""
 msgid "The image changed repeatedly while removing its withdrawn Verified pill."
 msgstr ""
 
-#: src/Media/ImageFiles.php:22
+#: src/Media/ImageFiles.php:23
 msgid "The image file is missing on the server."
 msgstr ""
 
-#: src/Media/ImageFiles.php:66
+#: src/Media/ImageFiles.php:67
 msgid "The image file could not be read."
 msgstr ""
 
-#: src/Media/ImageFiles.php:85
+#: src/Media/ImageFiles.php:86
 msgid "The image file could not be replaced. Nothing changed."
 msgstr ""
 
@@ -967,7 +969,7 @@ msgid "MARK receives labeled download copies and rights information. The service
 msgstr ""
 
 #: src/Privacy.php:36
-msgid "Automatic services can transfer data without a new prompt. Usage statistics require separate permission. Review the site settings and the privacy policy at https://app.hypertyr.de/datenschutz."
+msgid "Automatic services can transfer data without a new prompt. Usage statistics require separate permission. Review the site settings and the privacy policy at https://hypertyr.de/datenschutz/."
 msgstr ""
 
 #: src/Protect/MatchingBudget.php:92
@@ -1059,11 +1061,12 @@ msgstr[1] ""
 msgid "The hypertyr matching service returned an invalid quota response."
 msgstr ""
 
-#: src/Protect/PrivateCopies.php:44
+#: src/Protect/PrivateCopies.php:48
+#: src/Protect/PrivateCopies.php:67
 msgid "Protected downloads require private storage outside the public web directory."
 msgstr ""
 
-#: src/Protect/PrivateCopies.php:126
+#: src/Protect/PrivateCopies.php:137
 msgid "WordPress could not move an existing download into private storage. A public link may still work."
 msgstr ""
 
@@ -1092,7 +1095,7 @@ msgstr ""
 msgid "This image changed before the Label could be applied."
 msgstr ""
 
-#: src/Rest/FactsController.php:48
+#: src/Rest/FactsController.php:39
 msgid "This image carries no hypertyr Label."
 msgstr ""
 
@@ -1129,7 +1132,7 @@ msgstr ""
 msgid "The Quota for this month has no Checks left."
 msgstr ""
 
-#: src/Wizard/WizardService.php:156
+#: src/Wizard/WizardService.php:148
 msgid "The image copy changed."
 msgstr ""
 
@@ -1139,7 +1142,7 @@ msgstr ""
 
 #: assets/js/components/CheckOption.js:56
 #: assets/js/components/CheckOption.js:67
-#: assets/js/components/TestSection.js:459
+#: assets/js/components/TestSection.js:458
 msgid "Verification with DETECT by hypertyr"
 msgstr ""
 
@@ -1351,9 +1354,9 @@ msgid "Confirm and send to hypertyr"
 msgstr ""
 
 #: assets/js/components/MatchingPlan.js:153
-#: assets/js/components/TestSection.js:80
-#: assets/js/components/TestSection.js:202
-#: assets/js/media.js:109
+#: assets/js/components/TestSection.js:79
+#: assets/js/components/TestSection.js:201
+#: assets/js/media.js:107
 #: assets/js/settings/ApplyChoice.js:48
 #: assets/js/settings/RemoveCard.js:40
 msgid "Cancel"
@@ -1379,15 +1382,15 @@ msgid_plural "%d changes are not saved yet."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/components/PanelSaveBar.js:37
+#: assets/js/components/PanelSaveBar.js:36
 msgid "Keep this Label"
 msgstr ""
 
-#: assets/js/components/PanelSaveBar.js:38
+#: assets/js/components/PanelSaveBar.js:37
 msgid "Save"
 msgstr ""
 
-#: assets/js/components/PanelSaveBar.js:47
+#: assets/js/components/PanelSaveBar.js:45
 msgid "Discard"
 msgstr ""
 
@@ -1444,13 +1447,13 @@ msgstr ""
 msgid "A site administrator can connect this site to hypertyr."
 msgstr ""
 
-#: assets/js/components/ServiceLock.js:38
-#: assets/js/settings/ConnectCard.js:207
-#: assets/js/settings/Welcome.js:113
+#: assets/js/components/ServiceLock.js:37
+#: assets/js/settings/ConnectCard.js:206
+#: assets/js/settings/Welcome.js:111
 msgid "Connect with hypertyr"
 msgstr ""
 
-#: assets/js/components/ServiceLock.js:60
+#: assets/js/components/ServiceLock.js:58
 msgid "Check connection"
 msgstr ""
 
@@ -1472,93 +1475,93 @@ msgstr ""
 msgid "Use"
 msgstr ""
 
-#: assets/js/components/TestSection.js:72
+#: assets/js/components/TestSection.js:71
 msgid "Keep Label and run Check"
 msgstr ""
 
 #. because word order varies, %s holds High or Medium
-#: assets/js/components/TestSection.js:102
+#: assets/js/components/TestSection.js:101
 #: assets/js/wizard/CheckResult.js:32
 #, js-format
 msgid "Signal strength %s"
 msgstr ""
 
-#: assets/js/components/TestSection.js:114
+#: assets/js/components/TestSection.js:113
 #: assets/js/wizard/CheckResult.js:89
 msgid "The image shows moderate synthetic traces."
 msgstr ""
 
-#: assets/js/components/TestSection.js:128
+#: assets/js/components/TestSection.js:127
 msgid "The Verified pill is applied."
 msgstr ""
 
-#: assets/js/components/TestSection.js:147
+#: assets/js/components/TestSection.js:146
 msgid "The image keeps its Label without the Verified pill."
 msgstr ""
 
-#: assets/js/components/TestSection.js:191
+#: assets/js/components/TestSection.js:190
 msgid "Replace Label and apply Verified pill"
 msgstr ""
 
-#: assets/js/components/TestSection.js:195
-#: assets/js/components/TestSection.js:303
+#: assets/js/components/TestSection.js:194
+#: assets/js/components/TestSection.js:302
 msgid "Apply Verified pill"
 msgstr ""
 
-#: assets/js/components/TestSection.js:239
+#: assets/js/components/TestSection.js:238
 #: assets/js/settings/DataCard.js:63
 msgid "Copied"
 msgstr ""
 
-#: assets/js/components/TestSection.js:240
+#: assets/js/components/TestSection.js:239
 msgid "Copy link"
 msgstr ""
 
-#: assets/js/components/TestSection.js:280
+#: assets/js/components/TestSection.js:279
 msgid "The image changed after this Check, so the Verified pill is hidden. A new Check shows it again."
 msgstr ""
 
-#: assets/js/components/TestSection.js:309
+#: assets/js/components/TestSection.js:308
 msgid "Open Certificate"
 msgstr ""
 
-#: assets/js/components/TestSection.js:410
+#: assets/js/components/TestSection.js:409
 msgid "DETECT by hypertyr is checking this image."
 msgstr ""
 
-#: assets/js/components/TestSection.js:431
+#: assets/js/components/TestSection.js:430
 msgid "Check again"
 msgstr ""
 
-#: assets/js/components/TestSection.js:456
+#: assets/js/components/TestSection.js:455
 msgid "Check"
 msgstr ""
 
-#: assets/js/components/TestSection.js:479
+#: assets/js/components/TestSection.js:478
 msgid "The Check did not finish, and a new Check is possible."
 msgstr ""
 
-#: assets/js/editor.js:41
+#: assets/js/editor.js:36
 msgid "hypertyr Label & Check"
 msgstr ""
 
-#: assets/js/editor.js:63
+#: assets/js/editor.js:58
 msgid "Display options"
 msgstr ""
 
-#: assets/js/editor.js:65
+#: assets/js/editor.js:60
 msgid "Style"
 msgstr ""
 
-#: assets/js/editor.js:70
+#: assets/js/editor.js:65
 msgid "Card"
 msgstr ""
 
-#: assets/js/editor.js:74
+#: assets/js/editor.js:69
 msgid "Compact"
 msgstr ""
 
-#: assets/js/editor.js:82
+#: assets/js/editor.js:77
 msgid "Show live image counts"
 msgstr ""
 
@@ -1703,26 +1706,26 @@ msgid "The site key no longer works."
 msgstr ""
 
 #. because plural forms vary, %d holds the selected images
-#: assets/js/media.js:77
+#: assets/js/media.js:75
 #, js-format
 msgid "Should %d Check start?"
 msgid_plural "Should %d Checks start?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/media.js:88
+#: assets/js/media.js:86
 msgid "Images beyond the Quota stay unchecked."
 msgstr ""
 
-#: assets/js/media.js:103
+#: assets/js/media.js:101
 msgid "Run Checks"
 msgstr ""
 
-#: assets/js/media.js:147
+#: assets/js/media.js:145
 msgid "The Quota could not be loaded. Checks were not started."
 msgstr ""
 
-#: assets/js/media.js:173
+#: assets/js/media.js:171
 msgid "The queued work is done. A reload of the page shows every Label and Result."
 msgstr ""
 
@@ -1788,7 +1791,7 @@ msgid "Included on this site"
 msgstr ""
 
 #: assets/js/settings/AccountCard.js:143
-#: assets/js/settings/SummaryCard.js:71
+#: assets/js/settings/SummaryCard.js:70
 msgid "hypertyr Account"
 msgstr ""
 
@@ -2061,7 +2064,7 @@ msgstr ""
 msgid "Labels and local C2PA provenance checks work without an Account. Paid DETECT Checks and signed Certificates run through a hypertyr Account."
 msgstr ""
 
-#: assets/js/settings/ConnectCard.js:215
+#: assets/js/settings/ConnectCard.js:214
 msgid "Use an API key instead"
 msgstr ""
 
@@ -2187,31 +2190,27 @@ msgstr ""
 msgid "Open the privacy policy guide"
 msgstr ""
 
-#: assets/js/settings/DataCard.js:88
+#: assets/js/settings/DataCard.js:82
 msgid "Usage data"
 msgstr ""
 
-#: assets/js/settings/DataCard.js:92
+#: assets/js/settings/DataCard.js:86
 msgid "Share usage totals with hypertyr"
 msgstr ""
 
-#: assets/js/settings/DataCard.js:101
-msgid "Include counts of views and clicks on hypertyr screens"
-msgstr ""
-
-#: assets/js/settings/DataCard.js:119
+#: assets/js/settings/DataCard.js:103
 msgid "Data protection at hypertyr"
 msgstr ""
 
-#: assets/js/settings/DataCard.js:158
+#: assets/js/settings/DataCard.js:132
 msgid "Save privacy settings"
 msgstr ""
 
-#: assets/js/settings/DataCard.js:159
+#: assets/js/settings/DataCard.js:133
 msgid "Could not save Privacy and data"
 msgstr ""
 
-#: assets/js/settings/DataCard.js:163
+#: assets/js/settings/DataCard.js:137
 msgid "The privacy settings are saved."
 msgstr ""
 
@@ -2486,39 +2485,39 @@ msgstr ""
 msgid "Enter a whole number from %1$d to %2$d."
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:93
-#: assets/js/settings/SaveBar.js:36
+#: assets/js/settings/MatchingSettings.js:88
+#: assets/js/settings/SaveBar.js:35
 msgid "Retry save"
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:96
-#: assets/js/settings/SaveBar.js:44
+#: assets/js/settings/MatchingSettings.js:91
+#: assets/js/settings/SaveBar.js:43
 msgid "Discard changes"
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:99
+#: assets/js/settings/MatchingSettings.js:94
 #: assets/js/settings/ProtectCard.js:232
-#: assets/js/settings/SaveBar.js:58
+#: assets/js/settings/SaveBar.js:57
 msgid "Could not save settings"
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:108
+#: assets/js/settings/MatchingSettings.js:103
 msgid "Save matching settings"
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:109
+#: assets/js/settings/MatchingSettings.js:104
 msgid "Matching settings saved."
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:137
+#: assets/js/settings/MatchingSettings.js:132
 msgid "Matching limits"
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:150
+#: assets/js/settings/MatchingSettings.js:145
 msgid "I agree to send new uploads to hypertyr for automatic image matching."
 msgstr ""
 
-#: assets/js/settings/MatchingSettings.js:154
+#: assets/js/settings/MatchingSettings.js:149
 msgid "Set the monthly limit to zero to turn off automatic matching."
 msgstr ""
 
@@ -2551,7 +2550,7 @@ msgid "hypertyr rejected the site key. Reconnect this site."
 msgstr ""
 
 #: assets/js/settings/Notices.js:75
-msgid "WordPress could not decrypt the site key. Reconnect this site."
+msgid "WordPress could not verify the saved connection. Reconnect this site to hypertyr."
 msgstr ""
 
 #: assets/js/settings/Notices.js:79
@@ -2897,7 +2896,7 @@ msgstr ""
 msgid "Declarant role"
 msgstr ""
 
-#: assets/js/settings/SaveBar.js:63
+#: assets/js/settings/SaveBar.js:62
 msgid "Saving did not complete. Retry saving or reload the page to see which settings apply."
 msgstr ""
 
@@ -3161,26 +3160,26 @@ msgstr ""
 msgid "Lab"
 msgstr ""
 
-#: assets/js/settings/SummaryCard.js:34
+#: assets/js/settings/SummaryCard.js:33
 msgid "Open Upload Wizard"
 msgstr ""
 
-#: assets/js/settings/SummaryCard.js:35
+#: assets/js/settings/SummaryCard.js:34
 #: assets/js/wizard/SelectStep.js:66
 msgid "Upload images"
 msgstr ""
 
-#: assets/js/settings/SummaryCard.js:42
+#: assets/js/settings/SummaryCard.js:41
 #: assets/js/wizard/DoneStep.js:176
 msgid "Open Media Library"
 msgstr ""
 
-#: assets/js/settings/SummaryCard.js:66
+#: assets/js/settings/SummaryCard.js:65
 msgid "Account and Quota"
 msgstr ""
 
 #. because word order varies, %s holds the Tier name
-#: assets/js/settings/SummaryCard.js:76
+#: assets/js/settings/SummaryCard.js:75
 #, js-format
 msgid "The Account uses the %s Tier."
 msgstr ""
@@ -3287,7 +3286,7 @@ msgstr ""
 msgid "No worries about the <act>EU AI Act</act>, more time for <count>the work that matters</count>"
 msgstr ""
 
-#: assets/js/settings/Welcome.js:105
+#: assets/js/settings/Welcome.js:104
 msgid "Label the first image"
 msgstr ""
 
@@ -3347,11 +3346,11 @@ msgstr[1] ""
 msgid "Do not label"
 msgstr ""
 
-#: assets/js/wizard/DecideStep.js:132
+#: assets/js/wizard/DecideStep.js:131
 msgid "Apply Labels"
 msgstr ""
 
-#: assets/js/wizard/DecideStep.js:281
+#: assets/js/wizard/DecideStep.js:280
 #: assets/js/wizard/Stepper.js:10
 msgid "Choose Labels"
 msgstr ""
@@ -3386,7 +3385,7 @@ msgstr ""
 msgid "You can label these images later in the attachment details."
 msgstr ""
 
-#: assets/js/wizard/DoneStep.js:207
+#: assets/js/wizard/DoneStep.js:206
 msgid "Upload more images"
 msgstr ""
 
@@ -3435,7 +3434,7 @@ msgstr ""
 msgid "Drop files here"
 msgstr ""
 
-#: assets/js/wizard/SelectStep.js:94
+#: assets/js/wizard/SelectStep.js:93
 msgid "Select files"
 msgstr ""
 

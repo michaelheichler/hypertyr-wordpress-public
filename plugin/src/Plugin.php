@@ -30,7 +30,6 @@ use Hypertyr\Protect\MatchingAutoFingerprint;
 use Hypertyr\Protect\TdmRep;
 use Hypertyr\Label\SizeSigner;
 use Hypertyr\Label\VerifiedPills;
-use Hypertyr\Rest\AnalyticsController;
 use Hypertyr\Rest\BugReportController;
 use Hypertyr\Rest\DeclarationProof;
 use Hypertyr\Rest\FactsController;
@@ -75,7 +74,6 @@ final class Plugin {
 		AttachmentController::register();
 		WizardController::register();
 		FactsController::register();
-		AnalyticsController::register();
 		BugReportController::register();
 	}
 

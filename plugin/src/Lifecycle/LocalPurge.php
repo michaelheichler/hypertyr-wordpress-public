@@ -7,6 +7,7 @@ namespace Hypertyr\Lifecycle;
 use Hypertyr\Admin\PhpSecurityNotice;
 use Hypertyr\Brand\BrandStorageLifecycle;
 use Hypertyr\Media\DownloadRendition;
+use Hypertyr\Protect\DownloadKey;
 use Hypertyr\Wizard\UploaderPreference;
 use Hypertyr\Wizard\WizardSession;
 
@@ -102,6 +103,7 @@ final class LocalPurge {
 		do_action( 'hypertyr_before_local_purge_site', $site_id, $before );
 		UninstallRetention::clean_site();
 		self::purge_download_copies_and_attachment_meta();
+		delete_option( DownloadKey::OPTION );
 		BrandStorageLifecycle::purge_site();
 		self::purge_all_hypertyr_post_meta();
 		self::purge_all_hypertyr_options();

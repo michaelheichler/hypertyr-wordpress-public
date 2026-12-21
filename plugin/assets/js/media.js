@@ -6,7 +6,6 @@ import AttachmentPanel from './components/AttachmentPanel';
 import { fetchQuota, fetchState } from './lib/api';
 import { bulkTestPlan } from './lib/quota';
 import { quotaSentence } from './lib/quotaText';
-import startTracking from './lib/analytics';
 import { applyTheme } from './lib/theme';
 import { versionSource } from './lib/imageVersion';
 import addUnlabelledFilter from './lib/unlabelledFilter';
@@ -27,7 +26,6 @@ const mount = ( node ) => {
 		}
 	} );
 	applyTheme( node );
-	startTracking( 'media' );
 	const root = createRoot( node );
 	roots.set( node, root );
 	const id = Number( node.dataset.attachmentId );

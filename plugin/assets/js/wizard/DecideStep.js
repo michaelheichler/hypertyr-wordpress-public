@@ -123,7 +123,6 @@ function Footer( { open, choice, applying, onApply, onSkip } ) {
 			</Button>
 			<Button
 				variant="primary"
-				data-hypertyr-track="wizard.apply"
 				onClick={ onApply }
 				isBusy={ !! applying }
 				disabled={ !! applying }

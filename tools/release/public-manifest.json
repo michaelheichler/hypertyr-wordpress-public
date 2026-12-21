@@ -36,15 +36,15 @@
       "status": "cleared",
       "notice": "GPL-2.0-or-later covers plugin code and stylesheets. The original HyperTYR artwork retains its own notices."
     },
-    "action-scheduler-3.9.3": {
+    "action-scheduler-4.2.0": {
       "license": "GPL-3.0-or-later",
-      "origin": "Automattic Action Scheduler 3.9.3",
+      "origin": "Automattic Action Scheduler 4.2.0",
       "status": "cleared",
       "notice": "Installed via pinned Composer dependencies with vendor/woocommerce/action-scheduler/license.txt."
     },
     "cron-expression": {
       "license": "MIT",
-      "origin": "dragonmantank/cron-expression via Action Scheduler 3.9.3",
+      "origin": "dragonmantank/cron-expression via Action Scheduler 4.2.0",
       "status": "cleared",
       "notice": "Installed via pinned Composer dependencies with vendor/woocommerce/action-scheduler/lib/cron-expression/LICENSE."
     },
@@ -106,13 +106,19 @@
       "assets/labels/qr-cell.json",
       "languages/hypertyr-de_DE.po",
       "languages/hypertyr.pot",
-      "languages/js-map.json"
+      "languages/js-map.json",
+      "src/Brand/ReleaseLayout.php",
+      "src/Brand/ReleaseRepository.php",
+      "src/Brand/ReleaseStager.php",
+      "src/Brand/ReleaseVerifier.php",
+      "src/Brand/SiteStorageOwner.php"
     ],
     "development_and_unnecessary_dependencies": [
       ".phpunit.result.cache",
       "assets/dist/.craft-rules.yml",
       "composer.json",
       "composer.lock",
+      "jest.config.cjs",
       "node_modules",
       "package-lock.json",
       "package.json",
@@ -132,6 +138,10 @@
     {
       "path": "LICENSE.txt",
       "rights_group": "php-gpl"
+    },
+    {
+      "path": "assets/admin/php-security-notice.js",
+      "rights_group": "ui-gpl"
     },
     {
       "path": "assets/blocks/statement/block.json",
@@ -378,11 +388,11 @@
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Admin/PhpSecurityNotice.php",
+      "path": "src/Admin/PhpFloorStore.php",
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Admin/PhpFloorStore.php",
+      "path": "src/Admin/PhpSecurityNotice.php",
       "rights_group": "php-gpl"
     },
     {
@@ -427,10 +437,6 @@
     },
     {
       "path": "src/Analytics/InstallId.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Analytics/InteractionEvents.php",
       "rights_group": "php-gpl"
     },
     {
@@ -518,6 +524,10 @@
       "rights_group": "php-gpl"
     },
     {
+      "path": "src/Brand/DatabaseReleases.php",
+      "rights_group": "php-gpl"
+    },
+    {
       "path": "src/Brand/DisplayArtwork.php",
       "rights_group": "php-gpl"
     },
@@ -602,23 +612,7 @@
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Brand/ReleaseLayout.php",
-      "rights_group": "php-gpl"
-    },
-    {
       "path": "src/Brand/ReleasePointer.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Brand/ReleaseRepository.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Brand/ReleaseStager.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Brand/ReleaseVerifier.php",
       "rights_group": "php-gpl"
     },
     {
@@ -647,10 +641,6 @@
     },
     {
       "path": "src/Brand/SiteStateStore.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Brand/SiteStorageOwner.php",
       "rights_group": "php-gpl"
     },
     {
@@ -1126,11 +1116,11 @@
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Label/TextMetrics.php",
+      "path": "src/Label/TextMeasure.php",
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Label/TextMeasure.php",
+      "path": "src/Label/TextMetrics.php",
       "rights_group": "php-gpl"
     },
     {
@@ -1262,31 +1252,7 @@
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Protect/MatchingCandidates.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Protect/MatchingClient.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Protect/MatchingError.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Protect/MatchingIndexer.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Protect/MatchingIndexPlanStore.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Protect/MatchingOperationStore.php",
-      "rights_group": "php-gpl"
-    },
-    {
-      "path": "src/Protect/MatchingResponses.php",
+      "path": "src/Protect/DownloadKey.php",
       "rights_group": "php-gpl"
     },
     {
@@ -1314,11 +1280,35 @@
       "rights_group": "php-gpl"
     },
     {
+      "path": "src/Protect/MatchingBudgetStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingCandidates.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingClient.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingError.php",
+      "rights_group": "php-gpl"
+    },
+    {
       "path": "src/Protect/MatchingIndexGuard.php",
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Protect/MatchingBudgetStore.php",
+      "path": "src/Protect/MatchingIndexPlanStore.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingIndexer.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingOperationStore.php",
       "rights_group": "php-gpl"
     },
     {
@@ -1327,6 +1317,10 @@
     },
     {
       "path": "src/Protect/MatchingQuota.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Protect/MatchingResponses.php",
       "rights_group": "php-gpl"
     },
     {
@@ -1366,10 +1360,6 @@
       "rights_group": "php-gpl"
     },
     {
-      "path": "src/Rest/AnalyticsController.php",
-      "rights_group": "php-gpl"
-    },
-    {
       "path": "src/Rest/AttachmentController.php",
       "rights_group": "php-gpl"
     },
@@ -1403,6 +1393,14 @@
     },
     {
       "path": "src/Support/GermanTranslations.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/ImageLocks.php",
+      "rights_group": "php-gpl"
+    },
+    {
+      "path": "src/Support/ImageWorkspace.php",
       "rights_group": "php-gpl"
     },
     {
@@ -1470,343 +1468,347 @@
     "files": [
       {
         "path": "vendor/woocommerce/action-scheduler/action-scheduler.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_ActionClaim.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_ActionFactory.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_AdminView.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_AsyncRequest_QueueRunner.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_Compatibility.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_DataController.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_DateTime.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_Exception.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_FatalErrorMonitor.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_InvalidActionException.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_ListTable.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_LogEntry.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_NullLogEntry.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_OptionLock.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_QueueCleaner.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_QueueRunner.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_RecurringActionScheduler.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
+      },
+      {
+        "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_ScheduleDeserializer.php",
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_SystemInformation.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_Versions.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/ActionScheduler_wcSystemStatus.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Cancel_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Create_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Delete_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Generate_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Get_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/List_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Next_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action/Run_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_Clean_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_QueueRunner.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_Scheduler_command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Action_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/Migration_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/ProgressBar.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/WP_CLI/System_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_ListTable.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_QueueRunner.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_RecurringSchedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schema.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Lock.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Logger.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_Store.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_TimezoneHelper.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/abstracts/ActionScheduler_WPCLI_Command.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_Action.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_CanceledAction.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_FinishedAction.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/actions/ActionScheduler_NullAction.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_DBLogger.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_DBStore.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_HybridStore.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpCommentLogger.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_PostStatusRegistrar.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_PostTypeRegistrar.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_TaxonomyRegistrar.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/ActionMigrator.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/ActionScheduler_DBStoreMigrator.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/BatchFetcher.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/Config.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/Controller.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/DryRun_ActionMigrator.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/DryRun_LogMigrator.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/LogMigrator.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/Runner.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/migration/Scheduler.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_CanceledSchedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_CronSchedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_IntervalSchedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_NullSchedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_Schedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schedules/ActionScheduler_SimpleSchedule.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schema/ActionScheduler_LoggerSchema.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/classes/schema/ActionScheduler_StoreSchema.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_Abstract_QueueRunner_Deprecated.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_AdminView_Deprecated.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_Schedule_Deprecated.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/deprecated/ActionScheduler_Store_Deprecated.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/deprecated/functions.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/functions.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/lib/WP_Async_Request.php",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/lib/cron-expression/CronExpression.php",
@@ -1858,11 +1860,11 @@
       },
       {
         "path": "vendor/woocommerce/action-scheduler/license.txt",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       },
       {
         "path": "vendor/woocommerce/action-scheduler/readme.txt",
-        "rights_group": "action-scheduler-3.9.3"
+        "rights_group": "action-scheduler-4.2.0"
       }
     ]
   }

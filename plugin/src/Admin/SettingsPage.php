@@ -20,7 +20,7 @@ final class SettingsPage {
 	public const VIEW_STATUS        = 'status';
 
 	public static function register(): void {
-		add_action( 'admin_menu', array( self::class, 'menu' ) );
+		add_action( 'admin_menu', array( self::class, 'menu' ), PHP_INT_MAX );
 		add_filter( 'plugin_action_links_' . plugin_basename( PluginInfo::file() ), array( self::class, 'action_links' ) );
 		add_action( 'admin_notices', array( self::class, 'reconnect_notice' ) );
 		add_action( 'admin_init', array( self::class, 'redirect_after_activation' ) );
@@ -46,8 +46,7 @@ final class SettingsPage {
 				'manage_options',
 				self::SLUG,
 				array( self::class, 'render' ),
-				self::menu_icon(),
-				11
+				self::menu_icon()
 			),
 			add_submenu_page( self::SLUG, __( 'hypertyr', 'hypertyr' ), __( 'Overview', 'hypertyr' ), 'manage_options', self::SLUG, array( self::class, 'render' ) ),
 			add_submenu_page( self::SLUG, __( 'hypertyr Settings', 'hypertyr' ), __( 'Settings', 'hypertyr' ), 'manage_options', self::SETTINGS_SLUG, array( self::class, 'render_settings' ) ),

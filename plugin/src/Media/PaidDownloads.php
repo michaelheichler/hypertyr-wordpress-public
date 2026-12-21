@@ -18,6 +18,7 @@ use Hypertyr\Label\LabelPublication;
 use Hypertyr\Label\LabelState;
 use Hypertyr\Label\Placement;
 use Hypertyr\Protect\PrivateCopies;
+use Hypertyr\Support\ImageWorkspace;
 
 /** @phpstan-import-type Snapshot from AttachmentWrite */
 final class PaidDownloads {
@@ -28,6 +29,8 @@ final class PaidDownloads {
 	private array $withdraw = array();
 	/** @var array<string, string> */
 	private array $hashes = array();
+	/** @var array<string, string> */
+	private array $installed = array();
 	/** @var array<string, string> */
 	private array $sources = array();
 	/** @var array<int|string, mixed>|null */
@@ -41,7 +44,8 @@ final class PaidDownloads {
 		private readonly int $id,
 		public readonly array $names,
 		private readonly array $previous,
-		private readonly string $directory
+		private readonly string $directory,
+		private readonly string $destination
 	) {}
 
 	/**
@@ -59,9 +63,11 @@ final class PaidDownloads {
 			$id,
 			static function ( callable $guard ) use ( $id, $snapshot, $state, $plan, $compositor ): self {
 				AttachmentWrite::validate( $id, $snapshot, $snapshot['check'] );
-				$previous = DownloadRendition::paths( $id );
-				$names    = DownloadRendition::stage( $id, $state, $plan, $guard, Authorship::burned_credit( $id ), $compositor );
-				return new self( $id, $names, $previous, PrivateCopies::directory( $id, $names, dirname( $snapshot['binding']['served_path'] ) ) );
+				$previous  = DownloadRendition::paths( $id );
+				$workspace = ImageWorkspace::directory() ?? throw AttachmentWrite::busy();
+				$names     = DownloadRendition::stage( $id, $state, $plan, $guard, Authorship::burned_credit( $id ), $compositor, $workspace );
+				$directory = PrivateCopies::directory( $id, $names, dirname( $snapshot['binding']['served_path'] ) );
+				return new self( $id, $names, $previous, $workspace, $directory );
 			}
 		);
 		try {
@@ -111,7 +117,7 @@ final class PaidDownloads {
 			return;
 		}
 		$file = $snapshot['binding']['served_path'];
-		// Wait for a new copy because rendering embeds the credit.
+		// Only a new render can replace a retired copy or change the credit in its pixels.
 		$open = ProtectionMode::Open === ProtectionMode::current();
 		foreach ( $paths as $key => $path ) {
 			$size = DownloadRendition::FILE === $key ? 'big' : 'small';
@@ -119,10 +125,12 @@ final class PaidDownloads {
 				return;
 			}
 		}
-		$targets = array_intersect_key( DownloadRendition::staging_paths( PrivateCopies::target( $id, $file ) ), $paths );
-		$batch   = new self( $id, array_map( 'basename', $targets ) + DownloadRendition::NONE, $previous, dirname( (string) reset( $targets ) ) );
+		$targets   = array_intersect_key( DownloadRendition::staging_paths( PrivateCopies::target( $id, $file ) ), $paths );
+		$workspace = ImageWorkspace::directory() ?? throw AttachmentWrite::busy();
+		$batch     = new self( $id, array_map( 'basename', $targets ) + DownloadRendition::NONE, $previous, $workspace, dirname( (string) reset( $targets ) ) );
 		try {
-			foreach ( $targets as $key => $target ) {
+			foreach ( $targets as $key => $destination ) {
+				$target = $workspace . '/' . basename( $destination );
 				if ( ! isset( $paths[ $key ] ) || ! copy( $paths[ $key ], $target ) ) {
 					throw AttachmentWrite::busy();
 				}
@@ -230,9 +238,11 @@ final class PaidDownloads {
 						throw new CopyChanged();
 					}
 					foreach ( $this->hashes as $name => $hash ) {
-						$run->assert_unchanged( $this->directory . '/' . $name, $hash );
+						$run->assert_unchanged( $this->installed[ $name ] ?? $this->directory . '/' . $name, $hash );
 					}
 				};
+				$guard();
+				$this->install_copies( $snapshot['binding']['served_path'] );
 				$value = $write( $guard, $this );
 				if ( null !== $this->validation && FileBinding::unchanged( $this->id, $snapshot['binding'] ) ) {
 					self::after_commit(
@@ -249,6 +259,20 @@ final class PaidDownloads {
 			self::after_commit( fn () => IssuedCredentials::withdraw_declarations( $this->id, $this->withdraw ) );
 		}
 		return $result;
+	}
+
+	private function install_copies( string $attached ): void {
+		// Check the destination again because download protection or credits may have changed during signing.
+		$current = PrivateCopies::target( $this->id, $attached );
+		$prefix  = pathinfo( $current, PATHINFO_FILENAME ) . '-hypertyr-';
+		foreach ( array_filter( $this->names ) as $name ) {
+			$target = $this->destination . '/' . $name;
+			if ( dirname( $current ) !== $this->destination || ! str_starts_with( $name, $prefix ) || file_exists( $target ) ) {
+				throw new CopyChanged();
+			}
+			ImageFiles::swap( $this->directory . '/' . $name, $target );
+			$this->installed[ $name ] = $target;
+		}
 	}
 
 	// A busy follow-up cannot undo publication because the metadata already points to the signed downloads.
@@ -283,7 +307,7 @@ final class PaidDownloads {
 		AttachmentState::forget_cached_meta( $this->id );
 		$current = DownloadRendition::paths( $this->id );
 		foreach ( array_filter( $this->names ) as $name ) {
-			$path = $this->directory . '/' . $name;
+			$path = $this->installed[ $name ] ?? $this->directory . '/' . $name;
 			if ( ! in_array( $path, $current, true ) && is_file( $path ) ) {
 				wp_delete_file( $path );
 			}
