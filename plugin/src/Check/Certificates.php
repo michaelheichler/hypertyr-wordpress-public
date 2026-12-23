@@ -7,6 +7,7 @@ namespace Hypertyr\Check;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Api\Client;
 use Hypertyr\Connection\Connection;
+use Hypertyr\Label\Placement;
 use Hypertyr\Label\QrMatrix;
 use Hypertyr\Media\AttachmentState;
 
@@ -21,6 +22,18 @@ final class Certificates {
 		return '1' === get_post_meta( $attachment_id, self::PUBLICATION_META, true );
 	}
 
+	public static function for_new_check( int $id ): bool {
+		if ( metadata_exists( 'post', $id, self::PUBLICATION_META ) ) {
+			return self::wants_publication( $id );
+		}
+		$test = CheckSubmission::for_display( $id );
+		return array() === $test || self::is_published( $test );
+	}
+
+	public static function remember_choice( int $id, bool $publish ): void {
+		update_post_meta( $id, self::PUBLICATION_META, $publish ? '1' : '0' );
+	}
+
 	public function __construct( private readonly Client $client ) {}
 
 	public static function create(): self {
@@ -31,6 +44,28 @@ final class Certificates {
 		$test    = AttachmentState::test( $attachment_id );
 		$cert_id = self::certificate_id( $test );
 		return null !== $cert_id && empty( $test['stale'] ) && CheckVerdict::of( $test )?->is_public() && self::is_published( $test ) ? $cert_id : null;
+	}
+
+	// Because publication controls certificate links, the badge needs only a tier.
+	public static function badge_tier( int $attachment_id, Placement $placement ): ?ResultTier {
+		$test = AttachmentState::test( $attachment_id );
+		if ( CheckStatus::Complete !== CheckStatus::of( $test ) || '' === trim( self::certificate_id( $test ) ?? '' ) ) {
+			return null;
+		}
+		if ( ! empty( $test['stale'] ) || isset( $test['withdrawal'] ) || ! empty( $test['owner_override'] ) ) {
+			return null;
+		}
+		// Because only legacy checks omit the tier, reject malformed stored tiers.
+		$raw  = $test['result_tier'] ?? $test['tier'] ?? null;
+		$tier = null === $raw ? ResultTier::of( $test ) : ResultTier::from_backend( is_string( $raw ) ? $raw : '' );
+		if ( null === $tier || $tier->is_diffuse() || $tier->verdict() !== CheckVerdict::of( $test ) ) {
+			return null;
+		}
+		if ( null !== $placement->verified_pill ) {
+			$matches = $tier->offers( ResultTier::VERIFIED_PILL ) && $placement->verified_pill === $tier->verdict() && $placement->kind->fits( $tier->verdict() );
+			return $matches ? $tier : null;
+		}
+		return $placement->detect && $tier->offers( $placement->kind->value ) ? $tier : null;
 	}
 
 	public static function linked_id( int $attachment_id ): ?string {

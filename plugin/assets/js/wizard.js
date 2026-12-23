@@ -14,7 +14,6 @@ import './styles/admin.scss';
 import './styles/panel.scss';
 import './styles/suggest.scss';
 import './styles/switch.scss';
-import './styles/wizard.scss';
 import './styles/uploader-switch.scss';
 
 const mountAfterTitle = ( wrap, element ) => {

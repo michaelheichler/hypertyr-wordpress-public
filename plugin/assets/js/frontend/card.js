@@ -341,16 +341,13 @@ const originFacts = ( items, config, { declarations, paid } ) => {
 	} );
 };
 
-const drawer = ( key, title, metaText, children, defaultOpen = false ) => {
+const drawer = ( key, title, metaText, children ) => {
 	const content = children.filter( Boolean );
 	if ( ! content.length ) {
 		return null;
 	}
 	const details = element( 'details', 'hypertyr-drawer' );
 	details.dataset.drawer = key;
-	if ( defaultOpen ) {
-		details.open = true;
-	}
 	const summary = element( 'summary', 'hypertyr-drawer__summary' );
 	summary.append( element( 'span', '', title ) );
 	const meta = element( 'span', 'hypertyr-drawer__meta' );
@@ -380,8 +377,7 @@ const analysisDrawer = ( data, config ) => {
 		'analysis',
 		config.strings?.analysis_drawer ?? 'Analysis & file journey',
 		meta,
-		[ guidance, journey, passport ],
-		false
+		[ guidance, journey, passport ]
 	);
 };
 
@@ -422,19 +418,11 @@ const detailsDrawer = ( data, config ) => {
 		factCount > 0 && config.strings?.facts_count
 			? config.strings.facts_count.replace( '%d', String( factCount ) )
 			: '';
-	const sourceState = items.source_provenance?.state ?? items.c2pa;
-	const hasC2paLead =
-		sourceState === 'present' ||
-		sourceState === 'invalid' ||
-		sourceState === 'untrusted';
-	const hasIssuedCredentials =
-		credentials.declarations.size > 0 || credentials.paid.size > 0;
 	return drawer(
 		'details',
 		config.strings?.details_drawer ?? 'Certificate & provenance details',
 		meta,
-		[ checks, origin, technical, mobileQr ],
-		! data.checked || hasC2paLead || hasIssuedCredentials
+		[ checks, origin, technical, mobileQr ]
 	);
 };
 
@@ -472,19 +460,37 @@ const download = ( text, href, name ) => {
 	return anchor;
 };
 
+const missingBigReason = ( data, strings ) => {
+	if ( data.download_restricted ) {
+		return strings.download_restricted;
+	}
+	if (
+		data.protection === 'credited' &&
+		! data.credit?.company &&
+		! data.downloads?.small
+	) {
+		return strings.credit_required;
+	}
+	return strings.big_unavailable;
+};
+
 const actions = ( data, config ) => {
 	const { strings } = config;
 	const items = data.items ?? {};
 	const { big, small } = data.downloads ?? {};
 	const names = data.download_names ?? {};
 	const list = element( 'div', 'hypertyr-pop__actions' );
-	if ( ! big && ! data.withdrawn && data.protection === 'blocked' ) {
-		list.append( blocked( strings.blocked ) );
-	}
 	if ( big ) {
 		list.append( download( strings.download_big, big, names.big ) );
+	} else if ( ! data.withdrawn && data.protection === 'blocked' ) {
+		list.append( blocked( strings.blocked ) );
+	} else if ( ! data.withdrawn ) {
+		const reason = missingBigReason( data, strings );
+		if ( reason ) {
+			list.append( element( 'p', 'hypertyr-pop__unavailable', reason ) );
+		}
 	}
-	if ( big && small ) {
+	if ( small && ! data.withdrawn && data.protection !== 'blocked' ) {
 		list.append( download( strings.download_small, small, names.small ) );
 	}
 	if ( items.certificate ) {
@@ -536,7 +542,7 @@ const toneOf = ( data ) => {
 	if ( data.checked && data.items?.result ) {
 		return normalizeTier( data.items.result );
 	}
-	return data.checked ? KIND_TONE[ data.kind ] ?? 'label' : 'label';
+	return data.checked ? ( KIND_TONE[ data.kind ] ?? 'label' ) : 'label';
 };
 
 // Because a checked Partly synthetic pill reads AI EDIT in Label words and its Result in Result words (owner ruling 2026-12-18).
@@ -546,7 +552,9 @@ const pillWords = ( data, config, verdict ) => {
 			config.titles?.leaning_synthetic ??
 			config.checked?.[ data.kind ] ??
 			config.results?.leaning_synthetic?.toUpperCase();
-		return namesResult( data ) ? result : config.titles?.ai_edit ?? result;
+		return namesResult( data )
+			? result
+			: ( config.titles?.ai_edit ?? result );
 	}
 	if ( ! namesResult( data ) ) {
 		return config.titles[ VERIFIED_PILL_KIND[ verdict ] ?? data.kind ];
@@ -578,7 +586,7 @@ const withdrawal = ( { at }, { strings, locale } ) =>
 			? strings.withdrawn_on.replace(
 					'%s',
 					platformDate( at, locale, UTC )
-			  )
+				)
 			: strings.withdrawn
 	);
 

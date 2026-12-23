@@ -11,12 +11,13 @@ import {
 import HypertyrLogo from './HypertyrLogo';
 import PanelBody from './PanelBody';
 import PanelNotices from './PanelNotices';
+import { waitingForCheck } from '../lib/checkQueue';
 
 const POLL_MS = 4000;
 const MAX_DECLARATION_POLLS = 30;
 
 const isRunning = ( data ) =>
-	[ 'queued', 'processing' ].includes( data?.test?.status ) ||
+	waitingForCheck( data?.test ) ||
 	data?.label?.watermark === 'pending' ||
 	!! data?.queued_label_job;
 

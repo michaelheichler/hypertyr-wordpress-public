@@ -46,7 +46,8 @@ final class ProtectionClient {
 			)
 		);
 		if ( is_wp_error( $response ) ) {
-			throw new ApiError( esc_html( ApiError::UNREACHABLE ) );
+			$failure = ApiError::from_transport( $response );
+			throw $failure;
 		}
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 403 === $status || 401 === $status ) {

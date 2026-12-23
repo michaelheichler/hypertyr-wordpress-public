@@ -44,4 +44,4 @@ export const stepOf = ( uploads, session ) =>
 		( upload ) => inFlight( upload ) || notYetRead( upload, session )
 	)
 		? STEP.upload
-		: session?.step ?? STEP.select;
+		: ( session?.step ?? STEP.select );

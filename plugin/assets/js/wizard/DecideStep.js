@@ -279,9 +279,11 @@ export default function DecideStep( {
 			<StepHeading ref={ headingRef }>
 				{ __( 'Choose Labels', 'hypertyr' ) }
 			</StepHeading>
-			<p className="hypertyr-wizard__lede">
-				{ ledeText( open.length, checking.length + automatic.length ) }
-			</p>
+			{ ( open.length > 0 || ! checking.length ) && (
+				<p className="hypertyr-wizard__lede">
+					{ ledeText( open.length, automatic.length ) }
+				</p>
+			) }
 			<ShortfallLine counts={ counts } checks={ checks } />
 			<ChecksLeftLine plan={ plan } />
 			{ open.length > 1 && (

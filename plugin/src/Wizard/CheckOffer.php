@@ -8,7 +8,10 @@ use Hypertyr\Api\ApiError;
 use Hypertyr\Connection\Account;
 use Hypertyr\Connection\Connection;
 use Hypertyr\Connection\Quota;
+use Hypertyr\Check\Certificates;
 use Hypertyr\Check\CheckService;
+use Hypertyr\Jobs\Jobs;
+use Hypertyr\Label\AttachmentWrite;
 
 // Because the client only greys out cards, the server decides who spends Quota.
 final class CheckOffer {
@@ -24,19 +27,19 @@ final class CheckOffer {
 	/**
 	 * @return array{offered: bool, reason: ?string, service: string, remaining: int|float|null, preset: bool}
 	 */
-	public function view( ?WizardSession $session ): array {
+	public function view( ?WizardSession $session, bool $preview = false ): array {
 		$refusal = $this->refusal();
 		return array(
 			'offered'   => null === $refusal,
 			'reason'    => $refusal,
 			'service'   => Connection::service(),
-			'remaining' => null === $refusal ? $this->left( $session ) : 0,
-			'preset'    => null === $refusal && $this->account->can( 'auto_test' ) && $this->auto_test_setting,
+			'remaining' => null === $refusal ? $this->left( $session, ! $preview ) : 0,
+			'preset'    => null === $refusal && ( $preview || ( $this->account->can( 'auto_test' ) && $this->auto_test_setting ) ),
 		);
 	}
 
-	public function left( ?WizardSession $session ): int|float|null {
-		$remaining = $this->remaining();
+	public function left( ?WizardSession $session, bool $refresh = true ): int|float|null {
+		$remaining = $refresh ? $this->remaining() : $this->account->quota->remaining();
 		if ( null === $remaining ) {
 			return null;
 		}
@@ -63,7 +66,7 @@ final class CheckOffer {
 	}
 
 	// Because a client may ask for more Checks than the Quota left covers.
-	public function request( int $attachment_id, int|float|null $left ): int|float|null {
+	public function request( int $attachment_id, int|float|null $left, ?bool $publish = null ): int|float|null {
 		if ( WizardChecks::is_requested( $attachment_id ) ) {
 			return $left;
 		}
@@ -81,9 +84,19 @@ final class CheckOffer {
 			);
 			return $left;
 		}
-		WizardImage::keep_open( $attachment_id, null );
-		WizardChecks::queue( $attachment_id );
-		return null === $left ? null : $left - 1;
+		$queued = AttachmentWrite::locked(
+			$attachment_id,
+			static function () use ( $attachment_id, $publish ): bool {
+				if ( ! WizardChecks::can_queue( $attachment_id ) || Jobs::test_pending( $attachment_id ) ) {
+					return false;
+				}
+				Certificates::remember_choice( $attachment_id, $publish ?? Certificates::for_new_check( $attachment_id ) );
+				WizardImage::keep_open( $attachment_id, null );
+				WizardChecks::queue( $attachment_id );
+				return true;
+			}
+		);
+		return $queued && null !== $left ? $left - 1 : $left;
 	}
 
 	private function refusal(): ?string {

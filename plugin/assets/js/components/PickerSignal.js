@@ -35,11 +35,11 @@ const hintText = ( hint ) =>
 			? __(
 					'This image was likely edited with <name />, so HUMAN CREATED is the suggested Label.',
 					'hypertyr'
-			  )
+				)
 			: __(
 					'Camera <name /> captured this image, so HUMAN CREATED is the suggested Label.',
 					'hypertyr'
-			  ),
+				),
 		{ name: <strong>{ hint.text }</strong> }
 	);
 

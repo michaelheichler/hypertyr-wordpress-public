@@ -20,6 +20,7 @@ use Hypertyr\Label\WithdrawnPills;
 use Hypertyr\Media\AttachmentState;
 use Hypertyr\Protect\MatchingRoutes;
 use Hypertyr\Check\CheckService;
+use Hypertyr\Wizard\WizardService;
 
 final class AttachmentController {
 
@@ -29,6 +30,7 @@ final class AttachmentController {
 		self::route( $base . '/refresh', 'POST', array( self::class, 'refresh' ) );
 		self::route( $base . '/label', 'POST', array( self::class, 'label' ) );
 		self::route( $base . '/label', 'DELETE', array( self::class, 'unlabel' ) );
+		self::route( $base . '/check-preview', 'GET', array( self::class, 'check_preview' ) );
 		self::route( $base . '/test', 'POST', array( self::class, 'test' ) );
 		self::route( $base . '/certificate', 'POST', array( self::class, 'certificate' ) );
 		self::route( $base . '/result-label', 'POST', array( self::class, 'result_label' ) );
@@ -151,11 +153,22 @@ final class AttachmentController {
 		);
 	}
 
+	public static function check_preview( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
+		$id = self::int_param( $request, 'id' );
+		return Errors::respond( static fn (): array => WizardService::for_current_user()->check_preview( $id ) );
+	}
+
 	public static function test( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
 		$id = self::int_param( $request, 'id' );
 		return Errors::respond(
-			static function () use ( $id ): array {
-				CheckService::create()->start( $id );
+			static function () use ( $id, $request ): array {
+				$publish = $request->get_param( 'publish_certificate' );
+				$publish = is_bool( $publish ) ? $publish : null;
+				if ( $request->has_param( 'check_id' ) ) {
+					CheckService::create()->start_for_hypertyr_label( $id, $publish, self::string_param( $request, 'check_id' ) );
+				} else {
+					CheckService::create()->start( $id, $publish );
+				}
 				return AttachmentState::editor_view( $id );
 			}
 		);
@@ -244,7 +257,7 @@ final class AttachmentController {
 
 	/** @return array<string, array<string, mixed>> */
 	private static function check_args( string $path, string $method ): array {
-		if ( 'POST' !== $method || ! preg_match( '#/(result-label|certificate|label|retry)$#', $path ) ) {
+		if ( 'POST' !== $method || ! preg_match( '#/(test|result-label|certificate|label|retry)$#', $path ) ) {
 			return array();
 		}
 		$required = str_ends_with( $path, '/result-label' ) || str_ends_with( $path, '/certificate' );
@@ -255,6 +268,9 @@ final class AttachmentController {
 				'minLength' => 1,
 			),
 		);
+		if ( str_ends_with( $path, '/test' ) ) {
+			$args['publish_certificate'] = array( 'type' => 'boolean' );
+		}
 		if ( str_ends_with( $path, '/retry' ) ) {
 			$args['restart_token'] = array(
 				'type'    => 'string',
@@ -291,7 +307,7 @@ final class AttachmentController {
 			$args += self::label_args( str_ends_with( $path, '/label' ) && ! str_ends_with( $path, '/result-label' ) );
 		}
 		$permission = match ( true ) {
-			str_ends_with( $path, '/test' ) => 'can_test',
+			str_ends_with( $path, '/test' ), str_ends_with( $path, '/check-preview' ) => 'can_test',
 			str_ends_with( $path, '/certificate' ), str_ends_with( $path, '/result-label' ) => 'can_apply_result',
 			default => 'can_edit',
 		};

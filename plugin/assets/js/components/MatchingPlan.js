@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { Button } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { formatIsoOrEpoch } from '../settings/connectionTriad';
 import { canAfford, reviewAgain, validPreview } from '../lib/matchingPreview';
 
@@ -53,7 +53,7 @@ export function useMatchingRequest() {
 						? __(
 								'Choose a smaller selection within the batch limit.',
 								'hypertyr'
-						  )
+							)
 						: reviewAgain()
 				);
 				return;
@@ -77,19 +77,25 @@ function QuotaSummary( { plan, priced, enough } ) {
 	return (
 		<>
 			<p>
-				{ __( 'Estimated quota cost', 'hypertyr' ) }
-				{ ': ' }
-				{ priced ? cost : __( 'Unavailable', 'hypertyr' ) }
+				{ sprintf(
+					/* translators: Keep %s because it shows the estimated cost or the unavailable message. */
+					__( 'Estimated quota cost: %s', 'hypertyr' ),
+					priced ? cost : __( 'Unavailable', 'hypertyr' )
+				) }
 				<br />
-				{ __( 'Remaining quota', 'hypertyr' ) }
-				{ ': ' }
-				{ remaining ?? __( 'Unavailable', 'hypertyr' ) }
+				{ sprintf(
+					/* translators: Keep %s because it shows the remaining quota or the unavailable message. */
+					__( 'Remaining quota: %s', 'hypertyr' ),
+					remaining ?? __( 'Unavailable', 'hypertyr' )
+				) }
 				{ reset && (
 					<>
 						<br />
-						{ __( 'Quota resets', 'hypertyr' ) }
-						{ ': ' }
-						{ reset }
+						{ sprintf(
+							/* translators: Keep %s because it shows the date when the quota resets. */
+							__( 'Quota resets: %s', 'hypertyr' ),
+							reset
+						) }
 					</>
 				) }
 			</p>

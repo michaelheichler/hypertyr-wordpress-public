@@ -44,9 +44,9 @@ Domain validation and notification settings use this connection. Disconnect to s
 
 WordPress automatically retrieves signed artwork from hypertyr for eligible sites and applies it only to certified images.
 
-Only an image with a valid certificate can carry a certification badge. New checks in the wizard start with publication selected. Clear the switch to keep the certificate private.
+Only an image with a valid certificate can carry a certification badge. In the Media Library, choose Run Check or Check again to review the selected image in the wizard. New checks start with Publish Certificate selected. Turn it off to keep the certificate private. Visitors still see the badge without a QR code or certificate link.
 
-The plugin verifies the signed package and stores the original artwork in a separate table in your WordPress database. Editors with access to an image can preview the badge on a reduced copy of the image.
+The plugin verifies the signed package and stores the original artwork in a separate table in your WordPress database. Editors who can edit an image see a small preview of its badge in the Media Library. The original badge stays in the database.
 
 = Optional download and training protection =
 
@@ -116,6 +116,19 @@ The repository `README.md` explains how to update translation catalogs and verif
 == Changelog ==
 
 = 1.0.1 =
+* Restored the small certification badge above the result in the Media Library.
+* Opened the wizard with the selected image for checks and rechecks. New checks offer certificate publication by default.
+* Restored badges for private certificates. Public certificate links stay visible with both detail sections closed. The popover explains when a full-size download is unavailable.
+
+Account connection
+
+* Kept a new connection when hypertyr is unreachable right after sign-in and confirmed the account later.
+* Kept the saved connection after a rejected site key or an unanswered request to disconnect.
+* Kept checks in the queue during interruptions and recovered results without a second charge.
+* Added a separate message for sites whose WordPress settings block connections to hypertyr.
+* Limited sign-in to beta and subscription accounts. Free labels and optional signing work without an account.
+Site updates
+
 * Raised the minimum WordPress version to 6.9 and updated Action Scheduler to 4.2.0.
 * Removed interaction analytics. Optional usage statistics and error reporting remain separate.
 * Moved certified artwork into the site database and restricted previews to editors of each image.

@@ -29,6 +29,27 @@ const OUTCOMES = {
 			'hypertyr'
 		),
 	],
+	blocked_request: [
+		'error',
+		__(
+			'WordPress blocks connections from this site to hypertyr. The HTTP settings in wp-config.php need to allow app.hypertyr.de.',
+			'hypertyr'
+		),
+	],
+	plan_required: [
+		'error',
+		__(
+			'This account has no subscription or beta access. Labels work without signing in.',
+			'hypertyr'
+		),
+	],
+	unconfirmed: [
+		'warning',
+		__(
+			'The plugin cannot reach hypertyr and retries on its own.',
+			'hypertyr'
+		),
+	],
 	unreachable: [
 		'error',
 		__(
@@ -54,7 +75,7 @@ export function OutcomeNotice() {
 					'The connection did not complete and has to start again.',
 					'hypertyr'
 				),
-		  ];
+			];
 	return (
 		<Notice
 			status={ status }
@@ -98,11 +119,11 @@ export function ExposedNotice( { health } ) {
 			? __(
 					'The web server serves the private folder with the originals. nginx needs this rule in the server block:',
 					'hypertyr'
-			  )
+				)
 			: __(
 					'The web server serves the private folder with the originals and ignores the protection file .htaccess in it. The hosting settings need to allow .htaccess files. Where the host delivers files through nginx, this rule belongs in the server block:',
 					'hypertyr'
-			  );
+				);
 	return (
 		<Notice
 			status="error"

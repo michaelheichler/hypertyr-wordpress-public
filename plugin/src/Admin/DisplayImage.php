@@ -7,15 +7,18 @@ namespace Hypertyr\Admin;
 use Hypertyr\Brand\DisplayArtwork;
 use Hypertyr\Brand\PaidArtwork;
 use Hypertyr\Check\Certificates;
-use Hypertyr\Check\CheckStatus;
-use Hypertyr\Media\DownloadRendition;
-use Hypertyr\Protect\PrivateCopies;
+use Hypertyr\Label\ImageIo;
+use Hypertyr\Label\LabelError;
 use Hypertyr\Label\Placement;
+use Hypertyr\Label\RasterArtwork;
 use Hypertyr\Media\AttachmentState;
+use Hypertyr\Support\PluginInfo;
 
 final class DisplayImage {
 
-	private const ACTION = 'hypertyr_display_image';
+	private const ACTION       = 'hypertyr_display_image';
+	public const CHIP_HEIGHT   = 24;
+	private const BADGE_HEIGHT = 2 * self::CHIP_HEIGHT;
 
 	public static function register(): void {
 		add_action( 'admin_post_' . self::ACTION, array( self::class, 'serve' ) );
@@ -27,7 +30,7 @@ final class DisplayImage {
 	}
 
 	/**
-	 * Give the URL of a reduced, rendered image preview.
+	 * Give the URL of the small certification badge for this attachment.
 	 * The nonce binds the attachment and the asset, so the URL opens no other artwork.
 	 */
 	public static function checked_url( int $attachment_id, string $id ): string {
@@ -64,15 +67,14 @@ final class DisplayImage {
 	 * The image must have a completed Check that still matches its file.
 	 */
 	public static function checked_asset( int $attachment_id ): ?string {
-		$test = AttachmentState::test( $attachment_id );
-		if ( ! AttachmentState::is_labellable( $attachment_id ) || CheckStatus::Complete !== CheckStatus::of( $test ) || ! empty( $test['stale'] ) ) {
-			return null;
-		}
-		if ( isset( $test['withdrawal'] ) || null === Certificates::active_id( $attachment_id ) || ! Certificates::label_matches( $attachment_id ) ) {
+		if ( ! AttachmentState::is_labellable( $attachment_id ) ) {
 			return null;
 		}
 		$placement = self::list_placement( $attachment_id );
-		return null !== $placement && $placement->is_checked() ? 'labels/svg/' . $placement->artwork_slug( get_locale() ) . '.svg' : null;
+		if ( null === $placement || null === Certificates::badge_tier( $attachment_id, $placement ) ) {
+			return null;
+		}
+		return 'labels/svg/' . $placement->artwork_slug( get_locale() ) . '.svg';
 	}
 
 	public static function serve(): void {
@@ -88,16 +90,17 @@ final class DisplayImage {
 			status_header( 404 );
 			exit;
 		}
-		self::send_headers( $attachment_id > 0 ? DisplayArtwork::SAMPLE : $id, strlen( $bytes ) );
+		$type = $attachment_id > 0 ? 'image/png' : ( DisplayArtwork::SAMPLE === $id ? 'image/jpeg' : 'image/svg+xml' );
+		self::send_headers( $type, strlen( $bytes ) );
 		echo $bytes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Because HTML escaping corrupts the verified image bytes.
 		exit;
 	}
 
-	private static function send_headers( string $id, int $length ): void {
+	private static function send_headers( string $type, int $length ): void {
 		nocache_headers();
 		header( 'X-Content-Type-Options: nosniff' );
 		header( "Content-Security-Policy: default-src 'none'; sandbox" );
-		header( 'Content-Type: ' . ( DisplayArtwork::SAMPLE === $id ? 'image/jpeg' : 'image/svg+xml' ) );
+		header( 'Content-Type: ' . $type );
 		header( 'Content-Length: ' . $length );
 	}
 
@@ -105,58 +108,63 @@ final class DisplayImage {
 		if ( ! current_user_can( 'edit_post', $attachment_id ) || self::checked_asset( $attachment_id ) !== $id ) {
 			return null;
 		}
-		$path = self::preview_path( $attachment_id );
-		if ( null === $path ) {
+		$source = self::badge_source( $id );
+		if ( null === $source ) {
 			return null;
 		}
-		$editor = wp_get_image_editor( $path );
-		if ( is_wp_error( $editor ) ) {
+		// Re-encode just the small badge. The verified original stays on the server.
+		if ( ! function_exists( 'imagecreatefrompng' ) ) {
+			try {
+				$badge = new \Imagick();
+				if ( ImageIo::is_png_blob( $source ) ) {
+					$badge->readImageBlob( $source );
+				} else {
+					$badge->readImage( $source );
+				}
+				if ( ! $badge->thumbnailImage( 0, self::BADGE_HEIGHT ) || self::BADGE_HEIGHT !== $badge->getImageHeight() || ! $badge->stripImage() ) {
+					return null;
+				}
+				$png = $badge->getImageBlob();
+				return ImageIo::is_png_blob( $png ) ? $png : null;
+			} catch ( \ImagickException ) {
+				return null;
+			}
+		}
+		$badge = ImageIo::read_png( $source );
+		if ( false === $badge ) {
 			return null;
 		}
-		$size = $editor->get_size();
-		if ( ! is_array( $size ) || empty( $size['width'] ) || empty( $size['height'] ) ) {
+		$width = max( 1, (int) round( imagesx( $badge ) * self::BADGE_HEIGHT / imagesy( $badge ) ) );
+		$small = imagecreatetruecolor( $width, self::BADGE_HEIGHT );
+		if ( false === $small ) {
 			return null;
 		}
-		if ( ( $size['width'] > 320 || $size['height'] > 240 ) && is_wp_error( $editor->resize( 320, 240 ) ) ) {
-			return null;
-		}
-		// Encode only the flattened rendition, never an asset from the signed package.
+		imagealphablending( $small, false );
+		imagesavealpha( $small, true );
+		imagecopyresampled( $small, $badge, 0, 0, 0, 0, $width, self::BADGE_HEIGHT, imagesx( $badge ), imagesy( $badge ) );
 		ob_start();
 		try {
-			$sent = $editor->stream( 'image/jpeg' );
-			$jpeg = ob_get_contents();
+			$png = imagepng( $small ) ? ob_get_contents() : false;
 		} finally {
 			ob_end_clean();
 		}
-		return ! is_wp_error( $sent ) && is_string( $jpeg ) && str_starts_with( $jpeg, "\xff\xd8\xff" ) ? $jpeg : null;
+		return is_string( $png ) && ImageIo::is_png_blob( $png ) ? $png : null;
 	}
 
-	public static function preview_path( int $attachment_id ): ?string {
-		if ( ! current_user_can( 'edit_post', $attachment_id ) ) {
+	public static function can_preview( int $attachment_id, string $id ): bool {
+		return current_user_can( 'edit_post', $attachment_id ) && null !== self::badge_source( $id );
+	}
+
+	private static function badge_source( string $id ): ?string {
+		if ( ! function_exists( 'imagecreatefrompng' ) && ! ImageIo::imagick_available() ) {
 			return null;
 		}
-		$paths = DownloadRendition::paths( $attachment_id );
-		foreach ( array(
-			DownloadRendition::SMALL => 'small',
-			DownloadRendition::FILE  => 'big',
-		) as $key => $size ) {
-			$path = $paths[ $key ] ?? null;
-			if ( null === $path || is_link( $path ) || ! is_file( $path ) || ! is_readable( $path ) ) {
-				continue;
-			}
-			if ( PrivateCopies::private_name( basename( $path ) ) ) {
-				if ( PrivateCopies::eligible( $attachment_id, $path, $size ) ) {
-					return $path;
-				}
-				continue;
-			}
-			$file = get_attached_file( $attachment_id, true );
-			if ( is_string( $file ) && str_starts_with( $path, dirname( $file ) . '/' . pathinfo( $file, PATHINFO_FILENAME ) . '-hypertyr-' . $size . '-' )
-				&& 1 === preg_match( '/-[a-f0-9-]{36}\.(?:jpe?g|png|webp)\z/i', $path ) ) {
-				return $path;
-			}
+		try {
+			$artwork = new RasterArtwork( dirname( PluginInfo::file() ) . '/assets/labels/raster', new ImageIo() );
+			return $artwork->path( basename( $id, '.svg' ), self::BADGE_HEIGHT );
+		} catch ( LabelError ) {
+			return null;
 		}
-		return null;
 	}
 
 	private static function nonce_action( int $attachment_id, string $id ): string {

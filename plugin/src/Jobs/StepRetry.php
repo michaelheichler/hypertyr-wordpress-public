@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Hypertyr\Jobs;
 
 use Hypertyr\Brand\TrustProfile;
+use Hypertyr\Check\Certificates;
 use Hypertyr\Check\CheckIdentity;
 use Hypertyr\Check\CheckService;
 use Hypertyr\Check\CheckStatus;
@@ -94,12 +95,18 @@ final class StepRetry {
 			'watermark'      => self::enqueue( Jobs::RETRY_WATERMARK, $id, array( $id ) ),
 			'withdrawn_pill' => Jobs::withdrawal_pending( $id ) || self::enqueue( Jobs::WITHDRAWN_PILL, $id, Jobs::withdrawal_args( $id, $job['render'] ?? null ) ),
 			'certify'        => '' !== $check_id ? CheckService::create()->retry_certify( $id, $check_id ) : false,
-			'test'           => current_user_can( CheckService::capability() ) && CheckService::create()->start( $id ),
+			'test'           => current_user_can( CheckService::capability() ) && self::retry_test( $id, $job ),
 			'label'          => self::label( $id, $job ),
 			'remove'         => self::removal( $id, $job ),
 			'poll'           => self::poll( $id, $job ),
 			default          => false,
 		};
+	}
+
+	/** @param array<int|string, mixed> $job */
+	private static function retry_test( int $id, array $job ): bool {
+		$publish = $job['publish_certificate'] ?? Certificates::wants_publication( $id );
+		return (bool) CheckService::create()->start_for_hypertyr_label( $id, true === $publish );
 	}
 
 	/** @param array<int|string, mixed> $job */

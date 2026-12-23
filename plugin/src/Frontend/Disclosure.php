@@ -7,7 +7,6 @@ namespace Hypertyr\Frontend;
 use Hypertyr\Authorship\ProtectionMode;
 use Hypertyr\Brand\DisplayArtwork;
 use Hypertyr\Check\Certificates;
-use Hypertyr\Check\CheckVerdict;
 use Hypertyr\Check\ResultTier;
 use Hypertyr\Config\Config;
 use Hypertyr\Label\LabelState;
@@ -255,32 +254,17 @@ final class Disclosure {
 		if ( null === $tier ) {
 			return null;
 		}
-		if ( '' !== $verified_pill ) {
-			return self::verified_pill_tone( $tier, $verified_pill, $state );
-		}
-		return $tier->offers( $state->kind->value ) ? BadgeSvg::normalize_tone( $tier->value ) : null;
+		return BadgeSvg::normalize_tone( $tier->value );
 	}
 
 	private static function shown_tier( int $attachment_id, LabelState $state ): ?ResultTier {
-		$test = AttachmentState::test( $attachment_id );
-		$tier = AttachmentState::result_tier( $attachment_id );
-		if ( null === $tier || $tier->is_diffuse() || $tier->verdict() !== CheckVerdict::of( $test ) ) {
-			return null;
-		}
-		if ( isset( $test['withdrawal'] ) || ! empty( $test['owner_override'] ) || null === Certificates::active_id( $attachment_id ) ) {
-			return null;
-		}
 		$placement = Placement::from_array( array( 'kind' => $state->kind->value ) + $state->placement );
-		$slug      = $placement->artwork_slug( determine_locale() );
-		if ( ! $placement->is_checked() || null === DisplayArtwork::for_current_site()->bytes( "labels/svg/{$slug}.svg" ) ) {
+		$tier      = Certificates::badge_tier( $attachment_id, $placement );
+		if ( null === $tier ) {
 			return null;
 		}
-		return $tier;
-	}
-
-	private static function verified_pill_tone( ResultTier $tier, string $verified_pill, LabelState $state ): ?string {
-		$matches = $tier->offers( ResultTier::VERIFIED_PILL ) && $verified_pill === $tier->verdict()->value && $state->kind->fits( $tier->verdict() );
-		return $matches ? BadgeSvg::normalize_tone( $verified_pill ) : null;
+		$slug = $placement->artwork_slug( determine_locale() );
+		return null === DisplayArtwork::for_current_site()->bytes( "labels/svg/{$slug}.svg" ) ? null : $tier;
 	}
 
 	private static function describe( string $html, string $id ): string {
@@ -385,6 +369,9 @@ final class Disclosure {
 			'certificate'            => __( 'View Certificate', 'hypertyr' ),
 			'download_big'           => __( 'Big', 'hypertyr' ),
 			'download_small'         => __( 'Small', 'hypertyr' ),
+			'big_unavailable'        => __( 'This image has no full-size download copy.', 'hypertyr' ),
+			'credit_required'        => __( 'The required image credit is missing.', 'hypertyr' ),
+			'download_restricted'    => __( 'Access to the full-size download is restricted.', 'hypertyr' ),
 			'blocked'                => __( 'The site offers no download of this image.', 'hypertyr' ),
 			'close'                  => __( 'Close', 'hypertyr' ),
 			'dialog'                 => __( 'Image provenance', 'hypertyr' ),

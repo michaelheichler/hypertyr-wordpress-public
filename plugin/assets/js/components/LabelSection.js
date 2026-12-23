@@ -28,7 +28,7 @@ const RIGHTS = [ 'copyright', 'ai_training_optout' ];
 
 const shownName = ( view ) =>
 	[ 'owner', 'image' ].includes( view?.authorship?.source )
-		? view.authorship.creator ?? ''
+		? ( view.authorship.creator ?? '' )
 		: '';
 
 const creatorNote = ( data ) => {
@@ -48,11 +48,11 @@ const creatorNote = ( data ) => {
 			? __(
 					'“Credited” requires the <link>Content Creator name</link>.',
 					'hypertyr'
-			  )
+				)
 			: __(
 					'“Credited” requires the <link>company name</link>.',
 					'hypertyr'
-			  ),
+				),
 		{ link: <SettingsLink /> }
 	);
 };
@@ -77,7 +77,7 @@ const unsignedConflict = ( applied, signal ) =>
 const savedState = ( data ) => {
 	const applied = data.label;
 	return {
-		kind: isChecked( applied ) ? null : applied?.kind ?? '',
+		kind: isChecked( applied ) ? null : ( applied?.kind ?? '' ),
 		size: applied?.placement?.size,
 		creator: shownName( data ),
 		copyright: !! data.authorship?.rights?.copyright,
@@ -88,7 +88,7 @@ const savedState = ( data ) => {
 const startingKind = ( data ) =>
 	isChecked( data.label )
 		? ''
-		: data.label?.kind ?? data.attempt?.kind ?? data.suggested ?? '';
+		: ( data.label?.kind ?? data.attempt?.kind ?? data.suggested ?? '' );
 
 // Because only the fields the panel shows can differ from the saved state.
 const changedFields = ( data, draft, saved ) => {
@@ -148,7 +148,7 @@ const panelChanges = ( data, { draft, touched, changed }, keep ) => {
 		return changes;
 	}
 	changes.check_id =
-		'chosenIn' in touched ? touched.chosenIn : data.check_id ?? null;
+		'chosenIn' in touched ? touched.chosenIn : ( data.check_id ?? null );
 	if ( OFFICIAL === draft.kind ) {
 		delete changes.kind;
 		changes.restore = true;

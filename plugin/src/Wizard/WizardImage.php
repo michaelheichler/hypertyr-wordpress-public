@@ -13,7 +13,7 @@ use Hypertyr\Label\Placement;
 use Hypertyr\Media\AttachmentState;
 use Hypertyr\Check\Certificates;
 use Hypertyr\Check\ResultTier;
-use Hypertyr\Check\CheckService;
+use Hypertyr\Check\CheckSubmission;
 use Hypertyr\Check\CheckStatus;
 use Hypertyr\Check\CheckVerdict;
 
@@ -40,7 +40,7 @@ final class WizardImage {
 		$outcome    = $labelable ? $record['outcome'] : self::UNSUPPORTED;
 		$provenance = AttachmentState::provenance( $attachment_id );
 		$attempt    = AttachmentState::attempt( $attachment_id );
-		$test       = CheckService::give_up_if_overdue( $attachment_id );
+		$test       = AttachmentState::test( $attachment_id );
 		$thumb      = wp_get_attachment_image_src( $attachment_id, 'medium', true );
 		$check      = WizardChecks::state( $attachment_id );
 		$choices    = self::choices( $outcome, $check, $test );
@@ -64,8 +64,7 @@ final class WizardImage {
 			'verified_pill'       => AttachmentState::label_state( $attachment_id )?->placement['verified_pill'] ?? null,
 			'detect'              => ! empty( AttachmentState::label_state( $attachment_id )?->placement['detect'] ),
 			'wording'             => Placement::wording_of( AttachmentState::label_state( $attachment_id )->placement ?? array() ),
-			'publish_certificate' => ( empty( $test ) && ! metadata_exists( 'post', $attachment_id, Certificates::PUBLICATION_META ) )
-				|| Certificates::wants_publication( $attachment_id ),
+			'publish_certificate' => Certificates::for_new_check( $attachment_id ),
 			'test'                => is_string( $test['status'] ?? null ) ? $test['status'] : null,
 			'check_id'            => $test['id'] ?? null,
 			'check'               => $check,
@@ -153,9 +152,8 @@ final class WizardImage {
 		return self::is_open( $attachment_id ) && WizardChecks::RUNNING === WizardChecks::state( $attachment_id );
 	}
 
-	// Because a poll that stops on a hard error leaves the Check pending for good.
 	private static function is_checking( int $attachment_id ): bool {
-		return true === CheckStatus::of( CheckService::give_up_if_overdue( $attachment_id ) )?->is_pending();
+		return true === CheckStatus::of( CheckSubmission::for_display( $attachment_id ) )?->is_pending();
 	}
 
 	public static function is_open( int $attachment_id ): bool {
@@ -230,7 +228,7 @@ final class WizardImage {
 				'error'   => $error,
 			);
 		}
-		$test = CheckService::give_up_if_overdue( $attachment_id );
+		$test = AttachmentState::test( $attachment_id );
 		if ( null === $outcome && self::has_owner_override( $test ) ) {
 			$outcome = match ( AttachmentState::label_state( $attachment_id ) ) {
 				null    => self::UNLABELLED,

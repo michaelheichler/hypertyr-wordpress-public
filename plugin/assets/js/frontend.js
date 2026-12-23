@@ -15,7 +15,7 @@ const notifyProtected = ( settings ) => {
 	const text =
 		settings.protection === 'blocked'
 			? settings.strings?.blocked_toast ||
-			  settings.strings?.protected_toast
+				settings.strings?.protected_toast
 			: settings.strings?.protected_toast;
 	if ( ! text ) {
 		return;

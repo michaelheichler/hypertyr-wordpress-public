@@ -120,11 +120,11 @@ function RemoveLabelsRow( {
 									'hypertyr'
 								),
 								count.toLocaleString()
-						  )
+							)
 						: __(
 								'No labelled images are currently on this site.',
 								'hypertyr'
-						  ) }
+							) }
 				</p>
 			</div>
 			<div className="hypertyr-remove-card__action">

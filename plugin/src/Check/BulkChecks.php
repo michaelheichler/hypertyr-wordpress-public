@@ -24,9 +24,12 @@ final class BulkChecks {
 	 * @param array<int|string, int|string> $attachment_ids
 	 * @return array{queued: int, skipped: int}
 	 */
-	public function queue( array $attachment_ids ): array {
+	public function queue( array $attachment_ids, bool $publish = true ): array {
 		$testable = array();
 		foreach ( array_map( 'intval', $attachment_ids ) as $attachment_id ) {
+			if ( CheckSubmission::is_waiting( $attachment_id ) || CheckStatus::of( AttachmentState::test( $attachment_id ) )?->is_pending() ) {
+				continue;
+			}
 			$kind = $this->label_kind( $attachment_id );
 			if ( null === $kind ) {
 				continue;
@@ -37,18 +40,18 @@ final class BulkChecks {
 			$testable[] = $attachment_id;
 		}
 		return array(
-			'queued'  => Jobs::queue_tests( $testable ),
+			'queued'  => Jobs::queue_tests( $testable, $publish ),
 			'skipped' => count( $attachment_ids ) - count( $testable ),
 		);
 	}
 
-	public function run( int $attachment_id ): void {
+	public function run( int $attachment_id, ?bool $publish = null ): void {
 		$kind = $this->label_kind( $attachment_id );
 		if ( null === $kind ) {
 			return;
 		}
 		$this->labels->apply_if_needed( $attachment_id, $kind );
-		$this->tests->start( $attachment_id );
+		$this->tests->start( $attachment_id, $publish );
 	}
 
 	private function label_kind( int $attachment_id ): ?LabelKind {

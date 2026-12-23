@@ -1,12 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 import { useEffect, useRef } from '@wordpress/element';
-import { Button, Notice, Spinner } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
-import HypertyrLogo from '../components/HypertyrLogo';
+import { Spinner } from '@wordpress/components';
 import DecideStep from './DecideStep';
 import DoneStep from './DoneStep';
 import SelectStep from './SelectStep';
-import Stepper from './Stepper';
+import WizardFrame from './WizardFrame';
 import UploadStep from './UploadStep';
 import FailedUploads from './FailedUploads';
 import { STEP } from './step';
@@ -76,52 +74,24 @@ export default function UploadWizard( { host } ) {
 	const { read, step, failure } = wizard;
 	const heading = useStepFocus( step, !! read );
 	return (
-		<section
-			className="hypertyr-wizard"
-			data-step={ step }
-			aria-label={ __( 'hypertyr Upload Wizard', 'hypertyr' ) }
+		<WizardFrame
+			step={ step }
+			skipped={ read?.session ? skippedSteps( step, read.session ) : [] }
+			onClose={ host?.onClose }
+			failure={ failure }
 		>
-			<header className="hypertyr-wizard__band">
-				<HypertyrLogo className="hypertyr-wizard__logo" />
-				<span className="hypertyr-wizard__product">
-					{ __( 'Upload Wizard', 'hypertyr' ) }
-				</span>
-				{ host?.onClose && (
-					<Button
-						className="hypertyr-wizard__close"
-						variant="tertiary"
-						onClick={ host.onClose }
-						__next40pxDefaultSize
-					>
-						{ __( 'Close', 'hypertyr' ) }
-					</Button>
-				) }
-			</header>
-			<Stepper
-				current={ step }
-				skipped={
-					read?.session ? skippedSteps( step, read.session ) : []
-				}
-			/>
-			{ failure && (
-				<Notice status="error" isDismissible={ false }>
-					{ failure }
-				</Notice>
+			{ read || failure ? (
+				<Body
+					wizard={ wizard }
+					heading={ heading }
+					exit={ host?.exit }
+				/>
+			) : (
+				<Spinner />
 			) }
-			<div className="hypertyr-wizard__stage">
-				{ read || failure ? (
-					<Body
-						wizard={ wizard }
-						heading={ heading }
-						exit={ host?.exit }
-					/>
-				) : (
-					<Spinner />
-				) }
-				{ step !== STEP.upload && (
-					<FailedUploads uploads={ wizard.uploads } />
-				) }
-			</div>
-		</section>
+			{ step !== STEP.upload && (
+				<FailedUploads uploads={ wizard.uploads } />
+			) }
+		</WizardFrame>
 	);
 }

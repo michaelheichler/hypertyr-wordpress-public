@@ -3,6 +3,7 @@ import { Button, Spinner } from '@wordpress/components';
 import Switch from '../settings/Switch';
 import { __ } from '@wordpress/i18n';
 import CheckSteps from '../components/CheckSteps';
+import { queueMessage } from '../lib/checkQueue';
 import DuplicateNotice from '../components/DuplicateNotice';
 import LabelPicker, { mislabelReasons } from '../components/LabelPicker';
 import CheckResult from './CheckResult';
@@ -22,7 +23,7 @@ export const siteRights = () => ( {
 
 export const shownCreator = ( image ) =>
 	[ 'owner', 'image' ].includes( image.authorship?.source )
-		? image.authorship.creator ?? ''
+		? ( image.authorship.creator ?? '' )
 		: '';
 
 function ManualImageFields( {
@@ -75,7 +76,12 @@ function ManualImageFields( {
 	);
 }
 
-function PublishCertificateField( { imageId, publish, onPublish, busy } ) {
+export function PublishCertificateField( {
+	imageId,
+	publish,
+	onPublish,
+	busy,
+} ) {
 	return (
 		<div className="hypertyr-wizard-image__publication">
 			<Switch
@@ -121,6 +127,22 @@ function ImageCardStatus( { image, automatic, busy, saving, onRetry } ) {
 	);
 }
 
+export function DecisionImage( { image, titleId, children } ) {
+	return (
+		<li className="hypertyr-wizard-image">
+			<span className="hypertyr-wizard-image__thumb">
+				{ image.thumb && <img src={ image.thumb } alt="" /> }
+			</span>
+			<div className="hypertyr-wizard-image__body">
+				<h3 id={ titleId } className="hypertyr-wizard-image__title">
+					{ image.title }
+				</h3>
+				{ children }
+			</div>
+		</li>
+	);
+}
+
 export function ImageCard( {
 	image,
 	kind,
@@ -139,57 +161,49 @@ export function ImageCard( {
 } ) {
 	const titleId = `hypertyr-wizard-image-${ image.id }`;
 	return (
-		<li className="hypertyr-wizard-image">
-			<span className="hypertyr-wizard-image__thumb">
-				{ image.thumb && <img src={ image.thumb } alt="" /> }
-			</span>
-			<div className="hypertyr-wizard-image__body">
-				<h3 id={ titleId } className="hypertyr-wizard-image__title">
-					{ image.title }
-				</h3>
-				{ ! automatic && ! image.result && ! image.error && (
-					<DuplicateNotice
-						id={ image.id }
-						data={ {
-							supported: true,
-							label: image.label,
-							test: null,
-							attempt: image.attempt,
-						} }
-					/>
-				) }
-				<CheckResult image={ image } />
-				{ ! automatic && (
-					<ManualImageFields
-						image={ image }
-						titleId={ titleId }
-						kind={ kind }
-						check={ check }
-						busy={ busy }
-						onPick={ onPick }
-						creator={ creator }
-						onCreator={ onCreator }
-						rights={ rights }
-						onRights={ onRights }
-					/>
-				) }
-				{ kind === CHECK && (
-					<PublishCertificateField
-						imageId={ image.id }
-						publish={ publish }
-						onPublish={ onPublish }
-						busy={ busy }
-					/>
-				) }
-				<ImageCardStatus
-					image={ image }
-					automatic={ automatic }
-					busy={ busy }
-					saving={ saving }
-					onRetry={ onRetry }
+		<DecisionImage image={ image } titleId={ titleId }>
+			{ ! automatic && ! image.result && ! image.error && (
+				<DuplicateNotice
+					id={ image.id }
+					data={ {
+						supported: true,
+						label: image.label,
+						test: null,
+						attempt: image.attempt,
+					} }
 				/>
-			</div>
-		</li>
+			) }
+			<CheckResult image={ image } />
+			{ ! automatic && (
+				<ManualImageFields
+					image={ image }
+					titleId={ titleId }
+					kind={ kind }
+					check={ check }
+					busy={ busy }
+					onPick={ onPick }
+					creator={ creator }
+					onCreator={ onCreator }
+					rights={ rights }
+					onRights={ onRights }
+				/>
+			) }
+			{ kind === CHECK && (
+				<PublishCertificateField
+					imageId={ image.id }
+					publish={ publish }
+					onPublish={ onPublish }
+					busy={ busy }
+				/>
+			) }
+			<ImageCardStatus
+				image={ image }
+				automatic={ automatic }
+				busy={ busy }
+				saving={ saving }
+				onRetry={ onRetry }
+			/>
+		</DecisionImage>
 	);
 }
 
@@ -203,8 +217,10 @@ export function CheckingCard( { image } ) {
 				<h3 className="hypertyr-wizard-image__title">
 					{ image.title }
 				</h3>
-				<p className="hypertyr-wizard-image__state">
-					{ __( 'Check running', 'hypertyr' ) }
+				<p className="hypertyr-wizard-image__state" role="status">
+					{ ! image.test || image.test === 'queued'
+						? queueMessage()
+						: __( 'Check running', 'hypertyr' ) }
 				</p>
 				<CheckSteps status={ image.test } />
 			</div>

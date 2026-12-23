@@ -4,6 +4,11 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import MatchingPlan, { useMatchingFocus } from '../components/MatchingPlan';
 import { reviewAgain } from '../lib/matchingPreview';
+import {
+	excludedImages,
+	excludedImageReason,
+	selectedImages,
+} from '../lib/matchingText';
 import useFingerprintBatch, {
 	DEFAULT_BATCH_LIMIT,
 	pickImages,
@@ -23,18 +28,15 @@ function Exclusions( { excluded = [] } ) {
 	}
 	return (
 		<details open>
-			<summary>
-				{ __( 'Excluded images', 'hypertyr' ) }
-				{ ': ' }
-				{ excluded.length }
-			</summary>
+			<summary>{ excludedImages( excluded.length ) }</summary>
 			<ul>
 				{ excluded.map( ( item ) => (
 					<li key={ item.attachment_id }>
-						#{ item.attachment_id }
-						{ ' · ' }
-						{ exclusionReasons[ item.reason ] ??
-							__( 'Unavailable', 'hypertyr' ) }
+						{ excludedImageReason(
+							item.attachment_id,
+							exclusionReasons[ item.reason ] ??
+								__( 'Unavailable', 'hypertyr' )
+						) }
 					</li>
 				) ) }
 			</ul>
@@ -47,22 +49,18 @@ function BatchSummary( { plan } ) {
 	return (
 		<>
 			<p>
-				{ __( 'Selected images', 'hypertyr' ) }
-				{ ': ' }
-				{ plan.selected_count }
+				{ selectedImages( plan.selected_count ) }
 				<br />
-				{ eligible.length ? (
-					<>
-						{ __( 'Eligible image IDs', 'hypertyr' ) }
-						{ ': ' }
-						{ eligible.join( ', ' ) }
-					</>
-				) : (
-					__(
-						'No eligible images. Choose other images from the Media Library.',
-						'hypertyr'
-					)
-				) }
+				{ eligible.length
+					? sprintf(
+							/* translators: Keep %s because a batch can contain several attachment numbers. */
+							__( 'Eligible image IDs: %s', 'hypertyr' ),
+							eligible.join( ', ' )
+						)
+					: __(
+							'No eligible images. Choose other images from the Media Library.',
+							'hypertyr'
+						) }
 			</p>
 			{ eligible.length > 0 && (
 				<p>
@@ -184,9 +182,11 @@ export default function FingerprintBatch( {
 			{ queued.map( ( ids, index ) => (
 				<div key={ index }>
 					<p role="status">
-						{ __( 'Queued image IDs', 'hypertyr' ) }
-						{ ': ' }
-						{ ids.join( ', ' ) }
+						{ sprintf(
+							/* translators: Keep %s because a batch can contain several attachment numbers. */
+							__( 'Queued image IDs: %s', 'hypertyr' ),
+							ids.join( ', ' )
+						) }
 					</p>
 					<Button
 						type="button"

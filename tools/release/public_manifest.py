@@ -45,6 +45,7 @@ FORBIDDEN_EXACT_PATHS = frozenset(
         "assets/labels/qr-cell.json",
         "composer.json",
         "composer.lock",
+        "eslint.config.cjs",
         "languages/js-map.json",
         "package-lock.json",
         "package.json",

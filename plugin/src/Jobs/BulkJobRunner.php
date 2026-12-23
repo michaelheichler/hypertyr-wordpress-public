@@ -7,6 +7,7 @@ namespace Hypertyr\Jobs;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Brand\TrustProfile;
 use Hypertyr\Check\BulkChecks;
+use Hypertyr\Check\CheckSubmission;
 use Hypertyr\ErrorReports\FailureWatch;
 use Hypertyr\Label\AttachmentWrite;
 use Hypertyr\Label\CopyChanged;
@@ -60,28 +61,33 @@ final class BulkJobRunner {
 		}
 	}
 
-	public static function test( int $id ): void {
+	public static function test( int $id, bool $publish ): void {
+		$step = array( 'test' => array( 'publish_certificate' => $publish ) );
 		try {
-			BulkChecks::create()->run( $id );
+			BulkChecks::create()->run( $id, $publish );
 			StepFailures::reset_retries( Jobs::TEST, $id );
 			StepFailures::clear( $id );
 		} catch ( LabelError | CopyChanged $error ) {
 			if ( ( $error instanceof CopyChanged || AttachmentWrite::BUSY === $error->reason ) && StepFailures::can_retry( Jobs::TEST, $id ) ) {
-				as_schedule_single_action( time() + 60, Jobs::TEST, array( $id ), Jobs::GROUP );
+				as_schedule_single_action( time() + 60, Jobs::TEST, array( $id, $publish ), Jobs::GROUP );
 				return;
 			}
 			FailureWatch::step_failed( $error );
-			StepFailures::record( $id, 'test', $error instanceof LabelError ? $error->getMessage() : __( 'The image changed before the Check could start.', 'hypertyr' ) );
+			StepFailures::record_job( $id, $step, $error instanceof LabelError ? $error->getMessage() : __( 'The image changed before the Check could start.', 'hypertyr' ) );
 		} catch ( ApiError $error ) {
+			// Because the receipt queued a retry, a second job could check twice.
+			if ( CheckSubmission::is_waiting( $id ) ) {
+				return;
+			}
 			if ( $error->is_transient() && StepFailures::can_retry( Jobs::TEST, $id ) ) {
 				$delay = ApiError::RATE_LIMITED === $error->detail ? max( 30, $error->retry_after ) : 60;
-				as_schedule_single_action( time() + $delay, Jobs::TEST, array( $id ), Jobs::GROUP );
+				as_schedule_single_action( time() + $delay, Jobs::TEST, array( $id, $publish ), Jobs::GROUP );
 				return;
 			}
 			if ( ApiError::QUOTA === $error->detail ) {
 				as_unschedule_all_actions( Jobs::TEST );
 			}
-			StepFailures::record( $id, 'test', $error->user_message() );
+			StepFailures::record_job( $id, $step, $error->user_message() );
 		}
 	}
 }

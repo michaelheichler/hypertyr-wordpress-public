@@ -121,14 +121,45 @@ final class Connection {
 
 	/** @param array<int, string>|null $granted_scopes */
 	public static function connect( SiteKey $key, ConnectionMethod $method, ?array $granted_scopes = null ): Account {
-		$account = Account::from_array( self::client( $key->value )->get_json( self::SITE_ROUTE ) );
+		try {
+			$account = Account::from_array( self::fetch_site( self::client( $key->value ) ) );
+		} catch ( ApiError $error ) {
+			// Because the exchange revoked the old key, only this one still works.
+			if ( ConnectionMethod::OAuth === $method && ! $error->is_auth_failure() && ApiError::PLAN_REQUIRED !== $error->detail ) {
+				self::store()->save_unconfirmed( $key, Account::local()->with_scopes( $granted_scopes ?? array() ), $method );
+			}
+			throw $error;
+		}
 		if ( array() === $account->scopes && null !== $granted_scopes ) {
 			$account = $account->with_scopes( $granted_scopes );
 		}
 		self::store()->save_key( $key, $account, $method );
+		self::announce( $account );
+		return $account;
+	}
+
+	private static function announce( Account $account ): void {
 		( new ArtworkSync() )->after_sign_in( $account );
 		EventQueue::record( 'connected' );
-		return $account;
+	}
+
+	public static function is_unconfirmed(): bool {
+		return self::is_usable() && ! empty( self::store()->read()['unconfirmed'] );
+	}
+
+	// Because a foreign page can answer with 200, only a site record counts.
+	/** @return array<string, mixed> */
+	private static function fetch_site( Client $client ): array {
+		try {
+			$site = $client->get_json( self::SITE_ROUTE );
+		} catch ( ApiError $error ) {
+			// Because this route needs no paid feature, the account itself has no plan.
+			throw ApiError::TIER === $error->detail ? new ApiError( esc_html( ApiError::PLAN_REQUIRED ), '', (int) $error->status ) : $error;
+		}
+		if ( ! is_string( $site['connected_site_id'] ?? null ) || '' === $site['connected_site_id'] ) {
+			throw new ApiError( esc_html( ApiError::SERVER ) );
+		}
+		return $site;
 	}
 
 	public static function refresh(): Account {
@@ -137,10 +168,14 @@ final class Connection {
 			throw new ApiError( esc_html( ApiError::NOT_CONNECTED ) );
 		}
 		try {
-			$raw     = self::client()->get_json( self::SITE_ROUTE );
+			$raw     = self::fetch_site( self::client() );
 			$account = Account::from_array( $raw );
 		} catch ( ApiError $error ) {
-			self::store()->write( self::after_failure( $data, $error ) );
+			if ( ApiError::PLAN_REQUIRED === $error->detail ) {
+				self::sign_out();
+			} else {
+				self::store()->write( self::after_failure( $data, $error ) );
+			}
 			throw $error;
 		}
 		$account = self::preserve_token_scopes( $account, $raw, $data );
@@ -166,21 +201,35 @@ final class Connection {
 		$data['checked_at']    = time();
 		$data['failing_since'] = 0;
 		$data['revoked']       = false;
+		$unconfirmed           = ! empty( $data['unconfirmed'] );
+		unset( $data['unconfirmed'] );
 		self::store()->write( $data );
-		( new ArtworkSync() )->after_refresh( $account );
+		if ( $unconfirmed ) {
+			self::announce( $account );
+		} else {
+			( new ArtworkSync() )->after_refresh( $account );
+		}
 		return $account;
 	}
 
 	public static function disconnect(): void {
+		$expired = ConnectionState::Expired === self::state();
+		try {
+			self::client( $expired ? self::store()->key() : null )->delete( self::SITE_ROUTE );
+		} catch ( ApiError $error ) {
+			// Because grace already ended, an administrator can always leave.
+			if ( ! $expired || ! $error->is_transient() ) {
+				self::rethrow_unless_gone( $error );
+			}
+		}
+		self::sign_out();
+	}
+
+	private static function sign_out(): void {
 		do_action( ArtworkSchedule::CANCEL );
 		EventQueue::record( 'disconnected' );
 		EventQueue::clear();
 		ErrorLog::clear();
-		try {
-			self::client()->delete( self::SITE_ROUTE );
-		} catch ( ApiError $error ) {
-			self::rethrow_unless_gone( $error );
-		}
 		self::store()->forget();
 	}
 
@@ -220,7 +269,7 @@ final class Connection {
 	}
 
 	private static function rethrow_unless_gone( ApiError $error ): void {
-		$already_gone = $error->is_auth_failure() || $error->is_transient() || ApiError::NOT_CONNECTED === $error->detail;
+		$already_gone = $error->is_auth_failure() || in_array( $error->detail, array( ApiError::NOT_CONNECTED, ApiError::TIER ), true );
 		if ( ! $already_gone ) {
 			throw $error;
 		}

@@ -7,9 +7,13 @@ namespace Hypertyr\Wizard;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Authorship\Authorship;
 use Hypertyr\Authorship\Rights;
+use Hypertyr\Check\CheckStatus;
+use Hypertyr\Check\CheckSubmission;
 use Hypertyr\Config\Config;
 use Hypertyr\Connection\Connection;
 use Hypertyr\Inspection\UploadInspection;
+use Hypertyr\Jobs\Jobs;
+use Hypertyr\Label\AttachmentWrite;
 use Hypertyr\Label\ChosenLabels;
 use Hypertyr\Label\CopyChanged;
 use Hypertyr\Label\LabelError;
@@ -52,6 +56,36 @@ final class WizardService {
 		);
 	}
 
+	/** @return array<string, mixed> */
+	public function check_preview( int $id ): array {
+		if ( ! AttachmentState::is_supported_image( $id ) ) {
+			throw new ApiError( 'unsupported_format', esc_html__( 'Checks support JPEG, PNG and WebP images.', 'hypertyr' ) );
+		}
+		if ( CheckStatus::of( CheckSubmission::for_display( $id ) )?->is_pending() || Jobs::test_pending( $id ) ) {
+			throw AttachmentWrite::busy();
+		}
+		$image = array(
+			'outcome'      => null,
+			'needs_choice' => true,
+			'checkable'    => true,
+			'check'        => null,
+			'result'       => null,
+			'choices'      => array(),
+			'error'        => null,
+			'inspection'   => 'done',
+		) + WizardImage::view( $id );
+		return array(
+			'session'    => array(
+				'id'     => 'attachment-' . $id,
+				'step'   => 'decide',
+				'images' => array( $image ),
+				'counts' => self::counts( array( $image ) ),
+			),
+			'checks'     => $this->checks->view( WizardSession::current( get_current_user_id() ), preview: true ),
+			'prize_draw' => self::prize_draw(),
+		);
+	}
+
 	public function start( int $user_id, bool $replace ): WizardSession {
 		$current = WizardSession::current( $user_id );
 		if ( null === $current || $replace || self::is_settled( $current ) ) {
@@ -78,10 +112,8 @@ final class WizardService {
 				self::apply( $id, $decision, $check_id );
 				continue;
 			}
-			if ( WizardChecks::can_queue( $id ) && current_user_can( CheckService::capability() ) ) {
-				update_post_meta( $id, \Hypertyr\Check\Certificates::PUBLICATION_META, ! empty( $decision['publish_certificate'] ) ? '1' : '0' );
-			}
-			$left = $this->checks->request( $id, $left );
+			$publish = $decision['publish_certificate'] ?? null;
+			$left    = $this->checks->request( $id, $left, is_bool( $publish ) ? $publish : null );
 		}
 	}
 

@@ -48,7 +48,7 @@ final class Errors {
 			ApiError::LABEL_REQUIRED === $error->detail, ApiError::CERT_CONFLICT === $error->detail => 409,
 			$error->is_transient() => 503,
 			$error->is_auth_failure(), ApiError::NOT_CONNECTED === $error->detail => 409,
-			ApiError::MISSING_SCOPE === $error->detail => 403,
+			ApiError::MISSING_SCOPE === $error->detail, ApiError::PLAN_REQUIRED === $error->detail => 403,
 			default => 422,
 		};
 	}

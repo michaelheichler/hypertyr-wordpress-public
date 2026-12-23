@@ -21,7 +21,7 @@ const formatDateOnlyEpoch = ( seconds ) =>
 	seconds
 		? platformDate( seconds * 1000, adminLocale(), siteZone(), {
 				time: false,
-		  } )
+			} )
 		: '';
 
 const buildConfigurationLayer = ( method ) => {
@@ -61,7 +61,7 @@ const buildVerifiedLayer = ( state, connection ) => {
 						/* translators: Keep %s because it inserts the formatted date and time. */
 						__( 'Verified on %s', 'hypertyr' ),
 						verifiedText
-				  )
+					)
 				: null,
 		};
 	}
@@ -76,7 +76,7 @@ const buildVerifiedLayer = ( state, connection ) => {
 						/* translators: Keep %s because it inserts the formatted date. */
 						__( 'Retrying until %s.', 'hypertyr' ),
 						until
-				  )
+					)
 				: __( 'Automatic retries are active.', 'hypertyr' ),
 		};
 	}

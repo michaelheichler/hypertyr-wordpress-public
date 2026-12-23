@@ -8,18 +8,18 @@ const lockedHelp = ( saved ) =>
 		? __(
 				'This option stays inactive without the paid hypertyr MARK package.',
 				'hypertyr'
-		  )
+			)
 		: __(
 				'The paid hypertyr MARK package unlocks the invisible watermark.',
 				'hypertyr'
-		  );
+			);
 
 const markHelp = ( available, saved ) =>
 	available
 		? __(
 				'Applies an invisible watermark to labelled download copies.',
 				'hypertyr'
-		  )
+			)
 		: lockedHelp( saved );
 
 export default function MarkSwitch( { connection, checked, onChange } ) {

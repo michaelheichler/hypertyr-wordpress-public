@@ -47,7 +47,7 @@ const hint = ( limit ) =>
 					'hypertyr'
 				),
 				megabytes( limit )
-		  )
+			)
 		: __( 'JPEG, PNG and WebP images get a Label.', 'hypertyr' );
 
 export default function SelectStep( { onSelect, headingRef } ) {

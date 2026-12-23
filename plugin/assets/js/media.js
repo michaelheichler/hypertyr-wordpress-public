@@ -94,20 +94,25 @@ const confirmBar = ( count, plan, onConfirm ) => {
 	bar.className = 'notice notice-warning hypertyr-bulk-confirm';
 	const text = document.createElement( 'p' );
 	text.textContent = confirmText( count, plan );
+	const label = document.createElement( 'label' );
+	const publish = document.createElement( 'input' );
+	publish.type = 'checkbox';
+	publish.checked = true;
+	label.append( publish, ' ', __( 'Publish Certificate', 'hypertyr' ) );
 	const actions = document.createElement( 'p' );
 	const confirm = document.createElement( 'button' );
 	confirm.type = 'button';
 	confirm.className = 'button button-primary';
 	confirm.textContent = __( 'Run Checks', 'hypertyr' );
 	confirm.disabled = plan.allowed < 1;
-	confirm.addEventListener( 'click', onConfirm );
+	confirm.addEventListener( 'click', () => onConfirm( publish.checked ) );
 	const cancel = document.createElement( 'button' );
 	cancel.type = 'button';
 	cancel.className = 'button-link';
 	cancel.textContent = __( 'Cancel', 'hypertyr' );
 	cancel.addEventListener( 'click', () => bar.remove() );
 	actions.append( confirm, ' ', cancel );
-	bar.append( text, actions );
+	bar.append( text, label, actions );
 	return bar;
 };
 
@@ -150,10 +155,16 @@ const bulkConfirm = () => {
 			form.before( notice );
 			return;
 		}
-		const bar = confirmBar( count, bulkTestPlan( quota, count ), () => {
+		const submit = ( publish ) => {
+			const choice = document.createElement( 'input' );
+			choice.type = 'hidden';
+			choice.name = 'hypertyr_publish_certificate';
+			choice.value = publish ? '1' : '0';
+			form.append( choice );
 			form.dataset.hypertyrConfirmed = '1';
 			form.requestSubmit();
-		} );
+		};
+		const bar = confirmBar( count, bulkTestPlan( quota, count ), submit );
 		form.before( bar );
 		bar.querySelector( 'button' ).focus();
 	} );
@@ -171,7 +182,7 @@ const bulkProgress = () => {
 			? __(
 					'The queued work is done. A reload of the page shows every Label and Result.',
 					'hypertyr'
-			  )
+				)
 			: sprintf(
 					/* translators:because order varies, %1$d holds Labels, %2$d Checks */
 					__(
@@ -180,7 +191,7 @@ const bulkProgress = () => {
 					),
 					pending.labels,
 					pending.tests
-			  );
+				);
 		if ( ! done ) {
 			window.setTimeout( tick, 5000 );
 		}

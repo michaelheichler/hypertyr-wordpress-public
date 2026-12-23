@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Hypertyr\Api;
 
+use Hypertyr\Connection\Connection;
 use Hypertyr\Media\ImageFiles;
 use Hypertyr\Rest\DeclarationProof;
 use Hypertyr\Support\PluginInfo;
@@ -275,12 +276,14 @@ final class Client {
 		}
 		$raw = wp_remote_request( $url, $request );
 		if ( is_wp_error( $raw ) ) {
-			throw new ApiError( esc_html( ApiError::UNREACHABLE ), esc_html( $raw->get_error_message() ) );
+			$failure = ApiError::from_transport( $raw );
+			throw $failure;
 		}
 		$response = $this->to_response( $raw );
 		if ( $response->status >= 300 ) {
 			$error = $this->error_from( $response );
-			if ( $authenticated && $error->is_auth_failure() ) {
+			// Because a mistyped key must not lock the saved connection.
+			if ( $authenticated && $error->is_auth_failure() && Connection::key() === $this->key ) {
 				do_action( 'hypertyr_key_rejected', $error );
 			}
 			throw $error;
@@ -311,6 +314,7 @@ final class Client {
 		$code = match ( true ) {
 			401 === $response->status => ApiError::INVALID_KEY,
 			429 === $response->status => ApiError::RATE_LIMITED,
+			503 === $response->status && ApiError::INTAKE_WAIT === $detail => ApiError::INTAKE_WAIT,
 			$response->status >= 500  => ApiError::SERVER,
 			$response->status >= 300 && $response->status < 400 => 'unexpected_redirect',
 			'' !== $detail            => $detail,

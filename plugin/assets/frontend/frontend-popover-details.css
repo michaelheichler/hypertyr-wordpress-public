@@ -148,6 +148,7 @@
 	overflow-wrap: anywhere;
 }
 
+.hypertyr-pop__unavailable,
 .hypertyr-pop__blocked {
 	display: flex;
 	gap: 8px;

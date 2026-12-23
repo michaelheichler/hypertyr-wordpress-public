@@ -60,7 +60,7 @@ export default function CheckResult( { image } ) {
 				verdict,
 				image.mislabels_by_kind,
 				image.source_kind
-		  )
+			)
 		: null;
 	// Because the Verified pill on the card already names its Result.
 	const named = image.choices.includes( VERIFIED_PILL );

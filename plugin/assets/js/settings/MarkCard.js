@@ -59,11 +59,11 @@ function MarkLockedNotice( { beta } ) {
 					? __(
 							'Available after the beta phase. More information is available through <a>contact</a> with the hypertyr Team.',
 							'hypertyr'
-					  )
+						)
 					: __(
 							'<a>Contact hypertyr</a> about WordPress Premium or a full subscription.',
 							'hypertyr'
-					  ),
+						),
 				{ a: <ContactLink /> }
 			) }
 		</Notice>

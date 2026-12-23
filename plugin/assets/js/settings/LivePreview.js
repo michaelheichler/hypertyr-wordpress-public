@@ -137,7 +137,7 @@ const previewCredit = ( state, photo, size ) => {
 					),
 					lines: creator ? [ company, creator ] : [ company ],
 					measure: textMeasure(),
-			  } )
+				} )
 			: null;
 	return { company, creator, layout };
 };
@@ -217,11 +217,11 @@ function PreviewCaptions( { variantSetting, autoVariant, layout } ) {
 							autoVariant === 'black'
 								? __( 'black', 'hypertyr' )
 								: __( 'white', 'hypertyr' )
-					  )
+						)
 					: __(
 							'This colour variant stays fixed. Auto mode adjusts each corner by its brightness.',
 							'hypertyr'
-					  ) }
+						) }
 			</p>
 			{ layout && (
 				<p className="hypertyr-preview__caption hypertyr-preview__credit-caption">

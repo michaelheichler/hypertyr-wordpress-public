@@ -9,6 +9,7 @@ import {
 	startWizard,
 } from '../lib/api';
 import { boot } from '../lib/boot';
+import { readBackCheck } from '../lib/checkQueue';
 import { STEP, UPLOAD, settledUploads, stepOf } from './step';
 import { addToBatch, clearBatch, resumes } from './batch';
 import { onArrival } from './channel';
@@ -152,13 +153,66 @@ const waitsForWork = ( step, session ) =>
 	step === STEP.upload ||
 	( step === STEP.decide && session?.counts.checking > 0 );
 
+function pendingRead( read, submitting ) {
+	if ( ! submitting || ! read?.session ) {
+		return read;
+	}
+	const images = read.session.images.map( ( image ) =>
+		image.id === submitting
+			? { ...image, check: 'running', needs_choice: false }
+			: image
+	);
+	return { ...read, session: { ...read.session, images } };
+}
+
+async function submitDecision( decision, track ) {
+	try {
+		return await track( () => decideWizard( [ decision ] ) );
+	} catch ( error ) {
+		if ( ! decision.check ) {
+			throw error;
+		}
+		return readBackCheck(
+			error,
+			() => track( fetchWizard ),
+			( view ) => {
+				const image = view?.session?.images.find(
+					( item ) => item.id === decision.id
+				);
+				return image?.check || image?.error;
+			}
+		);
+	}
+}
+
+function useDecisions( track, setFailure ) {
+	const [ applying, setApplying ] = useState( 0 );
+	const [ submitting, setSubmitting ] = useState( 0 );
+	const decide = async ( decisions ) => {
+		setFailure( '' );
+		for ( const decision of decisions ) {
+			setApplying( decision.id );
+			setSubmitting( decision.check ? decision.id : 0 );
+			try {
+				await submitDecision( decision, track );
+			} catch ( error ) {
+				setFailure( error.message );
+			}
+		}
+		setSubmitting( 0 );
+		setApplying( 0 );
+	};
+
+	return { applying, submitting, decide };
+}
+
 export default function useWizard( hostOptions ) {
 	const host = useRef( hostOptions );
 	host.current = hostOptions;
 	const [ failure, setFailure ] = useState( '' );
-	const [ applying, setApplying ] = useState( 0 );
 	const { uploads, setUploads, patch, clear } = useUploads();
 	const { read, track, refresh } = useSessionRead( setFailure );
+	const { applying, submitting, decide } = useDecisions( track, setFailure );
 	const step = stepOf( uploads, read?.session );
 	usePolling( waitsForWork( step, read?.session ), refresh );
 	useSettled( uploads, read?.session, host );
@@ -185,18 +239,6 @@ export default function useWizard( hostOptions ) {
 		}
 	};
 
-	const decide = async ( decisions ) => {
-		for ( const decision of decisions ) {
-			setApplying( decision.id );
-			try {
-				await track( () => decideWizard( [ decision ] ) );
-			} catch ( error ) {
-				setFailure( error.message );
-			}
-		}
-		setApplying( 0 );
-	};
-
 	// Because images of an earlier batch may still wait for the Wizard Pin.
 	const restart = async () => {
 		clear();
@@ -216,7 +258,7 @@ export default function useWizard( hostOptions ) {
 	useEntryPoints( select, refresh, hostOptions?.inbox );
 
 	return {
-		read,
+		read: pendingRead( read, submitting ),
 		step,
 		uploads,
 		failure,

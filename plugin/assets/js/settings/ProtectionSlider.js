@@ -31,11 +31,11 @@ function CompanyNeeded() {
 					? __(
 							'“With source” requires the <link>Content Creator name</link>.',
 							'hypertyr'
-					  )
+						)
 					: __(
 							'“With source” requires the <link>company name</link>.',
 							'hypertyr'
-					  ),
+						),
 				{ link: <CompanyLink /> }
 			) }
 		</p>

@@ -42,7 +42,9 @@ const DETECT_TONE = {
 };
 
 function LabelArt( { kind, variant, detect = false, wording } ) {
-	const tone = detect ? DETECT_TONE[ kind.value ] ?? 'authentic' : 'declared';
+	const tone = detect
+		? ( DETECT_TONE[ kind.value ] ?? 'authentic' )
+		: 'declared';
 	const text = detect ? checkedTitle( kind.value, wording ) : kind.title;
 	return (
 		<span

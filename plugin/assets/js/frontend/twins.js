@@ -75,7 +75,7 @@ const sourcesOf = ( renditions ) => {
 
 // Because a step without a stored file yet answers at its Badge route URL.
 const stepUrl = ( url, step ) =>
-	step ? step.url ?? renamed( url, step.file ) : null;
+	step ? ( step.url ?? renamed( url, step.file ) ) : null;
 
 const urlAt = ( url, renditions, source, key ) =>
 	key === PILL

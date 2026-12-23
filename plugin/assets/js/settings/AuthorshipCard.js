@@ -137,7 +137,7 @@ export default function AuthorshipCard() {
 								? __(
 										'The credits are saved. Labelled images update in the background.',
 										'hypertyr'
-								  )
+									)
 								: __( 'The credits are saved.', 'hypertyr' )
 						}
 					/>

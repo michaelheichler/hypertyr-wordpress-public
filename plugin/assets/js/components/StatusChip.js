@@ -26,7 +26,10 @@ export const connectionCopy = ( connection ) => {
 		case 'revoked':
 			return { tone: 'error', text: __( 'Key revoked', 'hypertyr' ) };
 		case 'key_unreadable':
-			return { tone: 'error', text: __( 'Reconnect required', 'hypertyr' ) };
+			return {
+				tone: 'error',
+				text: __( 'Reconnect required', 'hypertyr' ),
+			};
 		case 'expired':
 			return {
 				tone: 'error',

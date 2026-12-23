@@ -29,7 +29,7 @@ export const quotaName = ( info ) =>
 		? __(
 				'The Marketing Department of hypertyr assigns this Quota on request.',
 				'hypertyr'
-		  )
+			)
 		: __( 'Unlimited (Admin)', 'hypertyr' );
 
 export const creditsLeft = ( checks ) => {

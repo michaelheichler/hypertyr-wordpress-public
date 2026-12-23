@@ -10,6 +10,7 @@ use Hypertyr\Media\AttachmentState;
 use Hypertyr\Media\ResultName;
 use Hypertyr\Check\ResultTier;
 use Hypertyr\Check\CheckStatus;
+use Hypertyr\Check\CheckSubmission;
 
 final class Chips {
 
@@ -17,7 +18,7 @@ final class Chips {
 		$chips     = array();
 		$placement = DisplayImage::list_placement( $attachment_id );
 		$attempt   = AttachmentState::attempt( $attachment_id );
-		$test      = AttachmentState::test( $attachment_id );
+		$test      = CheckSubmission::for_display( $attachment_id );
 		if ( null !== $placement ) {
 			$chips[] = self::label_chip( $attachment_id, $placement );
 		}
@@ -43,7 +44,7 @@ final class Chips {
 			if ( null === $id ) {
 				return self::chip( 'state', $name );
 			}
-			$url = null === DisplayImage::preview_path( $attachment_id ) ? null : DisplayImage::checked_url( $attachment_id, $id );
+			$url = DisplayImage::can_preview( $attachment_id, $id ) ? DisplayImage::checked_url( $attachment_id, $id ) : null;
 		} else {
 			$id  = 'labels/svg/' . $placement->artwork_slug( get_locale() ) . '.svg';
 			$url = null === DisplayImage::preview( $id ) ? null : DisplayImage::url( $id );
@@ -51,7 +52,7 @@ final class Chips {
 		if ( null === $url ) {
 			return self::chip( 'state', $name . ' (' . __( 'Label artwork unavailable', 'hypertyr' ) . ')' );
 		}
-		return '<img class="hypertyr-chip-art" src="' . esc_url( $url ) . '" alt="' . esc_attr( $name ) . '" height="24">';
+		return '<img class="hypertyr-chip-art" src="' . esc_url( $url ) . '" alt="' . esc_attr( $name ) . '" height="' . DisplayImage::CHIP_HEIGHT . '">';
 	}
 
 	/**
@@ -59,7 +60,10 @@ final class Chips {
 	 */
 	private static function verdict_chip( array $test ): string {
 		$status = CheckStatus::of( $test );
-		if ( $status?->is_pending() ) {
+		if ( CheckStatus::Queued === $status ) {
+			return self::chip( 'verdict is-pending', __( 'Please wait while your check is in the queue.', 'hypertyr' ), true );
+		}
+		if ( CheckStatus::Processing === $status ) {
 			return self::chip( 'verdict is-pending', __( 'Check running', 'hypertyr' ) );
 		}
 		if ( CheckStatus::Failed === $status ) {
@@ -69,8 +73,9 @@ final class Chips {
 		return self::chip( 'verdict is-' . $tier->value, ResultName::of( $tier ) );
 	}
 
-	private static function chip( string $modifiers, string $text ): string {
+	private static function chip( string $modifiers, string $text, bool $multiline = false ): string {
 		$classes = implode( ' ', array_map( static fn ( string $m ): string => 'hypertyr-chip--' . sanitize_html_class( $m ), explode( ' ', $modifiers ) ) );
-		return '<span class="hypertyr-chip ' . esc_attr( $classes ) . '">' . esc_html( $text ) . '</span>';
+		$wrap    = $multiline ? ' style="white-space:normal;line-height:1.4;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box"' : '';
+		return '<span class="hypertyr-chip ' . esc_attr( $classes ) . '"' . $wrap . '>' . esc_html( $text ) . '</span>';
 	}
 }

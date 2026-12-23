@@ -86,11 +86,11 @@ function MatchList( { matches } ) {
 					? __(
 							'A matching checked image already exists in the Media Library.',
 							'hypertyr'
-					  )
+						)
 					: __(
 							'A matching image already exists in the Media Library.',
 							'hypertyr'
-					  ) }
+						) }
 			</p>
 			<ul className="hypertyr-duplicates__list">
 				{ matches.map( ( item ) => {

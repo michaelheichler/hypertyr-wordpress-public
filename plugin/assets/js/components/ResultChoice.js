@@ -21,11 +21,11 @@ const introText = ( publishes, verifiedPill ) => {
 		? __(
 				'This Result gets no Verified pill. The Chosen Label links the Certificate.',
 				'hypertyr'
-		  )
+			)
 		: __(
 				'This Result gets no Verified pill. The private Certificate names the Chosen Label as declared by the creator.',
 				'hypertyr'
-		  );
+			);
 };
 
 export default function ResultChoice( { data, onChange, onReplaced } ) {

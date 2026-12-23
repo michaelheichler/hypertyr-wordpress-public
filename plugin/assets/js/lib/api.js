@@ -131,8 +131,14 @@ export const removeLabel = ( id ) =>
 		path: `${ BASE }/attachments/${ id }/label`,
 		method: 'DELETE',
 	} );
-export const startTest = ( id ) =>
-	apiFetch( { path: `${ BASE }/attachments/${ id }/test`, method: 'POST' } );
+export const fetchCheckPreview = ( id ) =>
+	apiFetch( { path: `${ BASE }/attachments/${ id }/check-preview` } );
+export const startTest = ( id, decision ) =>
+	apiFetch( {
+		path: `${ BASE }/attachments/${ id }/test`,
+		method: 'POST',
+		data: decision,
+	} );
 export const issueCertificate = ( id, replaceLabel, checkId ) =>
 	apiFetch( {
 		path: `${ BASE }/attachments/${ id }/certificate`,

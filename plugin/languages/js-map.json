@@ -10,6 +10,7 @@
   "assets/js/settings/useFingerprintBatch.js": "assets/dist/settings.js",
   "assets/js/components/MatchingPlan.js": ["assets/dist/settings.js", "assets/dist/media.js", "assets/dist/editor.js", "assets/dist/wizard.js"],
   "assets/js/lib/matchingPreview.js": ["assets/dist/settings.js", "assets/dist/media.js", "assets/dist/editor.js", "assets/dist/wizard.js"],
+  "assets/js/lib/matchingText.js": ["assets/dist/settings.js", "assets/dist/media.js", "assets/dist/editor.js", "assets/dist/wizard.js"],
   "assets/js/components/ImageMatching.js": ["assets/dist/media.js", "assets/dist/editor.js", "assets/dist/wizard.js"],
   "assets/js/settings/RemoveCard.js": "assets/dist/settings.js",
   "assets/js/settings/MarkCard.js": "assets/dist/settings.js",
@@ -137,6 +138,12 @@
     "assets/dist/media.js",
     "assets/dist/editor.js"
   ],
+  "assets/js/lib/checkQueue.js": [
+    "assets/dist/settings.js",
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
   "assets/js/lib/quotaText.js": [
     "assets/dist/settings.js",
     "assets/dist/media.js",
@@ -147,7 +154,15 @@
   "assets/js/wizard/CheckResult.js": "assets/dist/wizard.js",
   "assets/js/wizard/DecideStep.js": "assets/dist/wizard.js",
   "assets/js/wizard/DecideLines.js": "assets/dist/wizard.js",
-  "assets/js/wizard/ImageCard.js": "assets/dist/wizard.js",
+  "assets/js/wizard/CheckDialog.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js"
+  ],
+  "assets/js/wizard/ImageCard.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
   "assets/js/components/CheckOption.js": [
     "assets/dist/media.js",
     "assets/dist/editor.js",
@@ -156,12 +171,21 @@
   "assets/js/wizard/DoneStep.js": "assets/dist/wizard.js",
   "assets/js/wizard/FailedUploads.js": "assets/dist/wizard.js",
   "assets/js/wizard/SelectStep.js": "assets/dist/wizard.js",
-  "assets/js/wizard/Stepper.js": "assets/dist/wizard.js",
+  "assets/js/wizard/Stepper.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
   "assets/js/wizard/uploadFile.js": "assets/dist/wizard.js",
   "assets/js/wizard/UploadStep.js": "assets/dist/wizard.js",
   "assets/js/wizard/UploaderReturn.js": "assets/dist/wizard.js",
   "assets/js/wizard/UploaderSwitch.js": "assets/dist/wizard.js",
   "assets/js/wizard/UploadWizard.js": "assets/dist/wizard.js",
+  "assets/js/wizard/WizardFrame.js": [
+    "assets/dist/media.js",
+    "assets/dist/editor.js",
+    "assets/dist/wizard.js"
+  ],
   "assets/js/wizard/useWizard.js": "assets/dist/wizard.js",
   "assets/js/wizard/mediaFrames.js": "assets/dist/wizard.js",
   "assets/js/wizard/WizardDialog.js": "assets/dist/wizard.js",

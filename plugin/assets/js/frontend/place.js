@@ -219,7 +219,7 @@ const chosenLabel = ( hit, image, shown, entry, renditions ) => {
 		? entry
 		: entry.ladder[
 				pickStep( entry.ladder, view, askedDiameter( hit, view ) )
-		  ];
+			];
 	showStep( image, renditions, passes ? PILL : stepKey( label.file ) );
 	keepWhole( image, shown, label, marginShareOf( label, passes ) );
 	return label;

@@ -30,7 +30,7 @@ const declareHelp = ( connection ) => {
 		: __(
 				'Free signing requires a public HTTPS address for this site.',
 				'hypertyr'
-		  );
+			);
 };
 
 export default function DeclarationCard( { connection = {} } ) {

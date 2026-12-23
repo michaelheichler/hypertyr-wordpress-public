@@ -29,7 +29,9 @@ const RESULT_TONES = [
 
 // Because the public badge uses the Result tier, a fixed tone would contradict it.
 const checkedTone = ( kind, tier ) =>
-	RESULT_TONES.includes( tier ) ? tier : DETECT_TONE[ kind ] ?? 'authentic';
+	RESULT_TONES.includes( tier )
+		? tier
+		: ( DETECT_TONE[ kind ] ?? 'authentic' );
 
 const currentMedal = ( label, tier ) => {
 	const placement = label.placement ?? {};
@@ -85,7 +87,7 @@ const watermarkLine = ( label ) => {
 			? __(
 					'The Invisible Watermark is pending, and the plugin retries automatically.',
 					'hypertyr'
-			  )
+				)
 			: null;
 	}
 	return {

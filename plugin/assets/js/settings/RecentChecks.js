@@ -4,12 +4,17 @@ import { Card, CardBody } from '@wordpress/components';
 import { adminLocale, siteZone } from '../lib/boot';
 import { platformDate } from '../lib/dates';
 import { tierName } from '../lib/labels';
-
-const PENDING = [ 'queued', 'processing' ];
+import { queueMessage, waitingForCheck } from '../lib/checkQueue';
 
 export const resultChip = ( check ) => {
-	if ( PENDING.includes( check.status ) ) {
-		return { tone: 'pending', text: __( 'Check running', 'hypertyr' ) };
+	if ( waitingForCheck( check ) ) {
+		return {
+			tone: 'pending',
+			text:
+				check.status === 'queued'
+					? queueMessage()
+					: __( 'Check running', 'hypertyr' ),
+		};
 	}
 	if ( check.status === 'failed' ) {
 		return { tone: 'failed', text: __( 'Check failed', 'hypertyr' ) };
@@ -40,6 +45,15 @@ function Row( { check } ) {
 			</a>
 			<span
 				className={ `hypertyr-chip hypertyr-chip--verdict hypertyr-chip--is-${ tone }` }
+				style={
+					check.status === 'queued'
+						? {
+								whiteSpace: 'normal',
+								lineHeight: 1.4,
+								maxWidth: '24ch',
+							}
+						: undefined
+				}
 			>
 				{ text }
 			</span>

@@ -58,7 +58,7 @@ export default function CheckOption( {
 					'hypertyr'
 				) }
 				aria-describedby={ `${ id }-text` }
-				onChange={ () => onChange( CHECK ) }
+				onChange={ () => onChange?.( CHECK ) }
 			/>
 			<span className="hypertyr-picker__stage">
 				<span className="hypertyr-check-card__brand">

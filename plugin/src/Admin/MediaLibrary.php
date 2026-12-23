@@ -103,7 +103,8 @@ final class MediaLibrary {
 			return PdfDownload::url( $ids );
 		}
 		if ( 'hypertyr_test' === $action ) {
-			$plan = BulkChecks::create()->queue( $ids );
+			$publish = ! isset( $_REQUEST['hypertyr_publish_certificate'] ) || '1' === $_REQUEST['hypertyr_publish_certificate']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$plan    = BulkChecks::create()->queue( $ids, $publish );
 			return add_query_arg(
 				array(
 					'hypertyr_queued'  => $plan['queued'],

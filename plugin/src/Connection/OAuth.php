@@ -6,6 +6,7 @@ namespace Hypertyr\Connection;
 
 use Hypertyr\Api\ApiError;
 use Hypertyr\Api\Client;
+use Hypertyr\Jobs\Jobs;
 use Hypertyr\Support\Crypto;
 
 final class OAuth {
@@ -130,6 +131,10 @@ final class OAuth {
 		try {
 			self::complete( $state, $code );
 		} catch ( ApiError $failure ) {
+			if ( Connection::is_unconfirmed() ) {
+				Jobs::schedule_confirmation();
+				$this->finish( 'unconfirmed' );
+			}
 			$this->finish( $failure->detail );
 		}
 		$this->finish( 'connected' );

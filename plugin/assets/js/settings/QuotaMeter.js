@@ -46,7 +46,7 @@ export default function QuotaMeter( { quota } ) {
 		? Math.max(
 				0,
 				Math.min( 100, ( ( limit - remaining ) / limit ) * 100 )
-		  )
+			)
 		: 0;
 	return (
 		<div className="hypertyr-quota">

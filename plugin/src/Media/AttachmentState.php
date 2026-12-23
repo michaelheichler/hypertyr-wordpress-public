@@ -16,6 +16,7 @@ use Hypertyr\Jobs\StepFailures;
 use Hypertyr\Label\LabelState;
 use Hypertyr\Label\Placement;
 use Hypertyr\Check\Certificates;
+use Hypertyr\Check\CheckSubmission;
 use Hypertyr\Check\ResultTier;
 use Hypertyr\Check\CheckVerdict;
 use Hypertyr\Support\Settings;
@@ -285,9 +286,13 @@ final class AttachmentState {
 	 * @return array<string, mixed>
 	 */
 	public static function editor_view( int $attachment_id ): array {
-		$state      = self::label_state( $attachment_id );
-		$attempt    = self::attempt( $attachment_id );
-		$test       = self::test( $attachment_id );
+		$state   = self::label_state( $attachment_id );
+		$attempt = self::attempt( $attachment_id );
+		$test    = CheckSubmission::for_display( $attachment_id );
+		$failure = StepFailures::get( $attachment_id );
+		if ( ! isset( $test['id'] ) && 'queued' === ( $test['status'] ?? null ) && 'test' === ( $failure['kind'] ?? null ) ) {
+			$failure = null;
+		}
 		$provenance = self::provenance( $attachment_id );
 		return array(
 			'id'                  => $attachment_id,
@@ -308,7 +313,7 @@ final class AttachmentState {
 			'attempt'             => $attempt ? array_intersect_key( $attempt, array_flip( array( 'status', 'kind', 'reasons', 'at' ) ) ) : null,
 			'test'                => $test ? self::test_view( $attachment_id, $test ) : null,
 			'result'              => self::result_view( $attachment_id, $test ),
-			'step_failure'        => StepFailures::get( $attachment_id ),
+			'step_failure'        => $failure,
 			'queued_label_job'    => QueuedLabelJob::of( $attachment_id ),
 			'declaration_pending' => self::declaration_pending( $attachment_id, $state, $provenance ),
 		);

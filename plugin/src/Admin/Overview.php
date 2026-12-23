@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Hypertyr\Admin;
 
 use Hypertyr\Check\CheckStatus;
+use Hypertyr\Check\CheckSubmission;
 use Hypertyr\Check\ResultTier;
 use Hypertyr\Jobs\StepFailures;
 use Hypertyr\Media\AttachmentState;
@@ -73,7 +74,13 @@ final class Overview {
 	 * @return array<string, mixed>
 	 */
 	private static function running(): array {
-		$pending = array( 'relation' => 'OR' );
+		$pending = array(
+			'relation' => 'OR',
+			array(
+				'key'     => CheckSubmission::META,
+				'compare' => 'EXISTS',
+			),
+		);
 		foreach ( array( CheckStatus::Queued, CheckStatus::Processing ) as $status ) {
 			$pending[ $status->value ] = array(
 				'key'     => AttachmentState::TEST_META,
@@ -106,7 +113,17 @@ final class Overview {
 				'posts_per_page' => self::RECENT_WINDOW,
 				'orderby'        => 'ID',
 				'order'          => 'DESC',
-				'meta_key'       => AttachmentState::TEST_META,
+				'meta_query'     => array(
+					'relation' => 'OR',
+					array(
+						'key'     => AttachmentState::TEST_META,
+						'compare' => 'EXISTS',
+					),
+					array(
+						'key'     => CheckSubmission::META,
+						'compare' => 'EXISTS',
+					),
+				),
 				'no_found_rows'  => true,
 			)
 		);
@@ -121,7 +138,7 @@ final class Overview {
 	 * @return array{id: int, title: string, thumbnail: ?string, edit_url: string, status: ?string, tier: ?string, at: int}
 	 */
 	private static function row( \WP_Post $post ): array {
-		$test     = AttachmentState::test( $post->ID );
+		$test     = CheckSubmission::for_display( $post->ID );
 		$status   = CheckStatus::of( $test );
 		$finished = CheckStatus::Complete === $status;
 		$thumb    = wp_get_attachment_image_url( $post->ID, 'thumbnail' );

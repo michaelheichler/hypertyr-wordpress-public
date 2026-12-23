@@ -21,7 +21,6 @@ final class CheckService {
 
 	public const CERTIFIED        = 'hypertyr_verdict_certified';
 	public const CERTIFY_ATTEMPTS = 5;
-	public const POLL_GIVE_UP     = 3600;
 	private const POLL_THROTTLE   = 5;
 
 	public function __construct( private readonly Client $client ) {}
@@ -47,6 +46,9 @@ final class CheckService {
 
 	/** @return array<int|string, mixed> */
 	public function refresh_if_due( int $attachment_id ): array {
+		if ( CheckSubmission::is_waiting( $attachment_id ) ) {
+			return CheckSubmission::for_display( $attachment_id );
+		}
 		$test = AttachmentState::test( $attachment_id );
 		$key  = 'hypertyr_polled_' . $attachment_id;
 		if ( get_transient( $key ) ) {
@@ -70,18 +72,18 @@ final class CheckService {
 	}
 
 	/** @return array<int|string, mixed> */
-	public function start( int $attachment_id ): array {
+	public function start( int $attachment_id, ?bool $publish = null ): array {
 		self::guard( $attachment_id );
 		if ( null === AttachmentState::label_state( $attachment_id ) ) {
 			throw new ApiError( esc_html( ApiError::LABEL_REQUIRED ), esc_html__( 'Label the image before running a check.', 'hypertyr' ) );
 		}
-		return $this->submit( $attachment_id );
+		return $this->submit( $attachment_id, $publish );
 	}
 
 	/** @return array<int|string, mixed> */
-	public function start_for_hypertyr_label( int $attachment_id ): array {
+	public function start_for_hypertyr_label( int $attachment_id, ?bool $publish = null, ?string $expected = null ): array {
 		self::guard( $attachment_id );
-		return $this->submit( $attachment_id );
+		return $this->submit( $attachment_id, $publish, $expected );
 	}
 
 	private static function guard( int $attachment_id ): void {
@@ -100,34 +102,14 @@ final class CheckService {
 	}
 
 	/** @return array<int|string, mixed> */
-	private function submit( int $attachment_id ): array {
+	private function submit( int $attachment_id, ?bool $publish, ?string $expected = null ): array {
 		if ( ! AttachmentState::provenance( $attachment_id )->is_known() ) {
 			UploadInspection::create()->run( $attachment_id );
 		}
 		$binding = FileBinding::capture( $attachment_id );
-		$test    = CheckSubmission::start( $attachment_id, $binding, $this->client );
-		self::sync_quota();
-		return $test;
-	}
-
-	/** @param array<int|string, mixed> $test */
-	public static function is_overdue( array $test ): bool {
-		$started_at = $test['started_at'] ?? null;
-		return true === CheckStatus::of( $test )?->is_pending()
-			&& is_numeric( $started_at )
-			&& (int) $started_at + self::POLL_GIVE_UP <= time();
-	}
-
-	/** @return array<int|string, mixed> */
-	public static function give_up_if_overdue( int $attachment_id ): array {
-		$test = AttachmentState::test( $attachment_id );
-		if ( self::is_overdue( $test ) ) {
-			$failed = array( 'status' => CheckStatus::Failed->value ) + $test;
-			try {
-				return AttachmentState::replace_test( $attachment_id, $test, $failed ) ? $failed : AttachmentState::test( $attachment_id );
-			} catch ( LabelError $error ) {
-				return self::defer_busy_read( $attachment_id, $error );
-			}
+		$test    = CheckSubmission::start( $attachment_id, $binding, $this->client, $publish, $expected );
+		if ( isset( $test['id'] ) ) {
+			self::sync_quota();
 		}
 		return $test;
 	}
@@ -145,9 +127,6 @@ final class CheckService {
 			return self::poll_error( $attachment_id, $test, $error );
 		}
 		$next = PolledResult::merge( $test, $result );
-		if ( self::is_overdue( $next ) ) {
-			$next['status'] = CheckStatus::Failed->value;
-		}
 		if ( ! AttachmentState::replace_test( $attachment_id, $test, $next ) || CheckStatus::of( $next )?->is_pending() ) {
 			return self::pending_after_poll( $attachment_id );
 		}
@@ -164,7 +143,7 @@ final class CheckService {
 	 * @return array<int|string, mixed>
 	 */
 	private static function poll_error( int $id, array $test, ApiError $error ): array {
-		if ( $error->is_transient() && ! self::is_overdue( $test ) ) {
+		if ( ApiError::BLOCKED === $error->detail || $error->asks_to_wait() ) {
 			AttachmentState::forget_cached_meta( $id );
 			return self::pending_after_poll( $id );
 		}
@@ -172,10 +151,7 @@ final class CheckService {
 		if ( ! AttachmentState::replace_test( $id, $test, $failed ) ) {
 			return self::pending_after_poll( $id );
 		}
-		if ( ! $error->is_transient() ) {
-			throw $error;
-		}
-		return $failed;
+		throw $error;
 	}
 
 	/** @return array<int|string, mixed> */
@@ -312,7 +288,7 @@ final class CheckService {
 		return is_string( $id ) && '' !== $id ? $id : null;
 	}
 
-	private static function sync_quota(): void {
+	public static function sync_quota(): void {
 		delete_transient( 'hypertyr_quota' );
 		try {
 			Connection::refresh();

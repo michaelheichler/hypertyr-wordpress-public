@@ -139,8 +139,10 @@ function Registration() {
 					rel="noopener noreferrer"
 					__next40pxDefaultSize
 				>
-					{ __( 'Request beta access', 'hypertyr' ) } (
-					{ __( 'opens in a new tab', 'hypertyr' ) })
+					{ __(
+						'Request beta access (opens in a new tab)',
+						'hypertyr'
+					) }
 				</Button>
 				<Button
 					variant="tertiary"

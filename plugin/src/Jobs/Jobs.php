@@ -9,6 +9,7 @@ use Hypertyr\Analytics\Reporter;
 use Hypertyr\Api\ApiError;
 use Hypertyr\Brand\ArtworkSync;
 use Hypertyr\Brand\TrustProfile;
+use Hypertyr\Check\Certificates;
 use Hypertyr\Config\Config;
 use Hypertyr\Connection\Connection;
 use Hypertyr\ErrorReports\ErrorReport;
@@ -65,7 +66,7 @@ final class Jobs {
 		add_action( self::RETRY_WATERMARK, array( self::class, 'run_retry_watermark' ) );
 		add_action( self::RETRY_CERTIFY, array( self::class, 'run_retry_certify' ) );
 		add_action( self::RETRY_LINK, array( self::class, 'run_retry_link' ) );
-		add_action( self::TEST, array( self::class, 'run_test' ) );
+		add_action( self::TEST, array( self::class, 'run_test' ), 10, 2 );
 		add_action( self::REMOVE, array( self::class, 'run_remove' ), 10, 2 );
 		add_action( self::FLUSH_EVENTS, array( self::class, 'run_flush' ) );
 		add_action( self::ACCOUNT_CHECK, array( self::class, 'run_account_check' ) );
@@ -253,12 +254,26 @@ final class Jobs {
 	}
 
 	/** @param array<int|string, int|string> $attachment_ids */
-	public static function queue_tests( array $attachment_ids ): int {
+	public static function queue_tests( array $attachment_ids, bool $publish = true ): int {
+		$queued = 0;
 		foreach ( array_values( $attachment_ids ) as $index => $attachment_id ) {
-			StepFailures::reset_retries( self::TEST, (int) $attachment_id );
-			as_schedule_single_action( time() + $index * self::BULK_TEST_SPACING, self::TEST, array( (int) $attachment_id ), self::GROUP );
+			$id = (int) $attachment_id;
+			if ( self::test_pending( $id ) ) {
+				continue;
+			}
+			$args = array( $id, $publish && Certificates::for_new_check( $id ) );
+			StepFailures::reset_retries( self::TEST, $id );
+			if ( as_schedule_single_action( time() + $index * self::BULK_TEST_SPACING, self::TEST, $args, self::GROUP ) ) {
+				++$queued;
+			}
 		}
-		return count( $attachment_ids );
+		return $queued;
+	}
+
+	public static function test_pending( int $id ): bool {
+		return self::pending( self::TEST, $id )
+			|| self::pending( self::TEST, array( $id, true ) )
+			|| self::pending( self::TEST, array( $id, false ) );
 	}
 
 	/** @return array{labels: int, tests: int} */
@@ -270,6 +285,9 @@ final class Jobs {
 	}
 
 	public static function cancel_for_attachment( int $attachment_id ): void {
+		foreach ( array( true, false ) as $publish ) {
+			as_unschedule_all_actions( self::TEST, array( $attachment_id, $publish ), self::GROUP );
+		}
 		foreach ( array( self::RETRY_WATERMARK, self::RETRY_CERTIFY, self::RETRY_LINK, self::TEST ) as $hook ) {
 			as_unschedule_all_actions( $hook, array( $attachment_id ), self::GROUP );
 		}
@@ -322,8 +340,9 @@ final class Jobs {
 		BulkJobRunner::remove( $attachment_id, $expected_version );
 	}
 
-	public static function run_test( int $attachment_id ): void {
-		BulkJobRunner::test( $attachment_id );
+	public static function run_test( int $attachment_id, ?bool $publish = null ): void {
+		// Because older scheduled jobs carry only the attachment ID.
+		BulkJobRunner::test( $attachment_id, $publish ?? Certificates::wants_publication( $attachment_id ) );
 	}
 
 	public static function run_flush(): void {
@@ -336,11 +355,20 @@ final class Jobs {
 		try {
 			Connection::refresh();
 		} catch ( ApiError ) {
+			self::schedule_confirmation();
 			return;
 		}
 		Config::refresh();
 		if ( Connection::is_usable() ) {
 			WithdrawnPills::create()->sweep();
+		}
+	}
+
+	// Because paid features wait for the account, the daily check is too late.
+	public static function schedule_confirmation(): void {
+		if ( Connection::is_unconfirmed() && ! self::pending( self::ACCOUNT_CHECK, array() ) ) {
+			$age = time() - Connection::summary()['connected_at'];
+			as_schedule_single_action( time() + min( HOUR_IN_SECONDS, max( MINUTE_IN_SECONDS, $age ) ), self::ACCOUNT_CHECK, array(), self::GROUP );
 		}
 	}
 

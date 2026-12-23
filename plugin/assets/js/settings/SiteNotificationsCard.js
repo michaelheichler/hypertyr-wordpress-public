@@ -369,9 +369,17 @@ function ChannelStateBadge( { label, enabled } ) {
 			}` }
 		>
 			<span aria-hidden="true">{ enabled ? '✓' : '○' }</span>
-			{ `${ label }: ${
-				enabled ? __( 'On', 'hypertyr' ) : __( 'Off', 'hypertyr' )
-			}` }
+			{ enabled
+				? sprintf(
+						/* translators: Keep %s because it shows the notification channel. */
+						__( '%s: On', 'hypertyr' ),
+						label
+					)
+				: sprintf(
+						/* translators: Keep %s because it shows the notification channel. */
+						__( '%s: Off', 'hypertyr' ),
+						label
+					) }
 		</span>
 	);
 }

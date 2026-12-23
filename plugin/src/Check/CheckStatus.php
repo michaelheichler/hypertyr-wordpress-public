@@ -21,6 +21,7 @@ enum CheckStatus: string {
 
 	public static function from_backend( string $status ): self {
 		return match ( $status ) {
+			'queued' => self::Queued,
 			'complete' => self::Complete,
 			'failed', 'error' => self::Failed,
 			default => self::Processing,

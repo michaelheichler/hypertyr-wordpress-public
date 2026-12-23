@@ -13,7 +13,7 @@ export const ledeText = ( open, checking ) =>
 					'hypertyr'
 				),
 				open
-		  )
+			)
 		: sprintf(
 				/* translators:because word order varies, %d holds the number of images */
 				_n(
@@ -23,7 +23,7 @@ export const ledeText = ( open, checking ) =>
 					'hypertyr'
 				),
 				checking
-		  );
+			);
 
 // Because short images get their card back while Quota remains.
 export function ShortfallLine( { counts, checks } ) {

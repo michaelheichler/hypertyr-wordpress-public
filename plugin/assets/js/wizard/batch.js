@@ -8,7 +8,7 @@ const batch = new Set();
 const store = ( write ) => {
 	try {
 		return write( window.sessionStorage );
-	} catch ( error ) {
+	} catch {
 		return null;
 	}
 };
@@ -30,7 +30,7 @@ export const restoreBatch = ( navigation ) => {
 		JSON.parse( kept ?? '[]' ).forEach( ( id ) =>
 			batch.add( Number( id ) )
 		);
-	} catch ( error ) {
+	} catch {
 		save();
 	}
 };

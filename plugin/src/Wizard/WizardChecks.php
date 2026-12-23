@@ -17,6 +17,7 @@ use Hypertyr\Media\AttachmentState;
 use Hypertyr\Check\ResultTier;
 use Hypertyr\Check\CheckService;
 use Hypertyr\Check\CheckStatus;
+use Hypertyr\Check\CheckSubmission;
 
 final class WizardChecks {
 
@@ -32,11 +33,11 @@ final class WizardChecks {
 	private const LOCK_SECONDS       = 300;
 	private const ADVANCE_PER_READ   = 2;
 	private const RETRY_DELAY        = 60;
-	private const GIVE_UP_DAYS       = 1;
 
 	public static function can_queue( int $attachment_id ): bool {
 		return AttachmentState::is_supported_image( $attachment_id )
 			&& ! self::is_requested( $attachment_id )
+			&& ! CheckSubmission::is_waiting( $attachment_id )
 			&& array() === AttachmentState::test( $attachment_id );
 	}
 
@@ -99,30 +100,27 @@ final class WizardChecks {
 	}
 
 	private static function run_claimed( int $attachment_id ): void {
-		if ( array() !== AttachmentState::test( $attachment_id ) ) {
+		if ( CheckSubmission::is_waiting( $attachment_id ) || array() !== AttachmentState::test( $attachment_id ) || ! self::is_requested( $attachment_id ) ) {
 			return;
 		}
 		if ( WizardImage::is_inspecting( $attachment_id ) ) {
 			WizardImage::inspect( UploadInspection::create(), $attachment_id );
 		}
 		if ( WizardImage::is_inspecting( $attachment_id ) ) {
-			self::retry_or_fail( $attachment_id, self::RETRY_DELAY );
+			Jobs::retry_wizard_check( $attachment_id, self::RETRY_DELAY );
 			return;
 		}
 		try {
 			self::start( $attachment_id );
 		} catch ( ApiError $error ) {
-			if ( $error->is_transient() ) {
-				self::retry_or_fail( $attachment_id, max( self::RETRY_DELAY, $error->retry_after ) );
+			if ( $error->asks_to_wait() ) {
+				Jobs::retry_wizard_check( $attachment_id, min( CheckSubmission::LONGEST_WAIT, max( self::RETRY_DELAY, $error->retry_after ) ) );
 				return;
 			}
-			if ( ApiError::QUOTA === $error->detail ) {
-				self::used_up();
-			}
-			update_post_meta( $attachment_id, self::META, ApiError::QUOTA === $error->detail ? self::SHORTFALL : self::FAILED );
+			self::refused( $attachment_id, $error );
 		} catch ( LabelError | CopyChanged $error ) {
-			if ( $error instanceof CopyChanged || AttachmentWrite::BUSY === $error->reason ) {
-				self::retry_or_fail( $attachment_id, self::RETRY_DELAY );
+			if ( $error instanceof LabelError && AttachmentWrite::BUSY === $error->reason ) {
+				Jobs::retry_wizard_check( $attachment_id, self::RETRY_DELAY );
 				return;
 			}
 			update_post_meta( $attachment_id, self::META, self::FAILED );
@@ -134,7 +132,7 @@ final class WizardChecks {
 		if ( self::QUEUED !== $mark ) {
 			return $mark;
 		}
-		$test   = CheckService::give_up_if_overdue( $attachment_id );
+		$test   = AttachmentState::test( $attachment_id );
 		$status = CheckStatus::of( $test );
 		if ( null === $status || $status->is_pending() ) {
 			return self::RUNNING;
@@ -168,15 +166,14 @@ final class WizardChecks {
 		CheckOffer::hold();
 	}
 
-	private static function retry_or_fail( int $attachment_id, int $delay ): void {
-		$raw       = get_post_meta( $attachment_id, self::REQUESTED_META, true );
-		$requested = is_int( $raw ) || is_numeric( $raw ) ? (int) $raw : 0;
-		$since     = $requested ? $requested : (int) get_post_time( 'U', true, $attachment_id );
-		if ( $since < time() - self::GIVE_UP_DAYS * DAY_IN_SECONDS ) {
-			update_post_meta( $attachment_id, self::META, self::FAILED );
+	public static function refused( int $attachment_id, ApiError $error ): void {
+		if ( ! self::is_requested( $attachment_id ) ) {
 			return;
 		}
-		Jobs::retry_wizard_check( $attachment_id, $delay );
+		if ( ApiError::QUOTA === $error->detail ) {
+			self::used_up();
+		}
+		update_post_meta( $attachment_id, self::META, ApiError::QUOTA === $error->detail ? self::SHORTFALL : self::FAILED );
 	}
 
 	private static function mark( int $attachment_id ): ?string {

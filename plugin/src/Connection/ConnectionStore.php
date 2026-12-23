@@ -31,15 +31,29 @@ final class ConnectionStore {
 	}
 
 	public function save_key( SiteKey $key, Account $account, ConnectionMethod $method ): void {
+		$this->write( self::record( $key, $account, $method ) );
+	}
+
+	// Because the account is unknown, grace starts without paid features.
+	public function save_unconfirmed( SiteKey $key, Account $account, ConnectionMethod $method ): void {
 		$this->write(
 			array(
-				'key'          => Crypto::seal( $key->value ),
-				'home'         => get_option( 'home' ),
-				'site'         => $account->to_array(),
-				'method'       => $method->value,
-				'connected_at' => time(),
-				'checked_at'   => time(),
-			)
+				'checked_at'    => 0,
+				'failing_since' => time(),
+				'unconfirmed'   => true,
+			) + self::record( $key, $account, $method )
+		);
+	}
+
+	/** @return array<string, mixed> */
+	private static function record( SiteKey $key, Account $account, ConnectionMethod $method ): array {
+		return array(
+			'key'          => Crypto::seal( $key->value ),
+			'home'         => get_option( 'home' ),
+			'site'         => $account->to_array(),
+			'method'       => $method->value,
+			'connected_at' => time(),
+			'checked_at'   => time(),
 		);
 	}
 }

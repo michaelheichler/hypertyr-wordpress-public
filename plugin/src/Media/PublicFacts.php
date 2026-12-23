@@ -96,11 +96,12 @@ final class PublicFacts {
 		if ( null === $state ) {
 			return null;
 		}
+		[ $downloads, $restricted ] = self::downloads( $attachment_id );
+
 		$popover       = Config::get()['popover'] ?? null;
 		$texts         = is_array( $popover ) ? $popover : array();
 		$verified_pill = $state->placement['verified_pill'] ?? null;
 		$checked       = null !== $verified_pill || ! empty( $state->placement['detect'] );
-		$downloads     = self::downloads( $attachment_id );
 		$detect_attr   = is_string( $texts['attribution_tyrdetect'] ?? null ) ? $texts['attribution_tyrdetect'] : '';
 		$free_hint     = is_string( $texts['free_hint'] ?? null ) ? $texts['free_hint'] : '';
 		$facts         = array(
@@ -118,6 +119,12 @@ final class PublicFacts {
 			'hint'           => $this->account->can( 'tests' ) ? '' : $free_hint,
 			'render_version' => RenderVersion::get( $attachment_id ),
 		);
+		if ( null === $downloads['big'] && null !== $downloads['small'] ) {
+			$facts['download_names']['small'] = DownloadRendition::download_names( $state )['small'];
+		}
+		if ( $restricted ) {
+			$facts['download_restricted'] = true;
+		}
 		return array(
 			$facts,
 			$this->label_items( $attachment_id, $state->applied_at ),
@@ -141,16 +148,21 @@ final class PublicFacts {
 	}
 
 	/**
-	 * @return array{big: ?string, small: ?string}
+	 * @return array{array{big: ?string, small: ?string}, bool}
 	 */
 	private static function downloads( int $attachment_id ): array {
-		if ( ! Authorship::downloadable( $attachment_id ) || ! self::is_public( $attachment_id, require_unprotected: true ) ) {
-			return self::NO_DOWNLOADS;
+		if ( ! Authorship::downloadable( $attachment_id ) ) {
+			return array( self::NO_DOWNLOADS, false );
 		}
-		return array(
+		if ( ! self::is_public( $attachment_id, require_unprotected: true ) ) {
+			return array( self::NO_DOWNLOADS, true );
+		}
+		$downloads  = array(
 			'big'   => DownloadRendition::url( $attachment_id ),
 			'small' => DownloadRendition::small_url( $attachment_id ),
 		);
+		$restricted = null === $downloads['big'] && null !== DownloadRendition::path( $attachment_id );
+		return array( $downloads, $restricted );
 	}
 
 	public static function can_view( int $attachment_id ): bool {
@@ -183,6 +195,7 @@ final class PublicFacts {
 	 * @return array<string, mixed>
 	 */
 	private static function withdrawn( array $facts, array $withdrawal ): array {
+		unset( $facts['download_restricted'] );
 		return array_merge(
 			$facts,
 			array(

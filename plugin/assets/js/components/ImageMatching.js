@@ -4,6 +4,7 @@ import { Button, Notice } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { matchImage } from '../lib/api';
 import { reviewAgain } from '../lib/matchingPreview';
+import { excludedImages } from '../lib/matchingText';
 import MatchingPlan, {
 	useMatchingFocus,
 	useMatchingRequest,
@@ -16,12 +17,22 @@ function MatchingStatus( { snapshot } ) {
 	return (
 		<p role="status">
 			{ snapshot.fingerprint_ready
-				? __( 'Fingerprint ready', 'hypertyr' )
-				: __( 'No fingerprint yet', 'hypertyr' ) }
-			{ ' · ' }
-			{ __( 'Indexed images', 'hypertyr' ) }
-			{ ': ' }
-			{ snapshot.indexed_candidates_count }
+				? sprintf(
+						/* translators: Keep %d because it shows the number of indexed images. */
+						__(
+							'Fingerprint ready · Indexed images: %d',
+							'hypertyr'
+						),
+						snapshot.indexed_candidates_count
+					)
+				: sprintf(
+						/* translators: Keep %d because it shows the number of indexed images. */
+						__(
+							'No fingerprint yet · Indexed images: %d',
+							'hypertyr'
+						),
+						snapshot.indexed_candidates_count
+					) }
 			{ snapshot.stale && (
 				<>
 					<br />
@@ -45,32 +56,30 @@ function ComparisonSummary( { plan, canCompare } ) {
 		? __(
 				'hypertyr will receive this image to create a fingerprint and compare it with indexed fingerprints.',
 				'hypertyr'
-		  )
+			)
 		: __(
 				'hypertyr will compare saved fingerprints. If the fingerprint expires, hypertyr may receive this image to replace it.',
 				'hypertyr'
-		  );
+			);
 	return (
 		<>
 			<p>
-				{ __( 'Images to compare', 'hypertyr' ) }
-				{ ': ' }
-				{ plan.compared_count }
+				{ sprintf(
+					/* translators: Keep %d because it shows the number of images to compare. */
+					__( 'Images to compare: %d', 'hypertyr' ),
+					plan.compared_count
+				) }
 			</p>
 			<p>
 				{ ! canCompare
 					? __(
 							'No images are available for comparison. Add fingerprints in Settings first.',
 							'hypertyr'
-					  )
+						)
 					: description }
 			</p>
 			{ plan.excluded?.length > 0 && (
-				<p>
-					{ __( 'Excluded images', 'hypertyr' ) }
-					{ ': ' }
-					{ plan.excluded.length }
-				</p>
+				<p>{ excludedImages( plan.excluded.length ) }</p>
 			) }
 		</>
 	);

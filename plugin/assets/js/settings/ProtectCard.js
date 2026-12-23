@@ -81,11 +81,11 @@ const declareHelp = ( connection ) => {
 		? __(
 				'Signed declarations are unavailable right now for this site.',
 				'hypertyr'
-		  )
+			)
 		: __(
 				'Free signing requires a public HTTPS address for this site.',
 				'hypertyr'
-		  );
+			);
 };
 
 function DownloadProtectionBlock( { value, onChange } ) {
@@ -179,7 +179,7 @@ const savedMessage = ( applied ) =>
 		? __(
 				'The protection settings are saved. Labelled images update in the background.',
 				'hypertyr'
-		  )
+			)
 		: __( 'The protection settings are saved.', 'hypertyr' );
 
 function ProtectionSave( { draft, state, training, downloads } ) {

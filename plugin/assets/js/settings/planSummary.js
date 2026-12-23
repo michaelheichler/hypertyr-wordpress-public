@@ -104,7 +104,7 @@ export function productCoverage( state ) {
 				? __(
 						'Signed declarations and AI training protection',
 						'hypertyr'
-				  )
+					)
 				: declaration,
 			...protectRowState( state ),
 		},

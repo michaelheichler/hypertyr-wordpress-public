@@ -28,10 +28,11 @@ final class WizardSession {
 		}
 		$raw_started = $stored['started_at'] ?? 0;
 		$started_at  = is_int( $raw_started ) || is_numeric( $raw_started ) ? (int) $raw_started : 0;
-		if ( $started_at <= time() - self::LIFETIME ) {
+		$session     = new self( $user_id, $stored['id'], $started_at );
+		if ( $started_at <= time() - self::LIFETIME && ! array_filter( $session->image_ids(), static fn ( int $id ): bool => WizardChecks::RUNNING === WizardChecks::state( $id ) ) ) {
 			return null;
 		}
-		return new self( $user_id, $stored['id'], $started_at );
+		return $session;
 	}
 
 	// Hide the pin when inactive because the Unlabelled filter replaces it.

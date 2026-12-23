@@ -170,7 +170,7 @@ function serviceDetails( service, connection = {} ) {
 			: __(
 					'The hypertyr service is currently unreachable.',
 					'hypertyr'
-			  );
+				);
 	}
 	return { status, conn, configuration, verifiedText, health, copy };
 }

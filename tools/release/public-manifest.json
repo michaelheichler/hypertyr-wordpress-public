@@ -118,6 +118,7 @@
       "assets/dist/.craft-rules.yml",
       "composer.json",
       "composer.lock",
+      "eslint.config.cjs",
       "jest.config.cjs",
       "node_modules",
       "package-lock.json",

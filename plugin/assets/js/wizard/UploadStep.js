@@ -73,12 +73,12 @@ const preselectedText = ( kind, source ) =>
 				__( 'C2PA names %2$s, so %1$s is preselected.', 'hypertyr' ),
 				kind.title,
 				source
-		  )
+			)
 		: sprintf(
 				/* translators:because word order varies, %s holds the Label name */
 				__( 'The embedded provenance preselects %s.', 'hypertyr' ),
 				kind.title
-		  );
+			);
 
 function Detail( { row, status } ) {
 	if ( status === STATUS.failed ) {

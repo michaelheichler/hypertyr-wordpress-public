@@ -152,21 +152,21 @@ const officialDescription = ( verifiedPill, published ) => {
 			? __(
 					'The Verified pill shows the Result and carries the QR code and the Certificate link.',
 					'hypertyr'
-			  )
+				)
 			: __(
 					'The Verified pill shows the Result, and its Certificate stays private.',
 					'hypertyr'
-			  );
+				);
 	}
 	return published
 		? __(
 				'This Label comes from the Result and carries the QR code and the Certificate link.',
 				'hypertyr'
-		  )
+			)
 		: __(
 				'This Label comes from the Result, and its Certificate stays private.',
 				'hypertyr'
-		  );
+			);
 };
 
 // Because the picker card shows the checked pill the image gets back, in the site wording.
@@ -276,7 +276,7 @@ export const verifiedPillMislabelText = (
 					'hypertyr'
 				),
 				title
-		  )
+			)
 		: sprintf(
 				/* translators:because word order varies, %s holds the Label name */
 				__(
@@ -284,5 +284,5 @@ export const verifiedPillMislabelText = (
 					'hypertyr'
 				),
 				title
-		  );
+			);
 };

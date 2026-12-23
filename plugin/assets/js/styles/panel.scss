@@ -4,6 +4,20 @@
 @use "picker-states";
 @use "switch";
 @use "protect-note";
+@use "wizard";
+
+// Because the media library places its own modal above the admin overlay.
+.components-modal__screen-overlay.hypertyr-check-overlay {
+	z-index: 160001;
+}
+
+.hypertyr-check-dialog .hypertyr-wizard__band {
+	flex-wrap: wrap;
+}
+
+.hypertyr-check-dialog .hypertyr-wizard-image__thumb img {
+	object-fit: contain;
+}
 
 .compat-field-hypertyr {
 

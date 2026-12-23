@@ -40,26 +40,31 @@ msgstr ""
 msgid "https://hypertyr.de/"
 msgstr ""
 
-#: src/Admin/Chips.php:31
+#: src/Admin/Chips.php:32
 msgid "Contradicts provenance"
 msgstr ""
 
-#: src/Admin/Chips.php:34
+#: src/Admin/Chips.php:35
 msgid "No Label"
 msgstr ""
 
-#: src/Admin/Chips.php:52
+#: src/Admin/Chips.php:53
 msgid "Label artwork unavailable"
 msgstr ""
 
-#: src/Admin/Chips.php:63
-#: assets/js/settings/RecentChecks.js:12
-#: assets/js/wizard/ImageCard.js:207
+#: src/Admin/Chips.php:64
+#: assets/js/lib/checkQueue.js:5
+msgid "Please wait while your check is in the queue."
+msgstr ""
+
+#: src/Admin/Chips.php:67
+#: assets/js/settings/RecentChecks.js:16
+#: assets/js/wizard/ImageCard.js:223
 msgid "Check running"
 msgstr ""
 
-#: src/Admin/Chips.php:66
-#: assets/js/settings/RecentChecks.js:15
+#: src/Admin/Chips.php:70
+#: assets/js/settings/RecentChecks.js:20
 msgid "Check failed"
 msgstr ""
 
@@ -71,7 +76,7 @@ msgstr ""
 #: src/Admin/LabelFilter.php:82
 #: assets/js/lib/unlabelledFilter.js:18
 #: assets/js/wizard/DoneStep.js:21
-#: assets/js/wizard/DoneStep.js:132
+#: assets/js/wizard/DoneStep.js:134
 msgid "Unlabelled"
 msgstr ""
 
@@ -101,8 +106,9 @@ msgid "Remove Label"
 msgstr ""
 
 #: src/Admin/MediaLibrary.php:77
-#: assets/js/components/TestSection.js:72
-#: assets/js/components/TestSection.js:431
+#: assets/js/components/TestSection.js:390
+#: assets/js/wizard/CheckDialog.js:43
+#: assets/js/wizard/CheckDialog.js:81
 msgid "Run Check"
 msgstr ""
 
@@ -111,21 +117,21 @@ msgid "Download EU AI Act PDF"
 msgstr ""
 
 #. because word order varies, %d holds the count of unchecked images
-#: src/Admin/MediaLibrary.php:154
+#: src/Admin/MediaLibrary.php:155
 #, php-format
 msgid "%d image has no Label and Inspection suggests none, so it was not checked. The image needs a Label first."
 msgid_plural "%d images have no Label and Inspection suggests none, so they were not checked. These images need a Label first."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/MediaLibrary.php:169
+#: src/Admin/MediaLibrary.php:170
 msgid "The queued work is done."
 msgstr ""
 
 #. locales reorder %1$d Labels and %2$d Checks because grammar differs
 #. because order varies, %1$d holds Labels, %2$d Checks
-#: src/Admin/MediaLibrary.php:173
-#: assets/js/media.js:177
+#: src/Admin/MediaLibrary.php:174
+#: assets/js/media.js:188
 #, php-format,js-format
 msgid "The queue is still running. %1$d Labels and %2$d Checks are waiting."
 msgstr ""
@@ -192,7 +198,7 @@ msgid "Verification overdue"
 msgstr ""
 
 #: src/Admin/NetworkOverview.php:124
-#: assets/js/components/StatusChip.js:29
+#: assets/js/components/StatusChip.js:31
 msgid "Reconnect required"
 msgstr ""
 
@@ -212,7 +218,7 @@ msgstr ""
 
 #: src/Admin/PdfDownload.php:41
 #: src/Admin/PdfDownload.php:44
-#: assets/js/components/TestSection.js:439
+#: assets/js/components/TestSection.js:398
 msgid "EU AI Act PDF"
 msgstr ""
 
@@ -368,102 +374,118 @@ msgstr ""
 msgid "Open hypertyr Overview"
 msgstr ""
 
-#: src/Api/ApiError.php:49
+#: src/Api/ApiError.php:68
 #: src/Protect/MatchingError.php:88
 msgid "The hypertyr service no longer accepts this site key, so the site needs a new connection."
 msgstr ""
 
-#: src/Api/ApiError.php:50
+#: src/Api/ApiError.php:69
 msgid "The site key lacks the permission for this action. A new connection that grants every requested permission adds it."
 msgstr ""
 
-#: src/Api/ApiError.php:51
+#: src/Api/ApiError.php:70
 msgid "The quota for this period is used up."
 msgstr ""
 
-#: src/Api/ApiError.php:53
+#: src/Api/ApiError.php:72
 msgid "This plan does not include image checks. You can request checks from hypertyr."
 msgstr ""
 
-#: src/Api/ApiError.php:54
+#: src/Api/ApiError.php:73
 #: src/Protect/MatchingError.php:86
 msgid "This site is not connected to hypertyr yet."
 msgstr ""
 
-#: src/Api/ApiError.php:55
+#: src/Api/ApiError.php:74
 msgid "CERT by hypertyr is still issuing this Certificate, which follows on its own."
 msgstr ""
 
-#: src/Api/ApiError.php:56
+#: src/Api/ApiError.php:75
 msgid "The Certificate already names another Chosen Label and stays unchanged."
 msgstr ""
 
-#: src/Api/ApiError.php:57
+#: src/Api/ApiError.php:76
 msgid "None of these images has a Check yet."
 msgstr ""
 
-#: src/Api/ApiError.php:58
-msgid "The hypertyr service is unreachable right now, and the plugin retries automatically."
+#: src/Api/ApiError.php:77
+#: assets/js/settings/Notices.js:41
+msgid "This account has no subscription or beta access. Labels work without signing in."
 msgstr ""
 
-#: src/Api/ApiError.php:59
+#: src/Api/ApiError.php:78
+#: assets/js/settings/Notices.js:34
+msgid "WordPress blocks connections from this site to hypertyr. The HTTP settings in wp-config.php need to allow app.hypertyr.de."
+msgstr ""
+
+#: src/Api/ApiError.php:79
+#: assets/js/settings/Notices.js:55
+msgid "The hypertyr service is unreachable right now. A new attempt is possible in a moment."
+msgstr ""
+
+#: src/Api/ApiError.php:80
 #: src/Jobs/RetryWindow.php:44
 msgid "The hypertyr service rejected the request."
 msgstr ""
 
 #. because plural forms vary, %d holds the wait in seconds
-#: src/Api/ApiError.php:67
+#: src/Api/ApiError.php:88
 #, php-format
 msgid "The hypertyr service asks for a pause. A new attempt is possible in %d second."
 msgid_plural "The hypertyr service asks for a pause. A new attempt is possible in %d seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Api/Client.php:244
+#: src/Api/Client.php:245
 msgid "The request payload could not be encoded as JSON."
 msgstr ""
 
-#: src/Api/Client.php:265
+#: src/Api/Client.php:266
 #: src/Protect/MatchingClient.php:183
 msgid "The hypertyr address must use https."
 msgstr ""
 
-#: src/Check/Certificates.php:146
+#: src/Check/Certificates.php:181
 msgid "The hypertyr service could not be reached."
 msgstr ""
 
 #: src/Check/CheckIdentity.php:25
-#: src/Wizard/WizardService.php:163
+#: src/Wizard/WizardService.php:195
 msgid "A newer Check replaced this Result."
 msgstr ""
 
-#: src/Check/CheckService.php:76
-#: assets/js/components/TestSection.js:43
+#: src/Check/CheckService.php:78
 msgid "Label the image before running a check."
 msgstr ""
 
-#: src/Check/CheckService.php:95
+#: src/Check/CheckService.php:97
+#: src/Wizard/WizardService.php:62
 msgid "Checks support JPEG, PNG and WebP images."
 msgstr ""
 
-#: src/Check/CheckService.php:98
+#: src/Check/CheckService.php:100
 #: src/Label/AttachmentWrite.php:178
 msgid "The image changed. Label it again before checking it."
 msgstr ""
 
-#: src/Check/CheckService.php:251
+#: src/Check/CheckService.php:227
 msgid "Only a finished Check receives a Certificate."
 msgstr ""
 
-#: src/Check/CheckService.php:269
+#: src/Check/CheckService.php:245
 msgid "The hypertyr service returned no Certificate number."
 msgstr ""
 
-#: src/Check/CheckSubmission.php:80
+#: src/Check/CheckSubmission.php:135
+#: src/Jobs/BulkJobRunner.php:76
+msgid "The image changed before the Check could start."
+msgstr ""
+
+#: src/Check/CheckSubmission.php:149
 msgid "The hypertyr service did not confirm the Check."
 msgstr ""
 
-#: src/Connection/OAuth.php:156
+#: src/Connection/OAuth.php:161
 msgid "Only administrators may connect this site."
 msgstr ""
 
@@ -471,204 +493,215 @@ msgstr ""
 msgid "This does not look like a hypertyr site key. Keys start with htyr_live_."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:220
+#: src/Frontend/Disclosure.php:219
 msgid "Certified"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:223
+#: src/Frontend/Disclosure.php:222
 msgid "Declared"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:359
+#: src/Frontend/Disclosure.php:343
 msgid "absent"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:360
+#: src/Frontend/Disclosure.php:344
 msgid "invalid"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:361
+#: src/Frontend/Disclosure.php:345
 msgid "unverified signer"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:362
+#: src/Frontend/Disclosure.php:346
 msgid "detected"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:363
+#: src/Frontend/Disclosure.php:347
 msgid "not detected"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:364
+#: src/Frontend/Disclosure.php:348
 msgid "not checked"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:372
+#: src/Frontend/Disclosure.php:356
 #: assets/js/settings/PopoverPreview.js:22
 msgid "C2PA (origin)"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:373
+#: src/Frontend/Disclosure.php:357
 msgid "hypertyr C2PA"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:375
+#: src/Frontend/Disclosure.php:359
 msgid "Signed self-declaration"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:376
+#: src/Frontend/Disclosure.php:360
 msgid "Technical details"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:377
+#: src/Frontend/Disclosure.php:361
 msgid "hypertyr CERT"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:378
+#: src/Frontend/Disclosure.php:362
 #: assets/js/settings/MarkSwitch.js:31
 msgid "hypertyr MARK"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:379
+#: src/Frontend/Disclosure.php:363
 msgid "C2PA signer"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:380
+#: src/Frontend/Disclosure.php:364
 #: assets/js/settings/PopoverPreview.js:27
 msgid "Labelled on"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:381
+#: src/Frontend/Disclosure.php:365
 #: assets/js/components/CheckSteps.js:8
 #: assets/js/settings/PopoverCard.js:12
 #: assets/js/settings/PopoverPreview.js:32
 msgid "Result"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:382
+#: src/Frontend/Disclosure.php:366
 #: assets/js/settings/PopoverCard.js:13
 #: assets/js/settings/PopoverPreview.js:37
 msgid "Signal strength"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:383
+#: src/Frontend/Disclosure.php:367
 #: assets/js/settings/PopoverPreview.js:42
 msgid "Checked on"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:384
+#: src/Frontend/Disclosure.php:368
 #: assets/js/settings/PopoverPreview.js:47
 msgid "Certificate number"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:385
+#: src/Frontend/Disclosure.php:369
 #: assets/js/settings/PopoverPreview.js:167
 msgid "View Certificate"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:386
+#: src/Frontend/Disclosure.php:370
 #: assets/js/settings/PopoverPreview.js:148
 msgid "Big"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:387
+#: src/Frontend/Disclosure.php:371
 #: assets/js/settings/PopoverPreview.js:152
 msgid "Small"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:388
+#: src/Frontend/Disclosure.php:372
+msgid "This image has no full-size download copy."
+msgstr ""
+
+#: src/Frontend/Disclosure.php:373
+msgid "The required image credit is missing."
+msgstr ""
+
+#: src/Frontend/Disclosure.php:374
+msgid "Access to the full-size download is restricted."
+msgstr ""
+
+#: src/Frontend/Disclosure.php:375
 #: assets/js/settings/PopoverPreview.js:159
 msgid "The site offers no download of this image."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:389
-#: assets/js/wizard/UploadWizard.js:96
+#: src/Frontend/Disclosure.php:376
+#: assets/js/wizard/WizardFrame.js:32
 msgid "Close"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:390
+#: src/Frontend/Disclosure.php:377
 msgid "Image provenance"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:391
+#: src/Frontend/Disclosure.php:378
 msgid "QR code that opens the public Certificate"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:392
+#: src/Frontend/Disclosure.php:379
 msgid "The QR code opens the signed Certificate on another device."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:393
+#: src/Frontend/Disclosure.php:380
 #: assets/js/components/UnisonoPassport.js:45
 msgid "File & metadata"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:394
+#: src/Frontend/Disclosure.php:381
 #: assets/js/components/UnisonoPassport.js:73
 msgid "Authenticity passport"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:395
+#: src/Frontend/Disclosure.php:382
 msgid "Checked by"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:396
+#: src/Frontend/Disclosure.php:383
 msgid "Analysis & metadata"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:397
+#: src/Frontend/Disclosure.php:384
 msgid "Certificate & provenance details"
 msgstr ""
 
 #. because word order varies, %d holds the passport check count
-#: src/Frontend/Disclosure.php:399
+#: src/Frontend/Disclosure.php:386
 #, php-format
 msgid "%d checks"
 msgstr ""
 
 #. because word order varies, %d holds the detail count
-#: src/Frontend/Disclosure.php:401
+#: src/Frontend/Disclosure.php:388
 #, php-format
 msgid "%d details"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:402
+#: src/Frontend/Disclosure.php:389
 msgid "Loading provenance details…"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:403
+#: src/Frontend/Disclosure.php:390
 msgid "The provenance details could not be loaded."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:404
+#: src/Frontend/Disclosure.php:391
 #: assets/js/components/StepFailureNotice.js:20
 #: assets/js/settings/OverviewView.js:92
 msgid "Try again"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:405
-#: assets/js/settings/ConnectCard.js:143
+#: src/Frontend/Disclosure.php:392
 #: assets/js/settings/PopoverPreview.js:276
 msgid "opens in a new tab"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:406
+#: src/Frontend/Disclosure.php:393
 msgid "Direct saving is protected. Download Big or Small for the labelled copy."
 msgstr ""
 
-#: src/Frontend/Disclosure.php:407
+#: src/Frontend/Disclosure.php:394
 msgid "Direct saving is protected. Downloads are disabled for this image."
 msgstr ""
 
 #. because word order varies, %s holds the withdrawal date
-#: src/Frontend/Disclosure.php:409
-#: assets/js/components/TestSection.js:140
+#: src/Frontend/Disclosure.php:396
+#: assets/js/components/TestSection.js:89
 #, php-format,js-format
 msgid "Publication withdrawn on %s"
 msgstr ""
 
-#: src/Frontend/Disclosure.php:410
-#: assets/js/components/TestSection.js:143
+#: src/Frontend/Disclosure.php:397
+#: assets/js/components/TestSection.js:92
 msgid "Publication withdrawn"
 msgstr ""
 
@@ -722,10 +755,6 @@ msgstr ""
 msgid "The image metadata declares an AI source, so an AI Label is recommended."
 msgstr ""
 
-#: src/Jobs/BulkJobRunner.php:74
-msgid "The image changed before the Check could start."
-msgstr ""
-
 #: src/Jobs/CreditRenderJobs.php:123
 msgid "The download copy could not be updated automatically."
 msgstr ""
@@ -748,7 +777,7 @@ msgid "The C2PA signature is missing."
 msgstr ""
 
 #: src/Label/ChosenLabels.php:45
-#: src/Wizard/WizardService.php:184
+#: src/Wizard/WizardService.php:216
 msgid "This Result offers other Labels."
 msgstr ""
 
@@ -864,7 +893,7 @@ msgstr ""
 
 #. because word order varies, %s holds the Label name
 #: src/Label/VerifiedPills.php:161
-#: assets/js/components/TestSection.js:172
+#: assets/js/components/TestSection.js:121
 #: assets/js/wizard/CheckResult.js:99
 #, php-format,js-format
 msgid "The Verified pill replaces the %s Label."
@@ -1070,11 +1099,11 @@ msgstr ""
 msgid "WordPress could not move an existing download into private storage. A public link may still work."
 msgstr ""
 
-#: src/Rest/AttachmentController.php:113
+#: src/Rest/AttachmentController.php:115
 msgid "One save either restores the hypertyr Label or sets another Label."
 msgstr ""
 
-#: src/Rest/AttachmentController.php:136
+#: src/Rest/AttachmentController.php:138
 msgid "The request names neither a Label nor a size."
 msgstr ""
 
@@ -1099,11 +1128,11 @@ msgstr ""
 msgid "This image carries no hypertyr Label."
 msgstr ""
 
-#: src/Rest/SiteController.php:65
+#: src/Rest/SiteController.php:66
 msgid "The site is connected via hypertyr login. Disconnect first before entering a Site key."
 msgstr ""
 
-#: src/Rest/SiteController.php:171
+#: src/Rest/SiteController.php:179
 msgid "Your plan does not include this setting."
 msgstr ""
 
@@ -1115,24 +1144,25 @@ msgstr ""
 msgid "The Label is unknown."
 msgstr ""
 
-#: src/Wizard/CheckOffer.php:72
+#: src/Wizard/CheckOffer.php:75
+#: assets/js/wizard/CheckDialog.js:119
 msgid "This image has no Check on offer."
 msgstr ""
 
-#: src/Wizard/CheckOffer.php:91
+#: src/Wizard/CheckOffer.php:104
 msgid "Checks run through a hypertyr Account."
 msgstr ""
 
-#: src/Wizard/CheckOffer.php:94
+#: src/Wizard/CheckOffer.php:107
 msgid "The site settings keep Checks for other roles."
 msgstr ""
 
-#: src/Wizard/CheckOffer.php:100
+#: src/Wizard/CheckOffer.php:113
 #: assets/js/components/CheckOption.js:21
 msgid "The Quota for this month has no Checks left."
 msgstr ""
 
-#: src/Wizard/WizardService.php:148
+#: src/Wizard/WizardService.php:180
 msgid "The image copy changed."
 msgstr ""
 
@@ -1142,7 +1172,7 @@ msgstr ""
 
 #: assets/js/components/CheckOption.js:56
 #: assets/js/components/CheckOption.js:67
-#: assets/js/components/TestSection.js:458
+#: assets/js/components/TestSection.js:419
 msgid "Verification with DETECT by hypertyr"
 msgstr ""
 
@@ -1158,16 +1188,16 @@ msgstr ""
 msgid "Check progress"
 msgstr ""
 
-#: assets/js/components/CurrentLabel.js:79
+#: assets/js/components/CurrentLabel.js:81
 msgid "The Invisible Watermark failed."
 msgstr ""
 
-#: assets/js/components/CurrentLabel.js:85
+#: assets/js/components/CurrentLabel.js:87
 msgid "The Invisible Watermark is pending, and the plugin retries automatically."
 msgstr ""
 
 #. because word order varies, %s holds the mark ID
-#: assets/js/components/CurrentLabel.js:93
+#: assets/js/components/CurrentLabel.js:95
 #, js-format
 msgid "Invisible Watermark %s"
 msgstr ""
@@ -1202,68 +1232,65 @@ msgstr ""
 msgid "Image #%d"
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:14
+#: assets/js/components/ImageMatching.js:15
 msgid "Showing saved matches."
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:15
+#: assets/js/components/ImageMatching.js:16
 msgid "No matches found."
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:19
-msgid "Fingerprint ready"
-msgstr ""
-
-#: assets/js/components/ImageMatching.js:20
-msgid "No fingerprint yet"
-msgstr ""
-
+#. Keep %d because it shows the number of indexed images.
 #: assets/js/components/ImageMatching.js:22
-msgid "Indexed images"
+#, js-format
+msgid "Fingerprint ready · Indexed images: %d"
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:28
+#. Keep %d because it shows the number of indexed images.
+#: assets/js/components/ImageMatching.js:30
+#, js-format
+msgid "No fingerprint yet · Indexed images: %d"
+msgstr ""
+
+#: assets/js/components/ImageMatching.js:39
 msgid "Saved matches may be out of date."
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:35
+#: assets/js/components/ImageMatching.js:46
 msgid "No images were compared."
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:45
+#: assets/js/components/ImageMatching.js:56
 msgid "hypertyr will receive this image to create a fingerprint and compare it with indexed fingerprints."
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:49
+#: assets/js/components/ImageMatching.js:60
 msgid "hypertyr will compare saved fingerprints. If the fingerprint expires, hypertyr may receive this image to replace it."
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:56
-msgid "Images to compare"
+#. Keep %d because it shows the number of images to compare.
+#: assets/js/components/ImageMatching.js:69
+#, js-format
+msgid "Images to compare: %d"
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:62
+#: assets/js/components/ImageMatching.js:75
 msgid "No images are available for comparison. Add fingerprints in Settings first."
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:70
-#: assets/js/settings/FingerprintBatch.js:27
-msgid "Excluded images"
-msgstr ""
-
-#: assets/js/components/ImageMatching.js:112
-#: assets/js/components/MatchingPlan.js:123
-#: assets/js/settings/FingerprintBatch.js:170
+#: assets/js/components/ImageMatching.js:121
+#: assets/js/components/MatchingPlan.js:129
+#: assets/js/settings/FingerprintBatch.js:168
 msgid "Image matching"
 msgstr ""
 
 #. %d identifies the attachment because several reviews can appear on one page.
-#: assets/js/components/ImageMatching.js:123
+#: assets/js/components/ImageMatching.js:132
 #, js-format
 msgid "Cancel matching for image #%d"
 msgstr ""
 
-#: assets/js/components/ImageMatching.js:144
+#: assets/js/components/ImageMatching.js:153
 msgid "Preview image matching"
 msgstr ""
 
@@ -1302,7 +1329,7 @@ msgstr ""
 
 #: assets/js/components/LabelSection.js:402
 #: assets/js/settings/AuthorshipCard.js:17
-#: assets/js/wizard/ImageCard.js:61
+#: assets/js/wizard/ImageCard.js:62
 msgid "Content Creator"
 msgstr ""
 
@@ -1317,7 +1344,7 @@ msgid "Size, percent of the image width"
 msgstr ""
 
 #: assets/js/components/MatchingPlan.js:53
-#: assets/js/settings/FingerprintBatch.js:126
+#: assets/js/settings/FingerprintBatch.js:124
 #: assets/js/settings/useFingerprintBatch.js:110
 msgid "Choose a smaller selection within the batch limit."
 msgstr ""
@@ -1326,39 +1353,45 @@ msgstr ""
 msgid "Could not complete the matching request."
 msgstr ""
 
-#: assets/js/components/MatchingPlan.js:80
-msgid "Estimated quota cost"
+#. Keep %s because it shows the estimated cost or the unavailable message.
+#: assets/js/components/MatchingPlan.js:82
+#, js-format
+msgid "Estimated quota cost: %s"
 msgstr ""
 
-#: assets/js/components/MatchingPlan.js:82
-#: assets/js/components/MatchingPlan.js:86
-#: assets/js/settings/FingerprintBatch.js:37
+#: assets/js/components/MatchingPlan.js:83
+#: assets/js/components/MatchingPlan.js:89
+#: assets/js/settings/FingerprintBatch.js:38
 #: assets/js/settings/StatusView.js:165
 msgid "Unavailable"
 msgstr ""
 
-#: assets/js/components/MatchingPlan.js:84
-msgid "Remaining quota"
+#. Keep %s because it shows the remaining quota or the unavailable message.
+#: assets/js/components/MatchingPlan.js:88
+#, js-format
+msgid "Remaining quota: %s"
 msgstr ""
 
-#: assets/js/components/MatchingPlan.js:90
-msgid "Quota resets"
+#. Keep %s because it shows the date when the quota resets.
+#: assets/js/components/MatchingPlan.js:96
+#, js-format
+msgid "Quota resets: %s"
 msgstr ""
 
-#: assets/js/components/MatchingPlan.js:98
+#: assets/js/components/MatchingPlan.js:104
 msgid "Insufficient quota for this request."
 msgstr ""
 
-#: assets/js/components/MatchingPlan.js:144
+#: assets/js/components/MatchingPlan.js:150
 msgid "Confirm and send to hypertyr"
 msgstr ""
 
-#: assets/js/components/MatchingPlan.js:153
-#: assets/js/components/TestSection.js:79
-#: assets/js/components/TestSection.js:201
-#: assets/js/media.js:107
+#: assets/js/components/MatchingPlan.js:159
+#: assets/js/components/TestSection.js:150
+#: assets/js/media.js:112
 #: assets/js/settings/ApplyChoice.js:48
 #: assets/js/settings/RemoveCard.js:40
+#: assets/js/wizard/CheckDialog.js:73
 msgid "Cancel"
 msgstr ""
 
@@ -1448,7 +1481,7 @@ msgid "A site administrator can connect this site to hypertyr."
 msgstr ""
 
 #: assets/js/components/ServiceLock.js:37
-#: assets/js/settings/ConnectCard.js:206
+#: assets/js/settings/ConnectCard.js:208
 #: assets/js/settings/Welcome.js:111
 msgid "Connect with hypertyr"
 msgstr ""
@@ -1463,11 +1496,11 @@ msgstr ""
 msgid "Retrying the connection to hypertyr until %s"
 msgstr ""
 
-#: assets/js/components/StatusChip.js:33
+#: assets/js/components/StatusChip.js:36
 msgid "Services paused"
 msgstr ""
 
-#: assets/js/components/StatusChip.js:38
+#: assets/js/components/StatusChip.js:41
 msgid "Labels without an Account"
 msgstr ""
 
@@ -1475,69 +1508,65 @@ msgstr ""
 msgid "Use"
 msgstr ""
 
-#: assets/js/components/TestSection.js:71
-msgid "Keep Label and run Check"
-msgstr ""
-
 #. because word order varies, %s holds High or Medium
-#: assets/js/components/TestSection.js:101
+#: assets/js/components/TestSection.js:50
 #: assets/js/wizard/CheckResult.js:32
 #, js-format
 msgid "Signal strength %s"
 msgstr ""
 
-#: assets/js/components/TestSection.js:113
+#: assets/js/components/TestSection.js:62
 #: assets/js/wizard/CheckResult.js:89
 msgid "The image shows moderate synthetic traces."
 msgstr ""
 
-#: assets/js/components/TestSection.js:127
+#: assets/js/components/TestSection.js:76
 msgid "The Verified pill is applied."
 msgstr ""
 
-#: assets/js/components/TestSection.js:146
+#: assets/js/components/TestSection.js:95
 msgid "The image keeps its Label without the Verified pill."
 msgstr ""
 
-#: assets/js/components/TestSection.js:190
+#: assets/js/components/TestSection.js:139
 msgid "Replace Label and apply Verified pill"
 msgstr ""
 
-#: assets/js/components/TestSection.js:194
-#: assets/js/components/TestSection.js:302
+#: assets/js/components/TestSection.js:143
+#: assets/js/components/TestSection.js:251
 msgid "Apply Verified pill"
 msgstr ""
 
-#: assets/js/components/TestSection.js:238
+#: assets/js/components/TestSection.js:187
 #: assets/js/settings/DataCard.js:63
 msgid "Copied"
 msgstr ""
 
-#: assets/js/components/TestSection.js:239
+#: assets/js/components/TestSection.js:188
 msgid "Copy link"
 msgstr ""
 
-#: assets/js/components/TestSection.js:279
+#: assets/js/components/TestSection.js:228
 msgid "The image changed after this Check, so the Verified pill is hidden. A new Check shows it again."
 msgstr ""
 
-#: assets/js/components/TestSection.js:308
+#: assets/js/components/TestSection.js:257
 msgid "Open Certificate"
 msgstr ""
 
-#: assets/js/components/TestSection.js:409
+#: assets/js/components/TestSection.js:367
 msgid "DETECT by hypertyr is checking this image."
 msgstr ""
 
-#: assets/js/components/TestSection.js:430
+#: assets/js/components/TestSection.js:389
 msgid "Check again"
 msgstr ""
 
-#: assets/js/components/TestSection.js:455
+#: assets/js/components/TestSection.js:416
 msgid "Check"
 msgstr ""
 
-#: assets/js/components/TestSection.js:478
+#: assets/js/components/TestSection.js:439
 msgid "The Check did not finish, and a new Check is possible."
 msgstr ""
 
@@ -1627,6 +1656,24 @@ msgstr ""
 msgid "C2PA names an AI generator, which contradicts %s."
 msgstr ""
 
+#. Keep %d because it shows the number of selected images.
+#: assets/js/lib/matchingText.js:7
+#, js-format
+msgid "Selected images: %d"
+msgstr ""
+
+#. Keep %d because it shows the number of excluded images.
+#: assets/js/lib/matchingText.js:14
+#, js-format
+msgid "Excluded images: %d"
+msgstr ""
+
+#. Keep both placeholders because %1$d identifies the image and %2$s explains the exclusion.
+#: assets/js/lib/matchingText.js:21
+#, js-format
+msgid "#%1$d · %2$s"
+msgstr ""
+
 #. because word order varies, %d holds the price in credits
 #: assets/js/lib/quotaText.js:12
 #, js-format
@@ -1694,6 +1741,7 @@ msgid "CERT by hypertyr signs every Result as a Certificate and adds a QR code t
 msgstr ""
 
 #: assets/js/lib/services.js:71
+#: assets/js/settings/Notices.js:48
 msgid "The plugin cannot reach hypertyr and retries on its own."
 msgstr ""
 
@@ -1718,14 +1766,20 @@ msgid "Images beyond the Quota stay unchecked."
 msgstr ""
 
 #: assets/js/media.js:101
+#: assets/js/wizard/ImageCard.js:89
+msgid "Publish Certificate"
+msgstr ""
+
+#: assets/js/media.js:106
 msgid "Run Checks"
 msgstr ""
 
-#: assets/js/media.js:145
+#: assets/js/media.js:150
+#: assets/js/wizard/CheckDialog.js:129
 msgid "The Quota could not be loaded. Checks were not started."
 msgstr ""
 
-#: assets/js/media.js:171
+#: assets/js/media.js:182
 msgid "The queued work is done. A reload of the page shows every Label and Result."
 msgstr ""
 
@@ -1754,7 +1808,7 @@ msgstr ""
 #: assets/js/settings/settingsGroups.js:61
 #: assets/js/settings/UploadWizardCard.js:17
 #: assets/js/wizard/UploaderReturn.js:15
-#: assets/js/wizard/UploadWizard.js:87
+#: assets/js/wizard/WizardFrame.js:23
 msgid "Upload Wizard"
 msgstr ""
 
@@ -1839,7 +1893,6 @@ msgstr ""
 #: assets/js/settings/planSummary.js:72
 #: assets/js/settings/ProtectCard.js:54
 #: assets/js/settings/ProtectCard.js:60
-#: assets/js/settings/SiteNotificationsCard.js:373
 #: assets/js/settings/StatusBadge.js:64
 msgid "Off"
 msgstr ""
@@ -2035,36 +2088,36 @@ msgid "Connect with key"
 msgstr ""
 
 #: assets/js/settings/ConnectCard.js:142
-msgid "Request beta access"
+msgid "Request beta access (opens in a new tab)"
 msgstr ""
 
-#: assets/js/settings/ConnectCard.js:153
+#: assets/js/settings/ConnectCard.js:155
 msgid "Hide sample Certificate"
 msgstr ""
 
-#: assets/js/settings/ConnectCard.js:154
+#: assets/js/settings/ConnectCard.js:156
 msgid "Preview sample Certificate"
 msgstr ""
 
 #. Keep %s because it inserts the support email link.
-#: assets/js/settings/ConnectCard.js:160
+#: assets/js/settings/ConnectCard.js:162
 #, js-format
 msgid "Until public registration opens, contact %s with questions."
 msgstr ""
 
-#: assets/js/settings/ConnectCard.js:190
+#: assets/js/settings/ConnectCard.js:192
 msgid "Connect this site again"
 msgstr ""
 
-#: assets/js/settings/ConnectCard.js:191
+#: assets/js/settings/ConnectCard.js:193
 msgid "Connect this site to hypertyr"
 msgstr ""
 
-#: assets/js/settings/ConnectCard.js:194
+#: assets/js/settings/ConnectCard.js:196
 msgid "Labels and local C2PA provenance checks work without an Account. Paid DETECT Checks and signed Certificates run through a hypertyr Account."
 msgstr ""
 
-#: assets/js/settings/ConnectCard.js:214
+#: assets/js/settings/ConnectCard.js:216
 msgid "Use an API key instead"
 msgstr ""
 
@@ -2269,63 +2322,63 @@ msgstr ""
 msgid "The defaults are saved, and new Labels use them."
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:13
+#: assets/js/settings/FingerprintBatch.js:18
 msgid "Image not found"
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:14
+#: assets/js/settings/FingerprintBatch.js:19
 msgid "No editing permission"
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:15
+#: assets/js/settings/FingerprintBatch.js:20
 msgid "Unsupported image format"
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:16
+#: assets/js/settings/FingerprintBatch.js:21
 msgid "File missing"
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:17
+#: assets/js/settings/FingerprintBatch.js:22
 msgid "Fingerprint already available"
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:50
-msgid "Selected images"
+#. Keep %s because a batch can contain several attachment numbers.
+#: assets/js/settings/FingerprintBatch.js:57
+#, js-format
+msgid "Eligible image IDs: %s"
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:56
-msgid "Eligible image IDs"
-msgstr ""
-
-#: assets/js/settings/FingerprintBatch.js:61
+#: assets/js/settings/FingerprintBatch.js:60
 msgid "No eligible images. Choose other images from the Media Library."
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:69
+#: assets/js/settings/FingerprintBatch.js:67
 msgid "Only eligible images will be sent to hypertyr to create fingerprints for matching."
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:83
+#: assets/js/settings/FingerprintBatch.js:81
 msgid "The Media Library selector is unavailable."
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:98
+#: assets/js/settings/FingerprintBatch.js:96
 #: assets/js/settings/useFingerprintBatch.js:12
 msgid "Select images for matching"
 msgstr ""
 
-#: assets/js/settings/FingerprintBatch.js:148
+#: assets/js/settings/FingerprintBatch.js:146
 msgid "Cancel batch review"
 msgstr ""
 
 #. Keep %d because the server limits the number of images per batch.
-#: assets/js/settings/FingerprintBatch.js:175
+#: assets/js/settings/FingerprintBatch.js:173
 #, js-format
 msgid "Select up to %d images from the Media Library for matching."
 msgstr ""
 
+#. Keep %s because a batch can contain several attachment numbers.
 #: assets/js/settings/FingerprintBatch.js:187
-msgid "Queued image IDs"
+#, js-format
+msgid "Queued image IDs: %s"
 msgstr ""
 
 #. %1$d identifies the batch because %2$s can list the same image IDs in several batches.
@@ -2417,7 +2470,6 @@ msgstr ""
 #: assets/js/settings/planSummary.js:98
 #: assets/js/settings/ProtectCard.js:53
 #: assets/js/settings/ProtectCard.js:59
-#: assets/js/settings/SiteNotificationsCard.js:373
 #: assets/js/settings/StatusBadge.js:63
 msgid "On"
 msgstr ""
@@ -2486,18 +2538,18 @@ msgid "Enter a whole number from %1$d to %2$d."
 msgstr ""
 
 #: assets/js/settings/MatchingSettings.js:88
-#: assets/js/settings/SaveBar.js:35
+#: assets/js/settings/SaveBar.js:36
 msgid "Retry save"
 msgstr ""
 
 #: assets/js/settings/MatchingSettings.js:91
-#: assets/js/settings/SaveBar.js:43
+#: assets/js/settings/SaveBar.js:44
 msgid "Discard changes"
 msgstr ""
 
 #: assets/js/settings/MatchingSettings.js:94
 #: assets/js/settings/ProtectCard.js:232
-#: assets/js/settings/SaveBar.js:57
+#: assets/js/settings/SaveBar.js:65
 msgid "Could not save settings"
 msgstr ""
 
@@ -2537,31 +2589,27 @@ msgstr ""
 msgid "The connection request was cancelled before approval. A new attempt can be started at any time."
 msgstr ""
 
-#: assets/js/settings/Notices.js:34
-msgid "The hypertyr service is unreachable right now. A new attempt is possible in a moment."
-msgstr ""
-
-#: assets/js/settings/Notices.js:53
+#: assets/js/settings/Notices.js:74
 msgid "The connection did not complete and has to start again."
 msgstr ""
 
-#: assets/js/settings/Notices.js:71
+#: assets/js/settings/Notices.js:92
 msgid "hypertyr rejected the site key. Reconnect this site."
 msgstr ""
 
-#: assets/js/settings/Notices.js:75
+#: assets/js/settings/Notices.js:96
 msgid "WordPress could not verify the saved connection. Reconnect this site to hypertyr."
 msgstr ""
 
-#: assets/js/settings/Notices.js:79
+#: assets/js/settings/Notices.js:100
 msgid "Verifying the connection failed for more than 7 days, so the plugin locked new Labels and Checks. A verified connection unlocks it."
 msgstr ""
 
-#: assets/js/settings/Notices.js:98
+#: assets/js/settings/Notices.js:119
 msgid "The web server serves the private folder with the originals. nginx needs this rule in the server block:"
 msgstr ""
 
-#: assets/js/settings/Notices.js:102
+#: assets/js/settings/Notices.js:123
 msgid "The web server serves the private folder with the originals and ignores the protection file .htaccess in it. The hosting settings need to allow .htaccess files. Where the host delivers files through nginx, this rule belongs in the server block:"
 msgstr ""
 
@@ -2783,15 +2831,15 @@ msgid_plural "of %s credits left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/settings/RecentChecks.js:39
+#: assets/js/settings/RecentChecks.js:44
 msgid "(no title)"
 msgstr ""
 
-#: assets/js/settings/RecentChecks.js:64
+#: assets/js/settings/RecentChecks.js:78
 msgid "Recent Checks"
 msgstr ""
 
-#: assets/js/settings/RecentChecks.js:68
+#: assets/js/settings/RecentChecks.js:82
 msgid "No Check has run on this site yet."
 msgstr ""
 
@@ -2896,8 +2944,9 @@ msgstr ""
 msgid "Declarant role"
 msgstr ""
 
-#: assets/js/settings/SaveBar.js:62
-msgid "Saving did not complete. Retry saving or reload the page to see which settings apply."
+#. Keep <title/> because it names the settings that failed to save.
+#: assets/js/settings/SaveBar.js:57
+msgid "<title/> Saving did not complete. Retry saving or reload the page to see which settings apply."
 msgstr ""
 
 #: assets/js/settings/SectionNav.js:18
@@ -3031,29 +3080,41 @@ msgstr ""
 msgid "Customize for this site"
 msgstr ""
 
-#: assets/js/settings/SiteNotificationsCard.js:383
+#. Keep %s because it shows the notification channel.
+#: assets/js/settings/SiteNotificationsCard.js:375
+#, js-format
+msgid "%s: On"
+msgstr ""
+
+#. Keep %s because it shows the notification channel.
+#: assets/js/settings/SiteNotificationsCard.js:380
+#, js-format
+msgid "%s: Off"
+msgstr ""
+
+#: assets/js/settings/SiteNotificationsCard.js:391
 msgid "Current account defaults applied to this site:"
 msgstr ""
 
-#: assets/js/settings/SiteNotificationsCard.js:443
+#: assets/js/settings/SiteNotificationsCard.js:451
 msgid "Every optional channel requires explicit opt-in under GDPR Art. 6(1)(a). Changes take effect immediately and are recorded in the account consent log."
 msgstr ""
 
 #. because word order varies, %s holds a formatted date and time
-#: assets/js/settings/SiteNotificationsCard.js:452
+#: assets/js/settings/SiteNotificationsCard.js:460
 #, js-format
 msgid "Last consent update: %s"
 msgstr ""
 
-#: assets/js/settings/SiteNotificationsCard.js:493
+#: assets/js/settings/SiteNotificationsCard.js:501
 msgid "Save notification preferences"
 msgstr ""
 
-#: assets/js/settings/SiteNotificationsCard.js:494
+#: assets/js/settings/SiteNotificationsCard.js:502
 msgid "Notification preferences saved."
 msgstr ""
 
-#: assets/js/settings/SiteNotificationsCard.js:542
+#: assets/js/settings/SiteNotificationsCard.js:550
 msgid "Loading notification settings…"
 msgstr ""
 
@@ -3170,7 +3231,7 @@ msgid "Upload images"
 msgstr ""
 
 #: assets/js/settings/SummaryCard.js:41
-#: assets/js/wizard/DoneStep.js:176
+#: assets/js/wizard/DoneStep.js:178
 msgid "Open Media Library"
 msgstr ""
 
@@ -3306,6 +3367,13 @@ msgstr ""
 msgid "A changed choice applies to Labels set afterwards."
 msgstr ""
 
+#: assets/js/wizard/CheckDialog.js:145
+#: assets/js/wizard/UploaderReturn.js:10
+#: assets/js/wizard/WizardDialog.js:57
+#: assets/js/wizard/WizardFrame.js:18
+msgid "hypertyr Upload Wizard"
+msgstr ""
+
 #: assets/js/wizard/CheckResult.js:43
 msgid "The Check did not finish. The image gets a Chosen Label."
 msgstr ""
@@ -3364,28 +3432,28 @@ msgid "Checked"
 msgstr ""
 
 #: assets/js/wizard/DoneStep.js:23
-#: assets/js/wizard/DoneStep.js:133
+#: assets/js/wizard/DoneStep.js:135
 #: assets/js/wizard/UploadStep.js:38
 msgid "No Label support"
 msgstr ""
 
-#: assets/js/wizard/DoneStep.js:76
+#: assets/js/wizard/DoneStep.js:78
 msgid "Certificate"
 msgstr ""
 
-#: assets/js/wizard/DoneStep.js:123
+#: assets/js/wizard/DoneStep.js:125
 msgid "Certificate follows"
 msgstr ""
 
-#: assets/js/wizard/DoneStep.js:185
+#: assets/js/wizard/DoneStep.js:187
 msgid "Upload finished"
 msgstr ""
 
-#: assets/js/wizard/DoneStep.js:192
+#: assets/js/wizard/DoneStep.js:194
 msgid "You can label these images later in the attachment details."
 msgstr ""
 
-#: assets/js/wizard/DoneStep.js:206
+#: assets/js/wizard/DoneStep.js:208
 msgid "Upload more images"
 msgstr ""
 
@@ -3400,19 +3468,15 @@ msgstr ""
 msgid "Upload failed"
 msgstr ""
 
-#: assets/js/wizard/ImageCard.js:83
-msgid "Publish Certificate"
-msgstr ""
-
-#: assets/js/wizard/ImageCard.js:84
+#: assets/js/wizard/ImageCard.js:90
 msgid "With a public Certificate, the image popup shows a QR code and a Certificate link. With a private Certificate, the hypertyr Label stays on the image, and the popup shows neither QR code nor Certificate link."
 msgstr ""
 
-#: assets/js/wizard/ImageCard.js:106
+#: assets/js/wizard/ImageCard.js:112
 msgid "Retry DETECT Label"
 msgstr ""
 
-#: assets/js/wizard/ImageCard.js:112
+#: assets/js/wizard/ImageCard.js:118
 msgid "Saving Label"
 msgstr ""
 
@@ -3460,12 +3524,6 @@ msgstr ""
 
 #: assets/js/wizard/Stepper.js:59
 msgid "complete"
-msgstr ""
-
-#: assets/js/wizard/UploaderReturn.js:10
-#: assets/js/wizard/UploadWizard.js:82
-#: assets/js/wizard/WizardDialog.js:57
-msgid "hypertyr Upload Wizard"
 msgstr ""
 
 #: assets/js/wizard/UploaderSwitch.js:43
@@ -3524,6 +3582,6 @@ msgstr[1] ""
 msgid "Uploads"
 msgstr ""
 
-#: assets/js/wizard/useWizard.js:115
+#: assets/js/wizard/useWizard.js:116
 msgid "The file exceeds the upload limit."
 msgstr ""

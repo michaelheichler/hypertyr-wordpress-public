@@ -1,9 +1,20 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
-import { useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { Button, ExternalLink, Notice } from '@wordpress/components';
-import { fetchQuota, issueCertificate, toFailure } from '../lib/api';
-import labelThenTest from '../lib/labelThenTest';
+import {
+	fetchAttachment,
+	fetchQuota,
+	issueCertificate,
+	startTest,
+	toFailure,
+} from '../lib/api';
+import {
+	queueMessage,
+	readBackCheck,
+	waitingForCheck,
+} from '../lib/checkQueue';
+import CheckDialog from '../wizard/CheckDialog';
 import { adminLocale, boot, updateBoot } from '../lib/boot';
 import { platformDate, UTC } from '../lib/dates';
 import {
@@ -16,71 +27,9 @@ import {
 	tierName,
 	VERIFIED_PILL,
 } from '../lib/labels';
-import { quotaInfo } from '../lib/quota';
-import { quotaSentence } from '../lib/quotaText';
 import CheckSteps from './CheckSteps';
-import LabelPicker, { mislabelReasons } from './LabelPicker';
 import ResultChoice from './ResultChoice';
 import UnisonoPassport from './UnisonoPassport';
-
-function QuotaConfirm( { quota, label, onRun, onCancel, busy } ) {
-	const info = quotaInfo( quota );
-	if ( info.remaining < 1 ) {
-		return (
-			<Notice status="warning" isDismissible={ false }>
-				{ quotaSentence( info ) }
-			</Notice>
-		);
-	}
-	return (
-		<div className="hypertyr-inline-confirm">
-			{ label && (
-				<div className="hypertyr-test-label">
-					<p
-						className="hypertyr-muted"
-						id={ `${ label.name }-intro` }
-					>
-						{ __(
-							'Label the image before running a check.',
-							'hypertyr'
-						) }
-					</p>
-					<LabelPicker
-						name={ label.name }
-						value={ label.kind }
-						onChange={ label.onChange }
-						signal={ label.signal }
-						hint={ label.hint }
-						source={ label.source }
-						sourceKind={ label.sourceKind }
-						reasons={ label.reasons }
-						disabled={ busy }
-						labelledBy={ `${ label.name }-intro` }
-					/>
-				</div>
-			) }
-			<span>{ quotaSentence( info ) }</span>
-			<Button
-				variant="primary"
-				isBusy={ busy }
-				disabled={ busy || ( label && ! label.kind ) }
-				onClick={ onRun }
-				__next40pxDefaultSize
-			>
-				{ label?.reasons
-					? __( 'Keep Label and run Check', 'hypertyr' )
-					: __( 'Run Check', 'hypertyr' ) }
-			</Button>
-			<Button
-				variant="tertiary"
-				onClick={ onCancel }
-				__next40pxDefaultSize
-			>
-				{ __( 'Cancel', 'hypertyr' ) }
-			</Button>
-		</div>
-	);
-}
 
 function ResultName( { test, result } ) {
 	const certainty = certaintyName( result?.certainty );
@@ -139,7 +88,7 @@ function Withdrawal( { at } ) {
 							/* translators:because word order varies, %s holds the withdrawal date */
 							__( 'Publication withdrawn on %s', 'hypertyr' ),
 							platformDate( at, adminLocale(), UTC )
-					  )
+						)
 					: __( 'Publication withdrawn', 'hypertyr' ) }
 			</p>
 			<p>
@@ -190,7 +139,7 @@ function ReplaceLabel( { conflict, sourceKind, busy, onConfirm, onCancel } ) {
 						? __(
 								'Replace Label and apply Verified pill',
 								'hypertyr'
-						  )
+							)
 						: __( 'Apply Verified pill', 'hypertyr' ) }
 				</Button>
 				<Button
@@ -253,7 +202,7 @@ function Verdict( {
 	const { test, result } = data;
 	const verifiedPill = test.stale
 		? null
-		: data.label?.placement?.verified_pill ?? null;
+		: ( data.label?.placement?.verified_pill ?? null );
 	const offersVerifiedPill = !! result?.choices.includes( VERIFIED_PILL );
 	const declared = !! result?.declared;
 	return (
@@ -314,12 +263,44 @@ function Verdict( {
 	);
 }
 
+async function refreshQuota() {
+	const fresh = await fetchQuota().catch( () => null );
+	if ( fresh ) {
+		updateBoot( { connection: { ...boot().connection, quota: fresh } } );
+	}
+}
+
+async function submitCheck( id, decision ) {
+	try {
+		return await startTest( id, decision );
+	} catch ( failure ) {
+		return readBackCheck(
+			failure,
+			() => fetchAttachment( id ),
+			( next ) =>
+				waitingForCheck( next?.test ) ||
+				( next?.check_id && next.check_id !== decision.check_id ) ||
+				next?.step_failure?.kind === 'test'
+		);
+	}
+}
+
 function useCheckActions( data, onChange ) {
-	const [ quota, setQuota ] = useState( null );
+	const [ open, setOpen ] = useState( false );
+	const trigger = useRef( null );
+	const section = useRef( null );
+	useEffect( () => {
+		if ( ! open && trigger.current ) {
+			const target = trigger.current.isConnected
+				? trigger.current
+				: section.current;
+			target?.focus();
+			trigger.current = null;
+		}
+	}, [ open ] );
+	const [ submitting, setSubmitting ] = useState( false );
 	const [ busy, setBusy ] = useState( false );
 	const [ error, setError ] = useState( null );
-	const [ kind, setKind ] = useState( data.suggested ?? null );
-	const reasons = data.label ? null : mislabelReasons( data, kind, error );
 
 	// Because a conflict confirmation must name the Check that raised it.
 	const guard = async ( action, checkId = null ) => {
@@ -328,37 +309,27 @@ function useCheckActions( data, onChange ) {
 		try {
 			await action();
 		} catch ( failure ) {
-			setError( { ...toFailure( failure, kind ), checkId } );
+			setError( { ...toFailure( failure ), checkId } );
 			onChange( null );
 		} finally {
+			setSubmitting( false );
 			setBusy( false );
 		}
 	};
 
-	const prepare = () =>
+	const prepare = ( event ) => {
+		trigger.current = event.currentTarget;
+		setOpen( true );
+	};
+	const run = ( decision ) =>
 		guard( async () => {
-			const fresh = await fetchQuota();
-			setQuota( fresh );
-			updateBoot( {
-				connection: { ...boot().connection, quota: fresh },
-			} );
-		} );
-	const run = () =>
-		guard( async () => {
-			onChange(
-				await labelThenTest( data.id, kind, {
-					hasLabel: !! data.label,
-					keepMislabel: !! reasons,
-					checkId: data.check_id ?? null,
-					onLabelled: ( view ) => onChange( view, true ),
-				} )
-			);
-			setQuota( null );
-			const fresh = await fetchQuota().catch( () => null );
-			if ( fresh ) {
-				updateBoot( {
-					connection: { ...boot().connection, quota: fresh },
-				} );
+			setOpen( false );
+			setSubmitting( true );
+			const view = await submitCheck( data.id, decision );
+			onChange( view );
+			setSubmitting( false );
+			if ( view.check_id ) {
+				await refreshQuota();
 			}
 		} );
 	const certify = ( replaceLabel ) => {
@@ -374,42 +345,29 @@ function useCheckActions( data, onChange ) {
 		);
 	};
 	return {
-		quota,
-		setQuota,
+		section,
+		open,
+		submitting,
+		setOpen,
 		busy,
 		error,
 		setError,
-		kind,
-		setKind,
-		reasons,
 		prepare,
 		run,
 		certify,
 	};
 }
 
-const checkLabel = ( data, { kind, setKind, reasons } ) =>
-	data.label
-		? null
-		: {
-				kind,
-				name: `hypertyr-test-kind-${ data.id }`,
-				onChange: setKind,
-				signal: data.signal,
-				hint: data.hint,
-				source: data.source,
-				sourceKind: data.source_kind,
-				reasons,
-		  };
-
 function RunningCheck( { status } ) {
 	return (
 		<>
 			<p className="hypertyr-running" role="status">
-				{ __(
-					'DETECT by hypertyr is checking this image.',
-					'hypertyr'
-				) }
+				{ status === 'queued'
+					? queueMessage()
+					: __(
+							'DETECT by hypertyr is checking this image.',
+							'hypertyr'
+						) }
 			</p>
 			<CheckSteps status={ status } />
 		</>
@@ -420,7 +378,8 @@ function CheckRow( { id, test, busy, onPrepare } ) {
 	return (
 		<div className="hypertyr-row">
 			<Button
-				variant="secondary"
+				variant="primary"
+				aria-haspopup="dialog"
 				isBusy={ busy }
 				disabled={ busy }
 				onClick={ onPrepare }
@@ -444,13 +403,15 @@ function CheckRow( { id, test, busy, onPrepare } ) {
 }
 
 export default function TestSection( { data, onChange } ) {
-	const test = data.test;
-	const running = [ 'queued', 'processing' ].includes( test?.status );
 	const actions = useCheckActions( data, onChange );
-	const { quota, setQuota, busy, error, setError } = actions;
+	const test = actions.submitting ? { status: 'queued' } : data.test;
+	const running = waitingForCheck( test );
+	const { open, setOpen, busy, error, setError } = actions;
 
 	return (
 		<section
+			ref={ actions.section }
+			tabIndex={ -1 }
 			className="hypertyr-section"
 			aria-label={ __( 'Check', 'hypertyr' ) }
 		>
@@ -493,20 +454,18 @@ export default function TestSection( { data, onChange } ) {
 					{ error.message }
 				</Notice>
 			) }
-			{ quota && ! running && (
-				<QuotaConfirm
-					quota={ quota }
-					label={ checkLabel( data, actions ) }
-					busy={ busy }
-					onRun={ actions.run }
-					onCancel={ () => setQuota( null ) }
+			{ open && ! running && (
+				<CheckDialog
+					id={ data.id }
+					onConfirm={ actions.run }
+					onClose={ () => setOpen( false ) }
 				/>
 			) }
-			{ ! quota && ! running && (
+			{ ! running && (
 				<CheckRow
 					id={ data.id }
 					test={ test }
-					busy={ busy }
+					busy={ busy || open }
 					onPrepare={ actions.prepare }
 				/>
 			) }

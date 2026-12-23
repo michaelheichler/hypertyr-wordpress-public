@@ -7,6 +7,7 @@ namespace Hypertyr\Rest;
 use Hypertyr\Admin\ClientState;
 use Hypertyr\Admin\Overview;
 use Hypertyr\Admin\SystemStatus;
+use Hypertyr\Api\ApiError;
 use Hypertyr\Authorship\Rights;
 use Hypertyr\Check\CheckService;
 use Hypertyr\Config\Config;
@@ -89,7 +90,14 @@ final class SiteController {
 	public static function refresh(): \WP_REST_Response|\WP_Error {
 		return Errors::respond(
 			static function (): array {
-				Connection::refresh();
+				try {
+					Connection::refresh();
+				} catch ( ApiError $error ) {
+					// Because the plugin signed out, the page needs the new state.
+					if ( ApiError::PLAN_REQUIRED !== $error->detail ) {
+						throw $error;
+					}
+				}
 				Config::refresh();
 				return ClientState::build();
 			}
